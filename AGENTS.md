@@ -157,7 +157,7 @@ Each object in `wine/data/wines.json` represents one wine: the same product, vin
 - Names of countries, regions, and grapes are in English. Reuse existing spellings, because the filters list each spelling separately. `description` is in Korean.
 - When the same wine needs another record, distinguish the ID by vintage (`-2022`) or size (`-magnum`). Some older IDs end in a source number; leave them.
 - Wine records have no `createdAt` or `updatedAt`.
-- Save images for new wines in `wine/images/`, named after the record ID. Many older records link to Vivino images; do not add new remote links.
+- Save images for new wines in `wine/images/`, named after the record ID. Do not link to remote images. Records of the same product in another size or vintage may share one file.
 
 ## Application behavior
 
