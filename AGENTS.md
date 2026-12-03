@@ -1,8 +1,18 @@
-# Whisky Collection — Codex Instructions
+# Whisky & Wine Collection — Agent Instructions
 
 ## Project purpose
 
-This repository contains a personal, read-only whisky collection website. It is statically hosted on GitHub Pages and uses JSON instead of a database.
+This repository contains a personal, read-only website for a whisky collection and a wine collection. It is statically hosted on GitHub Pages and uses JSON instead of a database.
+
+| | Whisky | Wine |
+|---|---|---|
+| Data | `whisky/data/whiskies.json` | `wine/data/wines.json` |
+| Images | `whisky/images/`, label crops in `whisky/images/labels/` | `wine/images/` |
+| Page | `whisky/index.html`, `app.js`, `styles.css` | `wine/index.html`, `app.js`, `styles.css`, `fixes.js`, `fixes.css` |
+| One record is | one purchased bottle | one wine, with its purchase and consumption history |
+| Stock comes from | `bottle.status` | purchased quantity minus consumed quantity |
+
+The root `index.html` links to both collections. `temp/` is git-ignored scratch space and is not a data source.
 
 ## Work Scope
 
@@ -15,14 +25,27 @@ This repository contains a personal, read-only whisky collection website. It is 
 ## Technology constraints
 
 - Use only plain HTML, CSS, and vanilla JavaScript.
-- Do not add Node.js, npm, React, Vite, TypeScript, bundlers, preprocessors, package manifests, build steps, or generated build output.
+- Do not add Node.js, npm, React, Vite, TypeScript, bundlers, preprocessors, package manifests, build steps, or generated build output. `tools/check_data.py` is a validation script that uses only the Python standard library; the site does not depend on it.
 - The repository root is the deployable site. GitHub Pages must serve it directly without a build.
 - Do not add a backend, database, authentication, admin interface, or editing UI unless explicitly requested.
 - Keep all asset and data paths compatible with a GitHub Pages repository subpath.
 
-## Primary data rule
+## Shared data rules
 
-Each object in `data/whiskies.json` represents one purchased bottle. Application changes must not be required when bottles are added or updated. Preserve the schema described below unless the user explicitly requests a schema change.
+- Never guess uncertain values. Use `null`.
+- Public product facts may be researched from reliable sources, preferably the official producer.
+- Never guess personal facts: purchase date, place, price, actual KRW payment, purchase type, quantity, opened date, remaining amount, consumption date, rating, review, memo, or tags.
+- Dates use `YYYY-MM-DD`. Resolve relative dates such as "어제" to the actual date.
+- IDs are unique lowercase kebab-case. Do not change existing IDs unless explicitly requested.
+- Image paths in JSON start with `/images/` and resolve inside that collection's folder: `/images/x.png` in the wine data is `wine/images/x.png`. Use `null` when there is no image.
+- Application changes must not be required when records are added or updated. Preserve both schemas unless the user explicitly requests a schema change. After a schema change, update this file and `tools/check_data.py` too.
+- Do not delete records unless explicitly requested. Bottles that are gone remain as history.
+- Identify the correct record, change only requested or logically required fields, and preserve unrelated data. If a request could match several records, ask.
+- A routine update should normally change only that collection's JSON, plus an image for a new product.
+
+## Whisky data
+
+Each object in `whisky/data/whiskies.json` represents one purchased bottle. Buying the same whisky again adds a new record.
 
 ```json
 {
@@ -62,34 +85,87 @@ Each object in `data/whiskies.json` represents one purchased bottle. Application
 }
 ```
 
-## Data rules
-
-- Never guess uncertain values. Use `null`.
-- Public product facts may be researched from reliable sources, preferably the official brand or distillery.
-- Never guess purchase date, location, price, actual KRW payment, purchase type, opened date, remaining amount, rating, memo, or tags.
 - `purchase.purchaseType` is only `normal`, `tax_free`, `duty_free`, or `null`. Do not create separate tax-free booleans.
 - `bottle.status` is only `sealed`, `opened`, `finished`, `sold`, or `gifted`.
-- `bottle.remainingPercent` ranges from 0 to 100.
-- Dates use `YYYY-MM-DD`.
-- IDs are unique lowercase kebab-case. For another bottle of the same whisky, increment the suffix. Do not change existing IDs unless explicitly requested.
+- `bottle.remainingPercent` ranges from 0 to 100: 100 when sealed, 0 when finished.
+- IDs end with a three-digit suffix. For another bottle of the same whisky, increment it (`-002`).
 - For KRW calculations, use `paidKrw`, then `convertedKrw`; exclude records with neither.
 - Preserve foreign-currency `amount` and `currency` even when KRW values are available.
 - When an overseas purchase is provided only in its local currency, obtain the exchange rate on the record's creation date, set `convertedKrw` to the nearest won, and record the rate and date in `exchangeRate` and `exchangeRateDate`. Leave `paidKrw` as `null` unless the actual KRW amount paid is known.
-- Images live in `images/`; use `null` when absent.
+- Set `createdAt` and `updatedAt` on a new record, and `updatedAt` on every change.
+- For a new bottle, search for a background-free product image from a reliable source, add it under `whisky/images/`, and set `whisky.image`. Use `null` only when no suitable image is available.
+- The list view loads a crop of the label from `whisky/images/labels/` using the same filename as the bottle image. Add one at the bottle image's full width, cropped to the label's height. Without it, the list falls back to the bottle image.
 
-## Updating collection data
+## Wine data
 
-- For an update, identify the correct record, change only requested or logically required fields, preserve unrelated data, update `updatedAt`, and keep JSON valid.
-- For an addition, check duplicates, generate a unique ID, preserve the full schema, use `null` for unknown values, and set `createdAt` and `updatedAt`.
-- Do not delete records unless explicitly requested. Finished, sold, or gifted bottles remain as history; update their status instead.
-- When a request could match multiple bottles, ask for clarification.
-- A routine collection update should normally change only `data/whiskies.json`.
-- When adding a new bottle, search for a suitable background-free product bottle image from a reliable source, add it under `images/`, and set `whisky.image` to that repository asset path. Use `null` only when no suitable image is available.
+Each object in `wine/data/wines.json` represents one wine: the same product, vintage, and bottle size. A different vintage or size is a separate record.
+
+```json
+{
+  "id": "example-cava-brut-rose",
+  "sourceId": 138,
+  "wine": {
+    "name": { "ko": "예시 카바 브뤼 로제", "en": "Example Cava Brut Rosé" },
+    "winery": "Example",
+    "type": ["sparkling", "rose"],
+    "country": "Spain",
+    "region": "Cava",
+    "appellation": null,
+    "classification": null,
+    "vintage": null,
+    "isNonVintage": true,
+    "grapes": ["Garnacha"],
+    "alcohol": 11.5,
+    "bottle": { "size": "standard", "volumeMl": 750 },
+    "sweetness": "Brut",
+    "productionMethod": "Traditional Method",
+    "aging": null,
+    "servingTemperature": "6-8°C",
+    "foodPairing": [],
+    "description": "논빈티지 이 와인은 스페인에서 생산한 로제 스파클링 와인입니다. 주요 품종은 가르나차입니다.",
+    "vivino": { "url": null, "rating": null, "ratingCount": null, "averagePrice": null },
+    "image": "/images/example-cava-brut-rose.png"
+  },
+  "purchases": [
+    {
+      "date": "2026-09-10",
+      "store": "이마트",
+      "price": { "amount": 15000, "currency": "KRW", "paidKrw": null },
+      "quantity": 2,
+      "note": null
+    }
+  ],
+  "consumptions": [
+    {
+      "date": "2026-10-04",
+      "quantity": 1,
+      "note": "집에서 마심",
+      "review": { "rating": 3.8, "title": "한 줄 평", "content": null }
+    }
+  ]
+}
+```
+
+- Buying a wine that already has a record appends to `purchases`. Otherwise add a record at the end of the file with the next `sourceId`, which `tools/check_data.py` prints.
+- Drinking a wine appends to `consumptions`. Do not edit purchase quantities to reduce stock. Use `"review": null` when the user gives no rating or review.
+- Append history entries in date order. Keep the user's own wording in `note` and `review`.
+- A consumption reduces stock immediately, even with a future date.
+- `price.amount` is the price of one bottle in KRW. The page formats every amount as KRW and ignores `currency` and `paidKrw`. For a foreign purchase, store the KRW value in `amount` and the original amount and rate in `note`.
+- `type` is one of `red`, `white`, `sparkling`, `rose`, `dessert`, `fortified`, `orange`, or `other`, or an array of these when several apply.
+- `bottle.size` is `half` (375 ml), `standard` (750 ml), `magnum` (1500 ml), `double-magnum` (3000 ml), or `other`.
+- Non-vintage wines use `"vintage": null, "isNonVintage": true`. If the vintage is merely unknown, use `null` and `false`.
+- Names of countries, regions, and grapes are in English. Reuse existing spellings, because the filters list each spelling separately. `description` is in Korean.
+- When the same wine needs another record, distinguish the ID by vintage (`-2022`) or size (`-magnum`). Some older IDs end in a source number; leave them.
+- Wine records have no `createdAt` or `updatedAt`.
+- Save images for new wines in `wine/images/`, named after the record ID. Many older records link to Vivino images; do not add new remote links.
 
 ## Application behavior
 
-Maintain the read-only collection cards and detail view, case-insensitive search, filters, sorting, statistics, missing-image placeholder, responsive layout, and repository-subpath compatibility. Current inventory counts only `sealed` and `opened` bottles.
+For both collections, maintain the read-only cards, list view, and detail view, case-insensitive search, filters, sorting, statistics, missing-image placeholder, responsive layout, and repository-subpath compatibility. Never render the literal string `null`; hide unavailable optional details or show `-`.
 
+### Whisky
+
+- Current inventory counts only `sealed` and `opened` bottles.
 - Search Korean name, English name, and distillery without case sensitivity.
 - Keep filters for whisky country, region, category, bottle status, peated state, purchase country, and purchase type.
 - Keep sorting by name; purchase date ascending/descending; KRW price ascending/descending; ABV ascending/descending; and rating descending.
@@ -97,11 +173,18 @@ Maintain the read-only collection cards and detail view, case-insensitive search
 - Statistics show current inventory, sealed bottles, opened bottles, and total known purchase value.
 - Cards show image, Korean and English names, distillery, origin, category, age, ABV, volume, status, purchase price, and personal rating when available.
 - Details remain grouped into Whisky, Purchase, Bottle, and Personal sections.
-- Never render the literal string `null`; hide unavailable optional details or show `-`.
+
+### Wine
+
+- Search Korean name, English name, and winery.
+- Keep quick filters for type and owned wines, with owned wines shown by default, and filters for country, region, winery, and grape.
+- Keep sorting by name, latest purchase date, latest purchase price ascending/descending, and latest personal rating.
+- Statistics show bottles owned, distinct wines owned, bottles consumed, and total purchase value.
 
 ## Validation
 
-- For data-only changes, validate that `data/whiskies.json` parses as JSON.
+- After any data change, run `python3 tools/check_data.py --format`. It rewrites both JSON files in the standard layout, then checks schema, allowed values, IDs, dates, stock, and image files. Fix every error and review the warnings. One warning is known: `two-vines-cabernet-sauvignon` has an approximate consumption date.
+- Then read `git diff` and confirm that only the intended records changed.
 - For application changes, serve the repository with any simple static HTTP server and check the browser console, empty data, populated data, responsive layout, and repository-subpath asset behavior.
 - Do not introduce a build command as part of validation.
 
