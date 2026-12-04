@@ -187,6 +187,7 @@ For both collections, maintain the read-only cards, list view, and detail view, 
 - Then read `git diff` and confirm that only the intended records changed.
 - For application changes, serve the repository with any simple static HTTP server and check the browser console, empty data, populated data, responsive layout, and repository-subpath asset behavior.
 - Do not introduce a build command as part of validation.
+- Each page loads its own CSS and JavaScript with a version suffix, such as `app.js?v=1`, because GitHub Pages lets browsers cache those files for ten minutes. When you change a CSS or JavaScript file, raise the number on every local CSS and JavaScript reference in the `index.html` that loads it, so all references in one page share one number.
 
 ## Git Workflow
 
