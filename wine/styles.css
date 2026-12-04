@@ -231,3 +231,15 @@ footer p { margin: 0; }
   .toolbar-actions .control-button { padding: 0 12px; }
   .detail-sections dl { grid-template-columns: 1fr; }
 }
+
+/* Touch devices have no keyboard shortcut to advertise */
+@media (hover: none), (max-width: 800px) {
+  .search-box kbd { display: none; }
+  .search-box input { padding-right: 16px; }
+}
+.view-toggle button { font-size: 13px; letter-spacing: 0; }
+.empty-state .empty-bottle { margin: 14px 0 22px; }
+.list-meta { display: none; }
+@media (max-width: 800px) {
+  .list-main .list-meta { display: block; margin-top: 6px; color: var(--text); font-size: 14px; font-weight: 600; }
+}

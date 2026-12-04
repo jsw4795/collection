@@ -12,7 +12,7 @@ This repository contains a personal, read-only website for a whisky collection a
 | One record is | one purchased bottle | one wine, with its purchase and consumption history |
 | Stock comes from | `bottle.status` | purchased quantity minus consumed quantity |
 
-The root `index.html` links to both collections. `temp/` is git-ignored scratch space and is not a data source.
+The root `index.html` links to both collections, and `home.js` shows how many bottles each one holds. `temp/` is git-ignored scratch space and is not a data source.
 
 ## Work Scope
 

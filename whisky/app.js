@@ -47,12 +47,14 @@ function formatMoney(amount, currency) {
   }
 }
 
-function displayPrice(item) {
+function priceMarkup(item) {
   const price = item.purchase?.price ?? {};
   const original = formatMoney(price.amount, price.currency);
   const krw = krwValue(item);
-  if (price.currency && price.currency !== "KRW" && original !== "-" && krw !== null) return `${original} · 약 ${formatKrw(krw)}`;
-  return original !== "-" ? original : formatKrw(krw);
+  if (price.currency && price.currency !== "KRW" && original !== "-" && krw !== null) {
+    return `${price.paidKrw == null ? "약 " : ""}${escapeHtml(formatKrw(krw))}<small class="price-original">${escapeHtml(original)}</small>`;
+  }
+  return escapeHtml(original !== "-" ? original : formatKrw(krw));
 }
 
 function stars(rating) {
@@ -156,7 +158,7 @@ function sortItems(items) {
 function cardMarkup(item) {
   const whisky = item.whisky ?? {};
   const location = [whisky.country, whisky.region].filter(Boolean).join(" · ");
-  const facts = [location, whisky.category, whisky.age != null ? `${whisky.age}년` : null, whisky.abv != null ? `${whisky.abv}% ABV` : null, whisky.volumeMl != null ? `${whisky.volumeMl}ml` : null].filter(Boolean);
+  const facts = [location, whisky.category, whisky.age != null ? `${whisky.age}년` : null, whisky.abv != null ? `${whisky.abv}%` : null, whisky.volumeMl != null ? `${whisky.volumeMl}ml` : null].filter(Boolean);
   return `
     <button class="whisky-card" type="button" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(whisky.nameKo || whisky.name)} 상세 보기">
       <div class="card-image">
@@ -169,8 +171,8 @@ function cardMarkup(item) {
         ${whisky.nameKo && whisky.name ? `<p class="english-name">${escapeHtml(whisky.name)}</p>` : ""}
         <div class="card-facts">${facts.map((fact) => `<span>${escapeHtml(fact)}</span>`).join("") || "<span>-</span>"}</div>
         <div class="card-footer">
-          <div class="card-price"><span>구매가격</span><strong>${escapeHtml(displayPrice(item))}</strong></div>
-          <div class="card-rating"><span>내 평점</span><strong>${stars(item.personal?.rating)}</strong></div>
+          <div class="card-price"><span>구매가격</span><strong>${priceMarkup(item)}</strong></div>
+          ${item.personal?.rating != null ? `<div class="card-rating"><span>내 평점</span><strong>${stars(item.personal.rating)}</strong></div>` : ""}
         </div>
       </div>
     </button>`;
@@ -189,9 +191,9 @@ function listMarkup(item) {
         </div>
         <div class="list-facts">
           <div class="list-fact"><span>국가</span><strong>${escapeHtml(text(whisky.country))}</strong></div>
-          <div class="list-fact"><span>ABV</span><strong>${whisky.abv != null ? `${escapeHtml(whisky.abv)}%` : "-"}</strong></div>
-          <div class="list-fact list-price"><span>구매가격</span><strong>${escapeHtml(displayPrice(item))}</strong></div>
-          <div class="list-fact"><span>구매일</span><strong>${escapeHtml(text(item.purchase?.date))}</strong></div>
+          <div class="list-fact"><span>도수</span><strong>${whisky.abv != null ? `${escapeHtml(whisky.abv)}%` : "-"}</strong></div>
+          <div class="list-fact list-price"><span>구매가격</span><strong>${priceMarkup(item)}</strong></div>
+          ${item.purchase?.date ? `<div class="list-fact"><span>구매일</span><strong>${escapeHtml(item.purchase.date)}</strong></div>` : ""}
         </div>
       </div>
     </button>`;
@@ -215,7 +217,7 @@ function setView(view, persist = true) {
 
 function render() {
   const items = sortItems(state.whiskies.filter(matches));
-  $("#result-count").textContent = `${items.length.toLocaleString("ko-KR")} bottle${items.length === 1 ? "" : "s"}`;
+  $("#result-count").textContent = `${items.length.toLocaleString("ko-KR")}병`;
   $("#card-grid").innerHTML = items.map(state.view === "list" ? listMarkup : cardMarkup).join("");
   $("#empty-state").hidden = state.whiskies.length !== 0;
   $("#no-results").hidden = state.whiskies.length === 0 || items.length !== 0;
@@ -224,11 +226,18 @@ function render() {
 }
 
 function detailRow(label, value, wide = false, raw = false) {
+  if (value === "-" || value === "") return "";
   return `<div${wide ? ' class="wide"' : ""}><dt>${escapeHtml(label)}</dt><dd>${raw ? value : escapeHtml(value)}</dd></div>`;
 }
 
 function detailSpec(label, value, raw = false) {
+  if (value === "-" || value === "") return "";
   return `<div><dt>${escapeHtml(label)}</dt><dd>${raw ? value : escapeHtml(value)}</dd></div>`;
+}
+
+function detailSection(title, rows) {
+  const content = rows.join("");
+  return content ? `<section class="detail-section"><h3>${escapeHtml(title)}</h3><dl class="detail-list">${content}</dl></section>` : "";
 }
 
 function openDetail(id) {
@@ -256,27 +265,20 @@ function openDetail(id) {
         ${w.nameKo && w.name ? `<p class="english-name">${escapeHtml(w.name)}</p>` : ""}
         ${personal.rating != null ? `<p class="detail-rating">${stars(personal.rating)}</p>` : ""}
         <dl class="detail-specs">
-          ${detailSpec("TYPE", text(w.category))}${detailSpec("REGION", text(w.region))}
-          ${detailSpec("AGE", w.age != null ? `${w.age}년` : "-")}${detailSpec("ABV", w.abv != null ? `${w.abv}%` : "-")}
-          ${detailSpec("VOLUME", w.volumeMl != null ? `${w.volumeMl} ml` : "-")}${detailSpec("STATUS", statusMarkup, true)}
+          ${detailSpec("종류", text(w.category))}${detailSpec("지역", text(w.region))}
+          ${detailSpec("숙성", w.age != null ? `${w.age}년` : "-")}${detailSpec("도수", w.abv != null ? `${w.abv}%` : "-")}
+          ${detailSpec("용량", w.volumeMl != null ? `${w.volumeMl} ml` : "-")}${detailSpec("상태", statusMarkup, true)}
         </dl>
       </div>
     </div>
     <div class="detail-sections">
-      <section class="detail-section"><h3>Whisky</h3><dl class="detail-list">
-        ${detailRow("이름", text(w.name))}${detailRow("증류소", text(w.distillery))}${detailRow("국가", text(w.country))}${detailRow("캐스크", text(w.cask))}${detailRow("피니시", text(w.finish))}${detailRow("피트", peated)}
-      </dl></section>
-      <section class="detail-section"><h3>Purchase</h3><dl class="detail-list">
-        ${detailRow("구매일", text(p.date))}${detailRow("구매 유형", labels.purchaseType[p.purchaseType] ?? "-")}${detailRow("구매처", text(place.name))}${detailRow("도시", text(place.city))}${detailRow("구매 국가", text(place.country))}${detailRow("현지 구매가격", formatMoney(price.amount, price.currency))}${detailRow("원화 환산가격", formatKrw(price.convertedKrw))}${detailRow("실제 원화 지출", formatKrw(price.paidKrw))}${detailRow("적용 환율", price.exchangeRate != null ? `${price.exchangeRate} (${text(price.exchangeRateDate)})` : "-", true)}
-      </dl></section>
-      <section class="detail-section"><h3>Bottle</h3><dl class="detail-list">
-        ${detailRow("개봉일", text(b.openedDate))}${detailRow("남은 양", b.remainingPercent != null ? `${b.remainingPercent}%` : "-")}
-      </dl></section>
-      <section class="detail-section"><h3>Personal</h3><dl class="detail-list">
-        ${detailRow("태그", tags, false, true)}${detailRow("메모", text(personal.memo), true)}
-      </dl></section>
+      ${detailSection("위스키", [detailRow("이름", text(w.name)), detailRow("증류소", text(w.distillery)), detailRow("국가", text(w.country)), detailRow("캐스크", text(w.cask)), detailRow("피니시", text(w.finish)), detailRow("피트", peated)])}
+      ${detailSection("구매", [detailRow("구매일", text(p.date)), detailRow("구매 유형", labels.purchaseType[p.purchaseType] ?? "-"), detailRow("구매처", text(place.name)), detailRow("도시", text(place.city)), detailRow("구매 국가", text(place.country)), detailRow("현지 구매가격", formatMoney(price.amount, price.currency)), detailRow("원화 환산가격", formatKrw(price.convertedKrw)), detailRow("실제 원화 지출", formatKrw(price.paidKrw)), detailRow("적용 환율", price.exchangeRate != null ? `${price.exchangeRate} (${text(price.exchangeRateDate)})` : "-", true)])}
+      ${detailSection("병 상태", [detailRow("개봉일", text(b.openedDate)), detailRow("남은 양", b.remainingPercent != null ? `${b.remainingPercent}%` : "-")])}
+      ${detailSection("내 기록", [detailRow("태그", tags, false, true), detailRow("메모", text(personal.memo), true)])}
     </div>`;
   $("#detail-dialog").showModal();
+  history.pushState({ detail: true }, "");
 }
 
 function resetControls() {
@@ -319,6 +321,10 @@ function bindEvents() {
   $("#detail-dialog").addEventListener("click", (event) => {
     if (event.target === $("#detail-dialog")) $("#detail-dialog").close();
   });
+  // The browser back button closes the detail view instead of leaving the page.
+  if (history.state?.detail) history.replaceState(null, "");
+  $("#detail-dialog").addEventListener("close", () => { if (history.state?.detail) history.back(); });
+  window.addEventListener("popstate", () => { if ($("#detail-dialog").open) $("#detail-dialog").close(); });
   document.addEventListener("keydown", (event) => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
