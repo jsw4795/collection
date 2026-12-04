@@ -178,7 +178,7 @@ For both collections, maintain the read-only cards, list view, and detail view, 
 
 - Search Korean name, English name, and winery.
 - Keep quick filters for type and owned wines, with owned wines shown by default, and filters for country, region, winery, and grape.
-- Keep sorting by name, latest purchase date, latest purchase price ascending/descending, and latest personal rating.
+- Keep sorting by name, latest purchase date, latest purchase price ascending/descending, latest personal rating, bottles owned descending, alcohol descending, vintage ascending, and longest held (date of the oldest bottle still owned, assuming the oldest purchase is drunk first). Unknown values sort last.
 - Statistics show bottles owned, distinct wines owned, bottles consumed, and total purchase value.
 
 ## Validation
