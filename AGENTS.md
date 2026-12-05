@@ -8,7 +8,7 @@ This repository contains a personal, read-only website for a whisky collection a
 |---|---|---|
 | Data | `whisky/data/whiskies.json` | `wine/data/wines.json` |
 | Images | `whisky/images/`, label crops in `whisky/images/labels/` | `wine/images/` |
-| Page | `whisky/index.html`, `app.js`, `styles.css` | `wine/index.html`, `app.js`, `styles.css`, `fixes.js`, `fixes.css` |
+| Page | `whisky/index.html`, `app.js`, `styles.css` | `wine/index.html`, `app.js`, `styles.css`, `fixes.js`, `fixes.css`, `journal.js`, `journal.css` |
 | One record is | one purchased bottle | one wine, with its purchase and consumption history |
 | Stock comes from | `bottle.status` | purchased quantity minus consumed quantity |
 
@@ -180,6 +180,7 @@ For both collections, maintain the read-only cards, list view, and detail view, 
 - Keep quick filters for type and owned wines, with owned wines shown by default, and filters for country, region, winery, and grape.
 - Keep sorting by name, latest purchase date, latest purchase price ascending/descending, latest personal rating, bottles owned descending, alcohol descending, vintage ascending, and longest held (date of the oldest bottle still owned, assuming the oldest purchase is drunk first). Unknown values sort last.
 - Statistics show bottles owned, distinct wines owned, bottles consumed, and total purchase value.
+- Keep the 마신 기록 tab (`journal.js`, `journal.css`, opened directly with `#journal`): one entry per consumption with its review and note, grouped by month; search over wine name, winery, review, and note; filters for year, type, and reviewed entries; sorting by date and rating; its own statistics. Clicking an entry opens the wine detail view.
 
 ## Validation
 

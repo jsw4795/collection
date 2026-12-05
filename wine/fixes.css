@@ -16,3 +16,7 @@
 
 /* List thumbnails keep the whole bottle visible */
 .list-image img { display: block; position: absolute; top: 50%; left: 50%; width: auto; height: auto; max-width: calc(100% - 12px); max-height: calc(100% - 2px); object-fit: contain; transform: translate(-50%, -50%); }
+
+/* The page behind the open detail view does not scroll */
+html:has(.detail-dialog[open]) { overflow: hidden; }
+.detail-dialog { overscroll-behavior: contain; }
