@@ -697,6 +697,12 @@
           "title": "국밥같은 샴페인",
           "content": "대게랑 페어링 했다.\r\n대게먹다가 와인 먹기 좀 귀찮았다 ㅎ.. 장갑낀 손으로 와인잔 잡기 그래서\r\n역시나 고소한 향이 지배적이다.\r\n담에 먹을때는 조금 남겨놓고 다음날 먹어서 요거트 향을 다시 느껴봐야지"
         }
+      },
+      {
+        "date": "2026-12-06",
+        "quantity": 1,
+        "note": "예림이랑 연남동에서 콜키지 해서 마심, 콜키지 프리",
+        "review": null
       }
     ]
   },
@@ -1626,7 +1632,14 @@
         "note": null
       }
     ],
-    "consumptions": []
+    "consumptions": [
+      {
+        "date": "2026-12-06",
+        "quantity": 1,
+        "note": "예림이랑 연남동에서 콜키지 해서 마심, 콜키지 프리",
+        "review": null
+      }
+    ]
   },
   {
     "id": "moana-park-estate-estate-series-chardonnay",
