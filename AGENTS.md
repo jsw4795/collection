@@ -149,6 +149,7 @@ Each object in `wine/data/wines.json` represents one wine: the same product, vin
 - Buying a wine that already has a record appends to `purchases`. Otherwise add a record at the end of the file with the next `sourceId`, which `tools/check_data.py` prints.
 - Drinking a wine appends to `consumptions`. Do not edit purchase quantities to reduce stock. Use `"review": null` when the user gives no rating or review.
 - Append history entries in date order. Keep the user's own wording in `note` and `review`.
+- When the user does not remember when a bottle was drunk, use `"date": null` and keep their note. These entries count as consumed and are listed last in the 마신 기록 tab.
 - A consumption reduces stock immediately, even with a future date.
 - `price.amount` is the price of one bottle in KRW. The page formats every amount as KRW and ignores `currency` and `paidKrw`. For a foreign purchase, store the KRW value in `amount` and the original amount and rate in `note`.
 - `type` is one of `red`, `white`, `sparkling`, `rose`, `dessert`, `fortified`, `orange`, or `other`, or an array of these when several apply.
@@ -180,11 +181,11 @@ For both collections, maintain the read-only cards, list view, and detail view, 
 - Keep quick filters for type and owned wines, with owned wines shown by default, and filters for country, region, winery, and grape.
 - Keep sorting by name, latest purchase date, latest purchase price ascending/descending, latest personal rating, bottles owned descending, alcohol descending, vintage ascending, and longest held (date of the oldest bottle still owned, assuming the oldest purchase is drunk first). Unknown values sort last.
 - Statistics show bottles owned, distinct wines owned, bottles consumed, and total purchase value.
-- Keep the 마신 기록 tab (`journal.js`, `journal.css`, opened directly with `#journal`): one entry per consumption with its review and note, grouped by month; search over wine name, winery, review, and note; filters for year, type, and reviewed entries; sorting by date and rating; its own statistics. Clicking an entry opens the wine detail view.
+- Keep the 마신 기록 tab (`journal.js`, `journal.css`, opened directly with `#journal`): one entry per consumption with its review and note, grouped by month, with undated entries in a final group; search over wine name, winery, review, and note; filters for year, type, and reviewed entries; sorting by date and rating; its own statistics. Clicking an entry opens the wine detail view.
 
 ## Validation
 
-- After any data change, run `python3 tools/check_data.py --format`. It rewrites both JSON files in the standard layout, then checks schema, allowed values, IDs, dates, stock, and image files. Fix every error and review the warnings. One warning is known: `two-vines-cabernet-sauvignon` has an approximate consumption date.
+- After any data change, run `python3 tools/check_data.py --format`. It rewrites both JSON files in the standard layout, then checks schema, allowed values, IDs, dates, stock, and image files. Fix every error and review the warnings.
 - Then read `git diff` and confirm that only the intended records changed.
 - For application changes, serve the repository with any simple static HTTP server and check the browser console, empty data, populated data, responsive layout, and repository-subpath asset behavior.
 - Do not introduce a build command as part of validation.

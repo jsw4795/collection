@@ -67,7 +67,7 @@ PURCHASE = {
     "price": {"amount": NUM + NULL, "currency": STR, "paidKrw": INT + NULL},
     "quantity": INT, "note": STR + NULL,
 }
-CONSUMPTION = {"date": STR, "quantity": INT, "note": STR + NULL, "review": (dict,) + NULL}
+CONSUMPTION = {"date": STR + NULL, "quantity": INT, "note": STR + NULL, "review": (dict,) + NULL}
 REVIEW = {"rating": NUM + NULL, "title": STR + NULL, "content": STR + NULL}
 
 PURCHASE_TYPES = {"normal", "tax_free", "duty_free", None}
@@ -224,7 +224,7 @@ def check_wine(item):
         errors.append(f"{name}: more bottles consumed than purchased")
     first = min(p["date"] for p in item["purchases"])
     for entry in item["consumptions"]:
-        if entry["date"] < first:
+        if entry["date"] is not None and entry["date"] < first:
             warnings.append(f"{name}: consumed {entry['date']}, before first purchase {first}")
     return left
 

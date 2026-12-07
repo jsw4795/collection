@@ -4355,7 +4355,7 @@
     ],
     "consumptions": [
       {
-        "date": "2022-10-23",
+        "date": null,
         "quantity": 1,
         "note": "날짜 기억안남",
         "review": {
@@ -5565,7 +5565,7 @@
     ],
     "consumptions": [
       {
-        "date": "2023-05-26",
+        "date": null,
         "quantity": 1,
         "note": "언제인지 기억안남",
         "review": {
@@ -5755,7 +5755,7 @@
     ],
     "consumptions": [
       {
-        "date": "2022-10-23",
+        "date": null,
         "quantity": 1,
         "note": "기억안남",
         "review": null
@@ -5875,7 +5875,7 @@
     ],
     "consumptions": [
       {
-        "date": "2022-11-01",
+        "date": null,
         "quantity": 1,
         "note": "기억안남",
         "review": null
@@ -5935,7 +5935,7 @@
     ],
     "consumptions": [
       {
-        "date": "2022-11-13",
+        "date": null,
         "quantity": 1,
         "note": "날짜 기억안남",
         "review": {
@@ -5997,7 +5997,7 @@
     ],
     "consumptions": [
       {
-        "date": "2023-01-10",
+        "date": null,
         "quantity": 1,
         "note": "날짜 기억안남",
         "review": {
@@ -6062,7 +6062,7 @@
     ],
     "consumptions": [
       {
-        "date": "2022-12-01",
+        "date": null,
         "quantity": 1,
         "note": "기억안남",
         "review": null
@@ -6122,7 +6122,7 @@
     ],
     "consumptions": [
       {
-        "date": "2022-12-13",
+        "date": null,
         "quantity": 1,
         "note": "날짜 기억안남",
         "review": {
@@ -6186,7 +6186,7 @@
     ],
     "consumptions": [
       {
-        "date": "2022-11-18",
+        "date": null,
         "quantity": 1,
         "note": "날짜 기억안남",
         "review": {
@@ -6250,7 +6250,7 @@
     ],
     "consumptions": [
       {
-        "date": "2023-05-23",
+        "date": null,
         "quantity": 1,
         "note": "날짜 기억안남",
         "review": {
@@ -6314,7 +6314,7 @@
     ],
     "consumptions": [
       {
-        "date": "2023-03-18",
+        "date": null,
         "quantity": 1,
         "note": "기억안남",
         "review": null
@@ -6779,7 +6779,7 @@
     ],
     "consumptions": [
       {
-        "date": "2025-01-18",
+        "date": null,
         "quantity": 1,
         "note": "날짜 기억 안남",
         "review": {
@@ -6960,7 +6960,7 @@
     ],
     "consumptions": [
       {
-        "date": "2025-10-16",
+        "date": null,
         "quantity": 1,
         "note": "언제 먹었는지 기억 안남ㅋㅋㅋㅋ 먹고나서 바로바로 기록하는 습관을 유지하자",
         "review": null
