@@ -7291,5 +7291,69 @@
         "review": null
       }
     ]
+  },
+  {
+    "id": "babich-black-label-sauvignon-blanc",
+    "sourceId": 138,
+    "wine": {
+      "name": {
+        "ko": "배비치 블랙 라벨 소비뇽 블랑",
+        "en": "Babich Black Label Sauvignon Blanc"
+      },
+      "winery": "Babich",
+      "type": "white",
+      "country": "New Zealand",
+      "region": "Marlborough",
+      "appellation": "Marlborough",
+      "classification": null,
+      "vintage": 2025,
+      "isNonVintage": false,
+      "grapes": [
+        "Sauvignon Blanc"
+      ],
+      "alcohol": 13.0,
+      "bottle": {
+        "size": "standard",
+        "volumeMl": 750
+      },
+      "sweetness": null,
+      "productionMethod": null,
+      "aging": null,
+      "servingTemperature": null,
+      "foodPairing": [],
+      "description": "2025 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "vivino": {
+        "url": "https://www.vivino.com/en/babich-wines-limited-black-label-sauvignon-blanc/w/2002401?year=2025",
+        "rating": 4.0,
+        "ratingCount": 433,
+        "averagePrice": null
+      },
+      "image": "/images/babich-black-label-sauvignon-blanc.png"
+    },
+    "purchases": [
+      {
+        "date": "2026-12-06",
+        "store": "예림이가 가져옴",
+        "price": {
+          "amount": null,
+          "currency": "KRW",
+          "paidKrw": null
+        },
+        "quantity": 1,
+        "note": null
+      }
+    ],
+    "consumptions": [
+      {
+        "date": "2026-12-06",
+        "quantity": 1,
+        "note": null,
+        "review": {
+          "rating": 3.8,
+          "title": null,
+          "content": "얘도 과일 위주의 향이었어\n타피보다 더 신선한 과일의 느낌이 있었지\n근데 칠링이 제대로 안된 상태에서 먹어가지고 정확한 차이는 모르겠어"
+        }
+      }
+    ]
   }
 ]
