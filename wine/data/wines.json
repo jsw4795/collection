@@ -713,7 +713,7 @@
       },
       {
         "date": "2026-12-06",
-        "place": "연남동",
+        "place": "스테이크&파스타 블랑누아",
         "quantity": 1,
         "note": "예림이랑 연남동에서 콜키지 해서 마심, 콜키지 프리",
         "review": {
@@ -1669,7 +1669,7 @@
     "consumptions": [
       {
         "date": "2026-12-06",
-        "place": "연남동",
+        "place": "스테이크&파스타 블랑누아",
         "quantity": 1,
         "note": "예림이랑 연남동에서 콜키지 해서 마심, 콜키지 프리",
         "review": {
@@ -7385,7 +7385,7 @@
     "consumptions": [
       {
         "date": "2026-09-10",
-        "place": null,
+        "place": "스케줄 성수",
         "quantity": 1,
         "note": null,
         "review": null
@@ -7453,7 +7453,7 @@
     "consumptions": [
       {
         "date": "2026-12-06",
-        "place": null,
+        "place": "신촌",
         "quantity": 1,
         "note": null,
         "review": {
