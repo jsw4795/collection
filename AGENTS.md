@@ -138,8 +138,9 @@ Each object in `wine/data/wines.json` represents one wine: the same product, vin
   "consumptions": [
     {
       "date": "2026-10-04",
+      "place": "집",
       "quantity": 1,
-      "note": "집에서 마심",
+      "note": null,
       "review": { "rating": 3.8, "title": "한 줄 평", "content": null }
     }
   ]
@@ -148,7 +149,8 @@ Each object in `wine/data/wines.json` represents one wine: the same product, vin
 
 - Buying a wine that already has a record appends to `purchases`. Otherwise add a record at the end of the file with the next `sourceId`, which `tools/check_data.py` prints.
 - Drinking a wine appends to `consumptions`. Do not edit purchase quantities to reduce stock. Use `"review": null` when the user gives no rating or review.
-- Append history entries in date order. Keep the user's own wording in `note` and `review`.
+- Append history entries in date order. Keep the user's own wording in `place`, `note`, and `review`.
+- `consumptions[].place` is where the bottle was drunk. Use `null` when the user does not say or does not remember. Reuse existing spellings, such as `집`.
 - When the user does not remember when a bottle was drunk, use `"date": null` and keep their note. These entries count as consumed and are listed last in the 마신 기록 tab.
 - A consumption reduces stock immediately, even with a future date.
 - `price.amount` is the price of one bottle in KRW. The page formats every amount as KRW and ignores `currency` and `paidKrw`. For a foreign purchase, store the KRW value in `amount` and the original amount and rate in `note`.
@@ -181,7 +183,7 @@ For both collections, maintain the read-only cards, list view, and detail view, 
 - Keep quick filters for type and owned wines, with owned wines shown by default, and filters for country, region, winery, and grape.
 - Keep sorting by name, latest purchase date, latest purchase price ascending/descending, latest personal rating, bottles owned descending, alcohol descending, vintage ascending, and longest held (date of the oldest bottle still owned, assuming the oldest purchase is drunk first). Unknown values sort last.
 - Statistics show bottles owned, distinct wines owned, bottles consumed, and total purchase value.
-- Keep the 마신 기록 tab (`journal.js`, `journal.css`, opened directly with `#journal`): one entry per consumption with its review and note, grouped by month, with undated entries in a final group; search over wine name, winery, review, and note; filters for year, type, and reviewed entries; sorting by date and rating; its own statistics. Clicking an entry opens the wine detail view.
+- Keep the 마신 기록 tab (`journal.js`, `journal.css`, opened directly with `#journal`): one entry per consumption with its place, review, and note, grouped by month, with undated entries in a final group; search over wine name, winery, place, review, and note; filters for year, type, and reviewed entries; sorting by date and rating; its own statistics. Clicking an entry opens the wine detail view.
 
 ## Validation
 

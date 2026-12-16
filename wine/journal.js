@@ -19,7 +19,7 @@ function buildJournal() {
   journal.entries = state.wines.flatMap((w) => w.consumptions.map((c) => ({
     wine: w,
     c,
-    haystack: [w.wine.name.ko, w.wine.name.en, w.wine.winery, c.note, c.review?.title, c.review?.content]
+    haystack: [w.wine.name.ko, w.wine.name.en, w.wine.winery, c.place, c.note, c.review?.title, c.review?.content]
       .filter(Boolean).join(" ").toLocaleLowerCase("ko"),
   })));
 }
@@ -49,7 +49,7 @@ function journalEntry({ wine: w, c }) {
   return `<article class="journal-entry" data-journal-id="${escapeHtml(w.id)}">
     <div class="journal-thumb">${imageMarkup(w)}</div>
     <div class="journal-body">
-      <div class="journal-meta"><time>${journalDate(c.date)}</time>${c.quantity > 1 ? `<span>${c.quantity}병</span>` : ""}${r?.rating != null ? `<strong class="journal-rating">★ ${ratingText(r.rating)}</strong>` : ""}</div>
+      <div class="journal-meta"><time>${journalDate(c.date)}</time>${c.place ? `<span>${escapeHtml(c.place)}</span>` : ""}${c.quantity > 1 ? `<span>${c.quantity}병</span>` : ""}${r?.rating != null ? `<strong class="journal-rating">★ ${ratingText(r.rating)}</strong>` : ""}</div>
       <h3><button class="journal-wine" type="button">${escapeHtml(x.name.ko || x.name.en)}</button></h3>
       ${sub ? `<p class="journal-sub">${escapeHtml(sub)}</p>` : ""}
       ${r?.title ? `<p class="journal-title">${escapeHtml(r.title)}</p>` : ""}

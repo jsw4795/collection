@@ -67,7 +67,7 @@ PURCHASE = {
     "price": {"amount": NUM + NULL, "currency": STR, "paidKrw": INT + NULL},
     "quantity": INT, "note": STR + NULL,
 }
-CONSUMPTION = {"date": STR + NULL, "quantity": INT, "note": STR + NULL, "review": (dict,) + NULL}
+CONSUMPTION = {"date": STR + NULL, "place": STR + NULL, "quantity": INT, "note": STR + NULL, "review": (dict,) + NULL}
 REVIEW = {"rating": NUM + NULL, "title": STR + NULL, "content": STR + NULL}
 
 PURCHASE_TYPES = {"normal", "tax_free", "duty_free", None}
