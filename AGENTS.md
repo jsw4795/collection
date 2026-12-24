@@ -127,7 +127,7 @@ Each object in `wine/data/wines.json` represents one wine: the same product, vin
     "classification": null,
     "vintage": null,
     "isNonVintage": true,
-    "grapes": ["Garnacha"],
+    "grapes": ["Grenache"],
     "alcohol": 11.5,
     "bottle": { "size": "standard", "volumeMl": 750 },
     "sweetness": "Brut",
@@ -135,7 +135,7 @@ Each object in `wine/data/wines.json` represents one wine: the same product, vin
     "aging": null,
     "servingTemperature": "6-8°C",
     "foodPairing": [],
-    "description": "논빈티지 이 와인은 스페인에서 생산한 로제 스파클링 와인입니다. 주요 품종은 가르나차입니다.",
+    "description": "스페인에서 생산한 논빈티지 로제 스파클링 와인입니다. 품종은 그르나슈입니다.",
     "vivino": { "url": null, "rating": null, "ratingCount": null, "averagePrice": null },
     "image": "/images/example-cava-brut-rose.webp"
   },
@@ -170,7 +170,11 @@ Each object in `wine/data/wines.json` represents one wine: the same product, vin
 - `type` is one of `red`, `white`, `sparkling`, `rose`, `dessert`, `fortified`, `orange`, or `other`, or an array of these when several apply.
 - `bottle.size` is `half` (375 ml), `standard` (750 ml), `magnum` (1500 ml), `double-magnum` (3000 ml), or `other`.
 - Non-vintage wines use `"vintage": null, "isNonVintage": true`. If the vintage is merely unknown, use `null` and `false`.
-- Names of countries, regions, and grapes are in English. Reuse existing spellings, because the filters list each spelling separately. `description` is in Korean.
+- Names of countries, regions, and grapes are in English. Reuse existing spellings, because the filters list each spelling separately. `description` is in Korean and must agree with the country, type, vintage, and grapes.
+- `region` is a real wine region, or `null` when the wine has none below the country. `appellation` is the official name, with its suffix in Europe (`Champagne AOC`, `Cava DO`, `Vin Mousseux`). A village or cru such as Bouzy or Grand Cru is not an appellation; a cru goes in `classification`.
+- Use one name per grape: `Syrah`, `Grenache`, `Pinot Noir`, `Pinot Blanc`, `Moscato`. Use `Blend` only when the label says so and the varieties are unknown.
+- `alcohol`, grapes, and aging can differ by vintage. Take them from the producer or importer for the record's own vintage, and keep `null` when no source states them.
+- `vivino` holds only values from Vivino, never a shop or producer link or price.
 - When the same wine needs another record, distinguish the ID by vintage (`-2022`) or size (`-magnum`). Some older IDs end in a source number; leave them.
 - Wine records have no `createdAt` or `updatedAt`.
 - Save images for new wines in `wine/images/`, named after the record ID. Do not link to remote images. Records of the same product in another size or vintage may share one file.

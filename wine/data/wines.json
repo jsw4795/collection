@@ -33,7 +33,7 @@
         "Aperitif",
         "Seafood"
       ],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 피노 뫼니에 · 샤르도네입니다.",
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/164942645",
         "rating": 4.1,
@@ -136,7 +136,7 @@
         "Aperitif",
         "Seafood"
       ],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 피노 뫼니에 · 샤르도네입니다.",
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/156715939",
         "rating": 4.1,
@@ -202,7 +202,7 @@
       "grapes": [
         "Sauvignon Blanc"
       ],
-      "alcohol": 12.5,
+      "alcohol": 13.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
@@ -211,8 +211,12 @@
       "productionMethod": null,
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2021 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "foodPairing": [
+        "Aperitif",
+        "Salads",
+        "Fish"
+      ],
+      "description": "뉴질랜드에서 생산한 2021 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1694639",
         "rating": 4.1,
@@ -291,7 +295,7 @@
         "Pinot Meunier",
         "Chardonnay"
       ],
-      "alcohol": 12.5,
+      "alcohol": 12,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
@@ -299,9 +303,14 @@
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 피노 뫼니에 · 샤르도네입니다.",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Seafood",
+        "Maki",
+        "Tartare",
+        "Carpaccio"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/164942636",
         "rating": 4.3,
@@ -357,9 +366,14 @@
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 피노 뫼니에 · 샤르도네입니다.",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Aperitif",
+        "King prawns",
+        "Gravlax",
+        "Beef tartare"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 로제 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/158947297",
         "rating": 4,
@@ -408,7 +422,7 @@
       "country": "Spain",
       "region": "Cava",
       "appellation": "Cava DO",
-      "classification": null,
+      "classification": "Reserva",
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
@@ -424,9 +438,14 @@
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다. 주요 품종은 자렐로 · 마카베오 · 파렐랴다입니다.",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Rice dishes",
+        "Fish",
+        "Meat",
+        "Dessert"
+      ],
+      "description": "스페인에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 자렐로, 마카베오, 파렐랴다입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1947458",
         "rating": 3.8,
@@ -490,9 +509,13 @@
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2008 빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 샤르도네 · 피노 누아입니다.",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Oysters with ginger and lemon",
+        "Grilled sole",
+        "Milk chocolate with mango and passion fruit"
+      ],
+      "description": "프랑스에서 생산한 2008 빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 누아입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1565612",
         "rating": 4.5,
@@ -528,7 +551,7 @@
       "type": "sparkling",
       "country": "France",
       "region": "Champagne",
-      "appellation": "Bouzy",
+      "appellation": "Champagne AOC",
       "classification": "Grand Cru",
       "vintage": null,
       "isNonVintage": true,
@@ -543,9 +566,11 @@
       "sweetness": "Brut Nature",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아입니다.",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Aperitif"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 품종은 피노 누아입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1519570",
         "rating": 3.8,
@@ -598,9 +623,9 @@
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
+      "servingTemperature": "8°C",
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 피노 뫼니에 · 샤르도네입니다.",
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/3408351",
         "rating": 3.8,
@@ -745,17 +770,22 @@
         "Cabernet Franc",
         "Carménère"
       ],
-      "alcohol": 15,
+      "alcohol": 14,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
+      "sweetness": "Dry",
       "productionMethod": null,
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2019 빈티지 이 와인은 칠레에서 생산한 레드 와인입니다. 주요 품종은 카베르네 소비뇽 · 카베르네 프랑 · 카르메네르입니다.",
+      "aging": "18 months in barrel, 50% new",
+      "servingTemperature": "16-18°C",
+      "foodPairing": [
+        "Red meat",
+        "Aged cheese",
+        "Stews",
+        "Pasta"
+      ],
+      "description": "칠레에서 생산한 2019 빈티지 레드 와인입니다. 주요 품종은 카베르네 소비뇽, 카베르네 프랑, 카르메네르입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1933146",
         "rating": 4.1,
@@ -808,7 +838,7 @@
       "vintage": 2019,
       "isNonVintage": false,
       "grapes": [
-        "Shiraz/Syrah"
+        "Syrah"
       ],
       "alcohol": 13.8,
       "bottle": {
@@ -818,9 +848,14 @@
       "sweetness": null,
       "productionMethod": null,
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2019 빈티지 이 와인은 미국에서 생산한 레드 와인입니다. 주요 품종은 쉬라즈/시라입니다.",
+      "servingTemperature": "16-18°C",
+      "foodPairing": [
+        "Grilled lamb chops",
+        "Barbecue ribs",
+        "Aged cheddar",
+        "Mushroom risotto"
+      ],
+      "description": "미국에서 생산한 2019 빈티지 레드 와인입니다. 품종은 시라입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/3742175",
         "rating": 3.7,
@@ -881,9 +916,13 @@
       "sweetness": "Sweet",
       "productionMethod": "Fortified",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 포르투갈에서 생산한 주정강화 와인입니다.",
+      "servingTemperature": "12-13°C",
+      "foodPairing": [
+        "Milk desserts",
+        "Caramel desserts",
+        "Vanilla desserts"
+      ],
+      "description": "포르투갈에서 생산한 논빈티지 주정강화 와인입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/2353432",
         "rating": 3.7,
@@ -944,11 +983,16 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2020 빈티지 이 와인은 이탈리아에서 생산한 레드 와인입니다. 주요 품종은 바르베라입니다.",
+      "productionMethod": "Stainless steel fermentation",
+      "aging": "Minimum 16 months; 3 months in large French oak casks, then stainless steel and bottle",
+      "servingTemperature": "18°C",
+      "foodPairing": [
+        "Pasta with tomato sauce",
+        "Pizza",
+        "Fish",
+        "White meat"
+      ],
+      "description": "이탈리아에서 생산한 2020 빈티지 레드 와인입니다. 품종은 바르베라입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1513611",
         "rating": 3.7,
@@ -996,7 +1040,7 @@
       "type": "red",
       "country": "France",
       "region": "Languedoc",
-      "appellation": "Languedoc",
+      "appellation": "Languedoc AOC",
       "classification": null,
       "vintage": 2016,
       "isNonVintage": false,
@@ -1011,11 +1055,14 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
+      "productionMethod": "Hand-harvested, destemmed, 15-20 day maceration in stainless steel, part barrel-aged",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2016 빈티지 이 와인은 프랑스에서 생산한 레드 와인입니다. 주요 품종은 그르나슈 · 무르베드르입니다.",
+      "servingTemperature": "18°C",
+      "foodPairing": [
+        "Grilled meats",
+        "Mediterranean dishes"
+      ],
+      "description": "프랑스에서 생산한 2016 빈티지 레드 와인입니다. 주요 품종은 그르나슈, 시라, 무르베드르입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/160217179",
         "rating": 3.9,
@@ -1070,17 +1117,22 @@
       "grapes": [
         "Pinot Noir"
       ],
-      "alcohol": 12.5,
+      "alcohol": 13,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
       "sweetness": null,
       "productionMethod": null,
-      "aging": null,
+      "aging": "8-10 months in barrels or stainless steel vats",
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2020 빈티지 이 와인은 프랑스에서 생산한 레드 와인입니다. 주요 품종은 피노 누아입니다.",
+      "foodPairing": [
+        "Red meats",
+        "Roasts",
+        "Pork tenderloin",
+        "Soft cheeses"
+      ],
+      "description": "프랑스에서 생산한 2020 빈티지 레드 와인입니다. 품종은 피노 누아입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1471186",
         "rating": 3.6,
@@ -1121,9 +1173,9 @@
       "vintage": 2020,
       "isNonVintage": false,
       "grapes": [
-        "Shiraz/Syrah"
+        "Syrah"
       ],
-      "alcohol": 13.5,
+      "alcohol": 14.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
@@ -1132,8 +1184,13 @@
       "productionMethod": null,
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2020 빈티지 이 와인은 미국에서 생산한 레드 와인입니다. 주요 품종은 쉬라즈/시라입니다.",
+      "foodPairing": [
+        "Red meat",
+        "BBQ",
+        "Pasta",
+        "Hard cheese"
+      ],
+      "description": "미국에서 생산한 2020 빈티지 레드 와인입니다. 품종은 시라입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/3844217",
         "rating": 4.1,
@@ -1181,12 +1238,16 @@
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
-      "productionMethod": null,
+      "sweetness": "Off-Dry",
+      "productionMethod": "Tank fermentation, filtered before bottling",
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "이 와인은 독일에서 생산한 화이트 와인입니다. 주요 품종은 리슬링입니다.",
+      "foodPairing": [
+        "Shellfish",
+        "Fish",
+        "Cheese"
+      ],
+      "description": "독일에서 생산한 화이트 와인입니다. 품종은 리슬링입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1520604",
         "rating": 3.8,
@@ -1251,7 +1312,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2022 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "description": "뉴질랜드에서 생산한 2022 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1904451",
         "rating": 3.9,
@@ -1320,7 +1381,7 @@
       "winery": "Félix Solís",
       "type": "white",
       "country": "Spain",
-      "region": "Castilla",
+      "region": null,
       "appellation": null,
       "classification": null,
       "vintage": null,
@@ -1336,11 +1397,16 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 스페인에서 생산한 화이트 와인입니다. 주요 품종은 베르데호 · 소비뇽 블랑 · 샤르도네입니다.",
+      "productionMethod": "Stainless steel fermentation",
+      "aging": "2-3 months on lees; Chardonnay 3 months in French oak",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Aperitif",
+        "Pasta",
+        "Paella",
+        "Grilled fish"
+      ],
+      "description": "스페인에서 생산한 논빈티지 화이트 와인입니다. 주요 품종은 베르데호, 소비뇽 블랑, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/154618477",
         "rating": 4,
@@ -1400,12 +1466,12 @@
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
-      "productionMethod": null,
+      "sweetness": "Dry",
+      "productionMethod": "Cool fermentation in stainless steel",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2021 빈티지 이 와인은 미국에서 생산한 화이트 와인입니다. 주요 품종은 리슬링입니다.",
+      "description": "미국에서 생산한 2021 빈티지 화이트 와인입니다. 품종은 리슬링입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1559115",
         "rating": 3.8,
@@ -1470,7 +1536,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2022 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "description": "뉴질랜드에서 생산한 2022 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/4925264",
         "rating": 3.8,
@@ -1547,17 +1613,20 @@
       "grapes": [
         "Sauvignon Blanc"
       ],
-      "alcohol": 13,
+      "alcohol": 12,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
-      "productionMethod": null,
+      "sweetness": "Dry",
+      "productionMethod": "Stainless steel fermentation, small portion wild-fermented in barrel",
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2022 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "foodPairing": [
+        "Barbecued seafood",
+        "Creamy pasta"
+      ],
+      "description": "뉴질랜드에서 생산한 2022 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/3068136",
         "rating": 4.1,
@@ -1634,17 +1703,17 @@
       "grapes": [
         "Sauvignon Blanc"
       ],
-      "alcohol": 13,
+      "alcohol": 12.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
+      "sweetness": "Dry",
       "productionMethod": null,
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2022 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "description": "뉴질랜드에서 생산한 2022 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/153024126",
         "rating": 4,
@@ -1709,7 +1778,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2020 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 샤르도네입니다.",
+      "description": "뉴질랜드에서 생산한 2020 빈티지 화이트 와인입니다. 품종은 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/45043589",
         "rating": 3.6,
@@ -1769,12 +1838,15 @@
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
+      "sweetness": "Dry",
       "productionMethod": null,
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2020 빈티지 이 와인은 미국에서 생산한 화이트 와인입니다. 주요 품종은 샤르도네입니다.",
+      "foodPairing": [
+        "Roast chicken",
+        "Creamy seafood pasta"
+      ],
+      "description": "미국에서 생산한 2020 빈티지 화이트 와인입니다. 품종은 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/4065555",
         "rating": 3.9,
@@ -1835,12 +1907,12 @@
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
-      "productionMethod": null,
-      "aging": null,
-      "servingTemperature": null,
+      "sweetness": "Sweet",
+      "productionMethod": "Botrytised grapes, fermented in oak barrels (90% new)",
+      "aging": "18-24 months in barrels",
+      "servingTemperature": "9-10°C",
       "foodPairing": [],
-      "description": "2014 빈티지 이 와인은 프랑스에서 생산한 디저트 와인입니다. 주요 품종은 세미용 · 소비뇽 블랑입니다.",
+      "description": "프랑스에서 생산한 2014 빈티지 디저트 와인입니다. 주요 품종은 세미용, 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1526096",
         "rating": 4.3,
@@ -1895,9 +1967,13 @@
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2020 빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 모나스트렐입니다.",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Fish",
+        "Chicken",
+        "Salads"
+      ],
+      "description": "스페인에서 생산한 2020 빈티지 로제 스파클링 와인입니다. 주요 품종은 피노 누아, 모나스트렐입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/141428376",
         "rating": 3.4,
@@ -1972,7 +2048,7 @@
         "Xarel-lo",
         "Parellada"
       ],
-      "alcohol": 12,
+      "alcohol": 11.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
@@ -1980,9 +2056,14 @@
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다. 주요 품종은 마카베오 · 자렐로 · 파렐랴다입니다.",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Appetizers",
+        "Rice dishes",
+        "Pasta",
+        "Game meat"
+      ],
+      "description": "스페인에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 마카베오, 자렐로, 파렐랴다입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1474180",
         "rating": 3.6,
@@ -2029,25 +2110,26 @@
       "winery": "Henkell",
       "type": "sparkling",
       "country": "Germany",
-      "region": "German Wine",
+      "region": null,
       "appellation": null,
       "classification": null,
       "vintage": 2019,
       "isNonVintage": false,
       "grapes": [
-        "Blend"
+        "Chardonnay",
+        "Pinot Blanc"
       ],
       "alcohol": 11.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
-      "productionMethod": null,
+      "sweetness": "Brut",
+      "productionMethod": "Charmat Method",
       "aging": null,
-      "servingTemperature": null,
+      "servingTemperature": "6-8°C",
       "foodPairing": [],
-      "description": "2019 빈티지 이 와인은 독일에서 생산한 스파클링 와인입니다. 주요 품종은 블렌드입니다.",
+      "description": "독일에서 생산한 2019 빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/2089748",
         "rating": 3.5,
@@ -2094,8 +2176,8 @@
       "winery": "Henri Leblanc",
       "type": "sparkling",
       "country": "France",
-      "region": "Champagne",
-      "appellation": "Champagne AOC",
+      "region": null,
+      "appellation": "Vin Mousseux",
       "classification": null,
       "vintage": null,
       "isNonVintage": true,
@@ -2112,7 +2194,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 샤르도네입니다.",
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 품종은 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/2501207",
         "rating": 3.5,
@@ -2176,8 +2258,9 @@
       "vintage": 2020,
       "isNonVintage": false,
       "grapes": [
-        "Parellada",
         "Xarel-lo",
+        "Macabeo",
+        "Parellada",
         "Chardonnay"
       ],
       "alcohol": 11.5,
@@ -2189,8 +2272,13 @@
       "productionMethod": "Traditional Method",
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2020 빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다. 주요 품종은 파렐랴다 · 자렐로 · 샤르도네입니다.",
+      "foodPairing": [
+        "Aperitif",
+        "Soft cheeses",
+        "Fresh fruit",
+        "White meats"
+      ],
+      "description": "스페인에서 생산한 2020 빈티지 스파클링 와인입니다. 주요 품종은 자렐로, 마카베오, 파렐랴다, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1556440",
         "rating": 3.9,
@@ -2239,7 +2327,7 @@
       "country": "Spain",
       "region": "Cava",
       "appellation": "Cava DO",
-      "classification": null,
+      "classification": "Reserva",
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
@@ -2255,9 +2343,14 @@
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다. 주요 품종은 자렐로 · 마카베오 · 파렐랴다입니다.",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Rice dishes",
+        "Fish",
+        "Meat",
+        "Dessert"
+      ],
+      "description": "스페인에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 자렐로, 마카베오, 파렐랴다입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1947458",
         "rating": 3.8,
@@ -2339,7 +2432,7 @@
       "country": "Spain",
       "region": "Cava",
       "appellation": "Cava DO",
-      "classification": null,
+      "classification": "Reserva",
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
@@ -2352,12 +2445,14 @@
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": "Semi-Sec",
+      "sweetness": "Demi-Sec",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다. 주요 품종은 자렐로 · 마카베오 · 파렐랴다입니다.",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Dessert"
+      ],
+      "description": "스페인에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 자렐로, 마카베오, 파렐랴다입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1747080",
         "rating": 3.8,
@@ -2410,7 +2505,10 @@
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
-        "Blend"
+        "Xarel-lo",
+        "Macabeo",
+        "Parellada",
+        "Chardonnay"
       ],
       "alcohol": 12,
       "bottle": {
@@ -2419,10 +2517,10 @@
       },
       "sweetness": "Extra Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
+      "aging": "Minimum 30 months on lees",
+      "servingTemperature": "6-8°C",
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다. 주요 품종은 블렌드입니다.",
+      "description": "스페인에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 자렐로, 마카베오, 파렐랴다, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/156003984",
         "rating": 3.8,
@@ -2491,13 +2589,13 @@
       "winery": "Santero",
       "type": "sparkling",
       "country": "Italy",
-      "region": "Piemonte",
+      "region": "Piedmont",
       "appellation": null,
       "classification": null,
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
-        "Pinot Noir",
+        "Pinot Blanc",
         "Chardonnay"
       ],
       "alcohol": 11.5,
@@ -2508,9 +2606,14 @@
       "sweetness": "Brut",
       "productionMethod": null,
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 이탈리아에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 샤르도네입니다.",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Seafood",
+        "Fish",
+        "Chicken",
+        "Salad"
+      ],
+      "description": "이탈리아에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 블랑, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1507125",
         "rating": 3.4,
@@ -2571,11 +2674,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": null,
+      "productionMethod": "Carbonated",
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2021 빈티지 이 와인은 뉴질랜드에서 생산한 스파클링 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "foodPairing": [
+        "Aperitif",
+        "Fresh shellfish"
+      ],
+      "description": "뉴질랜드에서 생산한 2021 빈티지 스파클링 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/2816508",
         "rating": 4,
@@ -2665,7 +2771,7 @@
         "red"
       ],
       "country": "Italy",
-      "region": "Brachetto d'Acqui",
+      "region": "Piedmont",
       "appellation": "Brachetto d'Acqui DOCG",
       "classification": null,
       "vintage": 2020,
@@ -2673,7 +2779,7 @@
       "grapes": [
         "Brachetto"
       ],
-      "alcohol": 7,
+      "alcohol": 7.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
@@ -2681,9 +2787,14 @@
       "sweetness": "Sweet",
       "productionMethod": "Charmat Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2020 빈티지 이 와인은 이탈리아에서 생산한 스파클링 와인입니다. 주요 품종은 브라케토입니다.",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Fresh strawberries",
+        "Fruit salad",
+        "Fruit pies",
+        "Small pastries"
+      ],
+      "description": "이탈리아에서 생산한 2020 빈티지 레드 스파클링 와인입니다. 품종은 브라케토입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1469028",
         "rating": 4,
@@ -2759,7 +2870,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 블렌드입니다.",
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/3821147",
         "rating": 3.7,
@@ -2800,7 +2911,8 @@
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
-        "Pinot Noir"
+        "Pinot Noir",
+        "Pinot Meunier"
       ],
       "alcohol": 12,
       "bottle": {
@@ -2810,9 +2922,14 @@
       "sweetness": "Extra Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아입니다.",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Aperitif",
+        "Salty snacks",
+        "Vegetarian dishes",
+        "Fish or light meat"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/160578274",
         "rating": 4,
@@ -2871,7 +2988,7 @@
       "type": "sparkling",
       "country": "France",
       "region": "Champagne",
-      "appellation": "Bouzy",
+      "appellation": "Champagne AOC",
       "classification": "Grand Cru",
       "vintage": null,
       "isNonVintage": true,
@@ -2885,10 +3002,14 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아입니다.",
+      "aging": "36 months on lees",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Aperitif",
+        "Fish appetizers",
+        "Spaghetti with clams"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 품종은 피노 누아입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1481457",
         "rating": 3.9,
@@ -2936,7 +3057,7 @@
       "type": "sparkling",
       "country": "France",
       "region": "Champagne",
-      "appellation": "Bouzy",
+      "appellation": "Champagne AOC",
       "classification": "Grand Cru",
       "vintage": null,
       "isNonVintage": true,
@@ -2950,10 +3071,12 @@
       },
       "sweetness": "Brut Nature",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아입니다.",
+      "aging": "36 months on lees",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Aperitif"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 품종은 피노 누아입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1519570",
         "rating": 3.8,
@@ -2989,12 +3112,12 @@
       "type": "sparkling",
       "country": "France",
       "region": "Champagne",
-      "appellation": "Bouzy",
+      "appellation": "Champagne AOC",
       "classification": "Grand Cru",
       "vintage": 2016,
       "isNonVintage": false,
       "grapes": [
-        "Pinot Noir"
+        "Chardonnay"
       ],
       "alcohol": 12,
       "bottle": {
@@ -3004,9 +3127,9 @@
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
+      "servingTemperature": "6-8°C",
       "foodPairing": [],
-      "description": "2016 빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아입니다.",
+      "description": "프랑스에서 생산한 2016 빈티지 스파클링 와인입니다. 품종은 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/149627254",
         "rating": 4.1,
@@ -3051,17 +3174,22 @@
         "Pinot Noir",
         "Pinot Meunier"
       ],
-      "alcohol": 12,
+      "alcohol": 12.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 샤르도네 · 피노 누아 · 피노 뫼니에입니다.",
+      "aging": "3-4 years in the cellar",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Burrata and tomatoes",
+        "Artichokes and aubergines",
+        "Cantal and Mimolette cheese",
+        "Fresh figs"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 누아, 피노 뫼니에입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/164942648",
         "rating": 4.2,
@@ -3113,10 +3241,14 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 피노 뫼니에 · 샤르도네입니다.",
+      "aging": "About 3 years in the cellar",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Sea bream tartare with citrus",
+        "Tender poultry",
+        "Truffled Brie"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/164942773",
         "rating": 4.1,
@@ -3175,7 +3307,7 @@
       "type": "sparkling",
       "country": "France",
       "region": "Champagne",
-      "appellation": "Premier Cru",
+      "appellation": "Champagne AOC",
       "classification": "Premier Cru",
       "vintage": null,
       "isNonVintage": true,
@@ -3191,10 +3323,10 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
+      "aging": "About 2 years in bottle",
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 샤르도네 · 피노 뫼니에입니다.",
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네, 피노 뫼니에입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1881194",
         "rating": 4.1,
@@ -3239,17 +3371,22 @@
         "Pinot Noir",
         "Pinot Meunier"
       ],
-      "alcohol": 12,
+      "alcohol": 12.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 샤르도네 · 피노 누아 · 피노 뫼니에입니다.",
+      "aging": "Minimum 36 months on lees",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Aperitif",
+        "Fish",
+        "Sushi",
+        "Sashimi"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 누아, 피노 뫼니에입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1561557",
         "rating": 3.9,
@@ -3300,10 +3437,15 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 샤르도네입니다.",
+      "aging": "Minimum 2 years on lees in French oak barrels",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Foie gras",
+        "Caviar blinis",
+        "Oysters",
+        "Grilled sea fish"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/164942768",
         "rating": 4.1,
@@ -3356,9 +3498,14 @@
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 샤르도네 · 피노 누아 · 피노 뫼니에입니다.",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Aperitif",
+        "Fish appetizers",
+        "Crustaceans",
+        "Shellfish"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 누아, 피노 뫼니에입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/164943041",
         "rating": 3.9,
@@ -3394,7 +3541,7 @@
       "type": "sparkling",
       "country": "France",
       "region": "Champagne",
-      "appellation": "Grand Cru",
+      "appellation": "Champagne AOC",
       "classification": "Grand Cru",
       "vintage": null,
       "isNonVintage": true,
@@ -3409,10 +3556,10 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
+      "aging": "24-30 months on lees (varies by release)",
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 샤르도네입니다.",
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/32160670",
         "rating": 4.1,
@@ -3448,7 +3595,7 @@
       "type": "sparkling",
       "country": "France",
       "region": "Champagne",
-      "appellation": "Bouzy",
+      "appellation": "Champagne AOC",
       "classification": "Grand Cru",
       "vintage": null,
       "isNonVintage": true,
@@ -3464,8 +3611,12 @@
       "productionMethod": "Traditional Method",
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아입니다.",
+      "foodPairing": [
+        "Aperitif",
+        "Seared foie gras",
+        "Scallops with truffle"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 품종은 피노 누아입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/2820244",
         "rating": 4.1,
@@ -3516,10 +3667,15 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2014 빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 샤르도네입니다.",
+      "aging": "Minimum 5 years on lees, at least 12 months after disgorgement",
+      "servingTemperature": "10-12°C",
+      "foodPairing": [
+        "White tarama with truffle",
+        "Eggs with chorizo emulsion",
+        "Chaource cheese",
+        "Mushroom and Parmesan risotto"
+      ],
+      "description": "프랑스에서 생산한 2014 빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/3827551",
         "rating": 4.2,
@@ -3564,7 +3720,8 @@
       "isNonVintage": false,
       "grapes": [
         "Pinot Noir",
-        "Chardonnay"
+        "Chardonnay",
+        "Pinot Meunier"
       ],
       "alcohol": 12.5,
       "bottle": {
@@ -3573,10 +3730,15 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2013 빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 샤르도네입니다.",
+      "aging": "Minimum 6 years in the cellar",
+      "servingTemperature": "12°C",
+      "foodPairing": [
+        "Seared salmon",
+        "Seared tuna",
+        "Pigeon",
+        "Duck breast"
+      ],
+      "description": "프랑스에서 생산한 2013 빈티지 로제 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네, 피노 뫼니에입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1519030",
         "rating": 4.5,
@@ -3627,10 +3789,15 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 샤르도네입니다.",
+      "aging": "Minimum 5 years on lees",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Aperitif",
+        "Quail",
+        "Monkfish",
+        "Jerk chicken"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/15534057",
         "rating": 4,
@@ -3678,12 +3845,12 @@
       "type": "red",
       "country": "Chile",
       "region": "Central Valley",
-      "appellation": null,
+      "appellation": "Central Valley",
       "classification": null,
       "vintage": 2022,
       "isNonVintage": false,
       "grapes": [
-        "Cabernet Sauvignon"
+        "Blend"
       ],
       "alcohol": null,
       "bottle": {
@@ -3695,7 +3862,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2022 빈티지 이 와인은 칠레에서 생산한 레드 와인입니다. 주요 품종은 카베르네 소비뇽입니다.",
+      "description": "칠레에서 생산한 2022 빈티지 레드 와인입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/167541358",
         "rating": 3.5,
@@ -3755,10 +3922,15 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 피노 뫼니에 · 샤르도네입니다.",
+      "aging": "30 months on lees",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Aperitif",
+        "Oysters",
+        "King prawn croquettes",
+        "Razor clam"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1915404",
         "rating": 4,
@@ -3834,7 +4006,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다. 주요 품종은 모스카토입니다.",
+      "description": "스페인에서 생산한 논빈티지 스파클링 와인입니다. 품종은 모스카토입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/168437017",
         "rating": 3.6,
@@ -3891,17 +4063,21 @@
         "Pinot Noir",
         "Pinot Meunier"
       ],
-      "alcohol": null,
+      "alcohol": 12.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 호주에서 생산한 스파클링 와인입니다. 주요 품종은 샤르도네 · 피노 누아 · 피노 뫼니에입니다.",
+      "aging": "18 months on lees",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Fresh seafood",
+        "Cheese board",
+        "Soft goat's cheese"
+      ],
+      "description": "호주에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 누아, 피노 뫼니에입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/3236000",
         "rating": 3.6,
@@ -3949,8 +4125,8 @@
       "type": "red",
       "country": "Chile",
       "region": "Central Valley",
-      "appellation": null,
-      "classification": null,
+      "appellation": "Central Valley",
+      "classification": "Reserva",
       "vintage": 2021,
       "isNonVintage": false,
       "grapes": [
@@ -3963,10 +4139,14 @@
       },
       "sweetness": null,
       "productionMethod": null,
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2021 빈티지 이 와인은 칠레에서 생산한 레드 와인입니다. 주요 품종은 카베르네 소비뇽입니다.",
+      "aging": "Barrel aged",
+      "servingTemperature": "18-20°C",
+      "foodPairing": [
+        "Red meat",
+        "Well-seasoned dishes",
+        "Aged cheese"
+      ],
+      "description": "칠레에서 생산한 2021 빈티지 레드 와인입니다. 품종은 카베르네 소비뇽입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1471290",
         "rating": 3.5,
@@ -4049,7 +4229,7 @@
         "rose"
       ],
       "country": "Germany",
-      "region": "Saale-Unstrut",
+      "region": null,
       "appellation": null,
       "classification": null,
       "vintage": null,
@@ -4063,9 +4243,12 @@
       "sweetness": "Sec",
       "productionMethod": null,
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 독일에서 생산한 스파클링 와인입니다.",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Aperitif",
+        "Summer salads"
+      ],
+      "description": "독일에서 생산한 논빈티지 로제 스파클링 와인입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/157161091",
         "rating": 3.1,
@@ -4121,20 +4304,25 @@
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
-        "Garnacha",
-        "Pinot Noir"
+        "Pinot Noir",
+        "Grenache",
+        "Chardonnay"
       ],
-      "alcohol": 12,
+      "alcohol": 11.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": "Brut",
+      "sweetness": "Demi-Sec",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다. 주요 품종은 가르나차 · 피노 누아입니다.",
+      "aging": "Minimum 10 months",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Light salads",
+        "Acorn-fed ham",
+        "White pork sausage"
+      ],
+      "description": "스페인에서 생산한 논빈티지 로제 스파클링 와인입니다. 주요 품종은 피노 누아, 그르나슈, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/164943494",
         "rating": 3.8,
@@ -4182,26 +4370,28 @@
       "type": "white",
       "country": "Italy",
       "region": "Veneto",
-      "appellation": null,
+      "appellation": "Veneto IGT",
       "classification": null,
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
-        "Garganega",
-        "Chardonnay",
-        "Sauvignon Blanc"
+        "Garganega"
       ],
       "alcohol": 13,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
-      "productionMethod": null,
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 이탈리아에서 생산한 화이트 와인입니다. 주요 품종은 가르가네가 · 샤르도네 · 소비뇽 블랑입니다.",
+      "sweetness": "Dry",
+      "productionMethod": "Briefly dried grapes, 12 h skin contact, stainless steel fermentation",
+      "aging": "Partly aged in French oak barrels",
+      "servingTemperature": "10-12°C",
+      "foodPairing": [
+        "Fish",
+        "Shellfish",
+        "Fresh cheese"
+      ],
+      "description": "이탈리아에서 생산한 논빈티지 화이트 와인입니다. 품종은 가르가네가입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/142049174",
         "rating": 4,
@@ -4262,11 +4452,16 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
+      "productionMethod": "Partial malolactic fermentation, French oak influence",
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2021 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "foodPairing": [
+        "Lamb chops",
+        "Casseroles",
+        "Chinese food",
+        "Cheese"
+      ],
+      "description": "뉴질랜드에서 생산한 2021 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/161500240",
         "rating": 4.1,
@@ -4321,17 +4516,22 @@
       "grapes": [
         "Sauvignon Blanc"
       ],
-      "alcohol": 13,
+      "alcohol": 12.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
+      "productionMethod": "Some skin contact, malolactic fermentation, French oak influence",
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2022 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "foodPairing": [
+        "Lamb chops",
+        "Casseroles",
+        "Chinese food",
+        "Cheese"
+      ],
+      "description": "뉴질랜드에서 생산한 2022 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/161500240",
         "rating": 4.1,
@@ -4391,12 +4591,12 @@
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
-      "productionMethod": null,
+      "sweetness": "Off-Dry",
+      "productionMethod": "Cool fermentation",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2020 빈티지 이 와인은 미국에서 생산한 화이트 와인입니다. 주요 품종은 리슬링입니다.",
+      "description": "미국에서 생산한 2020 빈티지 화이트 와인입니다. 품종은 리슬링입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1634407",
         "rating": 3.8,
@@ -4451,7 +4651,7 @@
       "grapes": [
         "Sauvignon Blanc"
       ],
-      "alcohol": 13,
+      "alcohol": 12.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
@@ -4461,7 +4661,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2022 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "description": "뉴질랜드에서 생산한 2022 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/4833647",
         "rating": 3.8,
@@ -4547,8 +4747,11 @@
       "productionMethod": null,
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2021 빈티지 이 와인은 스페인에서 생산한 화이트 와인입니다. 주요 품종은 알바리뇨입니다.",
+      "foodPairing": [
+        "Seafood",
+        "Tapas"
+      ],
+      "description": "스페인에서 생산한 2021 빈티지 화이트 와인입니다. 품종은 알바리뇨입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/154826013",
         "rating": 4,
@@ -4612,12 +4815,12 @@
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
+      "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
+      "aging": "Minimum 9 months on lees",
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다. 주요 품종은 트레파트 · 피노 누아입니다.",
+      "description": "스페인에서 생산한 논빈티지 로제 스파클링 와인입니다. 주요 품종은 트레파트, 피노 누아입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/170098712",
         "rating": 3.3,
@@ -4672,17 +4875,21 @@
       "grapes": [
         "Pinot Gris"
       ],
-      "alcohol": 13,
+      "alcohol": 13.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
-      "productionMethod": null,
-      "aging": null,
+      "sweetness": "Dry",
+      "productionMethod": "Stainless steel fermentation, 5% in old French barrels",
+      "aging": "3 months on lees",
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2023 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 피노 그리입니다.",
+      "foodPairing": [
+        "Roast meat",
+        "Grilled vegetables",
+        "Berry desserts"
+      ],
+      "description": "뉴질랜드에서 생산한 2023 빈티지 화이트 와인입니다. 품종은 피노 그리입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/4879183",
         "rating": 3.8,
@@ -4723,7 +4930,7 @@
       "vintage": 2023,
       "isNonVintage": false,
       "grapes": [
-        "Malagouzia"
+        "Malagousia"
       ],
       "alcohol": 13.5,
       "bottle": {
@@ -4731,11 +4938,16 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2023 빈티지 이 와인은 그리스에서 생산한 화이트 와인입니다. 주요 품종은 말라구지아입니다.",
+      "productionMethod": "Cold skin contact; fermented in stainless steel, partly in French oak",
+      "aging": "Several months on lees",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Seafood",
+        "Poultry",
+        "Pasta with light sauces",
+        "Fresh salads"
+      ],
+      "description": "그리스에서 생산한 2023 빈티지 화이트 와인입니다. 품종은 말라구지아입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/4883522",
         "rating": 4.2,
@@ -4785,11 +4997,15 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
+      "productionMethod": "Stainless steel fermentation",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2021 빈티지 이 와인은 프랑스에서 생산한 레드 와인입니다. 주요 품종은 카베르네 소비뇽입니다.",
+      "servingTemperature": "16-18°C",
+      "foodPairing": [
+        "Red meat",
+        "Roast beef",
+        "Pasta"
+      ],
+      "description": "프랑스에서 생산한 2021 빈티지 레드 와인입니다. 주요 품종은 카베르네 소비뇽, 시라입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/30309066",
         "rating": 3.7,
@@ -4849,12 +5065,16 @@
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
+      "sweetness": "Off-Dry",
       "productionMethod": null,
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2021 빈티지 이 와인은 미국에서 생산한 화이트 와인입니다. 주요 품종은 리슬링입니다.",
+      "foodPairing": [
+        "Korean BBQ ribs",
+        "Curry",
+        "Garlic chilli prawns"
+      ],
+      "description": "미국에서 생산한 2021 빈티지 화이트 와인입니다. 품종은 리슬링입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1565762",
         "rating": 3.8,
@@ -4915,11 +5135,15 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 이탈리아에서 생산한 화이트 와인입니다. 주요 품종은 베르멘티노입니다.",
+      "productionMethod": "Brief cold skin maceration, stainless steel fermentation",
+      "aging": "Stainless steel, no oak",
+      "servingTemperature": "10-12°C",
+      "foodPairing": [
+        "Fish",
+        "Starters",
+        "Raw fish"
+      ],
+      "description": "이탈리아에서 생산한 논빈티지 화이트 와인입니다. 품종은 베르멘티노입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/164176873",
         "rating": 3.6,
@@ -4972,7 +5196,7 @@
       "vintage": 2019,
       "isNonVintage": false,
       "grapes": [
-        "Shiraz/Syrah"
+        "Syrah"
       ],
       "alcohol": 14.8,
       "bottle": {
@@ -4984,7 +5208,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2019 빈티지 이 와인은 호주에서 생산한 레드 와인입니다. 주요 품종은 쉬라즈/시라입니다.",
+      "description": "호주에서 생산한 2019 빈티지 레드 와인입니다. 품종은 시라입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/159955010",
         "rating": 3.6,
@@ -5020,7 +5244,7 @@
       "type": "white",
       "country": "Italy",
       "region": "Piedmont",
-      "appellation": null,
+      "appellation": "Piemonte DOC",
       "classification": null,
       "vintage": 2022,
       "isNonVintage": false,
@@ -5037,7 +5261,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2022 빈티지 이 와인은 이탈리아에서 생산한 화이트 와인입니다. 주요 품종은 샤르도네입니다.",
+      "description": "이탈리아에서 생산한 2022 빈티지 화이트 와인입니다. 품종은 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/6045989",
         "rating": 4,
@@ -5090,9 +5314,11 @@
       "vintage": 2021,
       "isNonVintage": false,
       "grapes": [
-        "Blend"
+        "Xarel-lo",
+        "Macabeo",
+        "Parellada"
       ],
-      "alcohol": null,
+      "alcohol": 11.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
@@ -5100,9 +5326,14 @@
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2021 빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다. 주요 품종은 블렌드입니다.",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Aperitif",
+        "Fish",
+        "Seafood",
+        "Salads"
+      ],
+      "description": "스페인에서 생산한 2021 빈티지 스파클링 와인입니다. 주요 품종은 자렐로, 마카베오, 파렐랴다입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/171187357",
         "rating": 3.5,
@@ -5149,28 +5380,33 @@
       "winery": "Piccini",
       "type": "white",
       "country": "Italy",
-      "region": "Toscana",
+      "region": null,
       "appellation": null,
       "classification": null,
       "vintage": null,
-      "isNonVintage": false,
+      "isNonVintage": true,
       "grapes": [
+        "Viognier",
         "Chardonnay",
         "Vermentino",
-        "Pecorino",
-        "Viognier"
+        "Pecorino"
       ],
       "alcohol": 13,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
-      "productionMethod": null,
+      "sweetness": "Dry",
+      "productionMethod": "Stainless steel fermentation",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "이 와인은 이탈리아에서 생산한 화이트 와인입니다. 주요 품종은 샤르도네 · 베르멘티노 · 페코리노 · 비오니에입니다.",
+      "servingTemperature": "10-12°C",
+      "foodPairing": [
+        "Fish appetizers",
+        "White meat",
+        "Fresh cheese",
+        "Fried fish"
+      ],
+      "description": "이탈리아에서 생산한 논빈티지 화이트 와인입니다. 주요 품종은 비오니에, 샤르도네, 베르멘티노, 페코리노입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/2481318",
         "rating": 3.6,
@@ -5235,7 +5471,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2023 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "description": "뉴질랜드에서 생산한 2023 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/2656504",
         "rating": 4,
@@ -5299,7 +5535,8 @@
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
-        "Blend"
+        "Sémillon",
+        "Merlot"
       ],
       "alcohol": 11.5,
       "bottle": {
@@ -5310,8 +5547,12 @@
       "productionMethod": "Traditional Method",
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 블렌드입니다.",
+      "foodPairing": [
+        "Aperitif",
+        "Shellfish",
+        "Vegetables"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 세미용, 메를로입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/172181121",
         "rating": 3.8,
@@ -5404,10 +5645,15 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 샤르도네 · 피노 뫼니에입니다.",
+      "aging": "Minimum 3 years on lees",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Aperitif",
+        "Fish",
+        "Shellfish",
+        "Poultry"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네, 피노 뫼니에입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1655483",
         "rating": 4.2,
@@ -5451,17 +5697,22 @@
         "Pinot Noir",
         "Chardonnay"
       ],
-      "alcohol": 12,
+      "alcohol": 12.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2015 빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 샤르도네입니다.",
+      "aging": "6-7 years on lees on average, 6-12 months after disgorgement",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Caviar blinis",
+        "Shellfish",
+        "Lobster",
+        "Salt-crusted sea bass"
+      ],
+      "description": "프랑스에서 생산한 2015 빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1496773",
         "rating": 4.6,
@@ -5512,10 +5763,15 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2013 빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 샤르도네입니다.",
+      "aging": "At least 8 years in the cellar",
+      "servingTemperature": "10-12°C",
+      "foodPairing": [
+        "Aperitif",
+        "Shrimp carpaccio",
+        "Grilled langoustines",
+        "Turbot"
+      ],
+      "description": "프랑스에서 생산한 2013 빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1540082",
         "rating": 4.6,
@@ -5556,7 +5812,8 @@
       "vintage": 2015,
       "isNonVintage": false,
       "grapes": [
-        "Pinot Noir"
+        "Pinot Noir",
+        "Chardonnay"
       ],
       "alcohol": 12.5,
       "bottle": {
@@ -5565,10 +5822,15 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2015 빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아입니다.",
+      "aging": "6 years in the house cellars",
+      "servingTemperature": "10-12°C",
+      "foodPairing": [
+        "Pea gnocchi with green apple",
+        "Bottarga",
+        "Smoked eel",
+        "Smoked ham"
+      ],
+      "description": "프랑스에서 생산한 2015 빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1513886",
         "rating": 4.5,
@@ -5609,9 +5871,11 @@
       "vintage": 2020,
       "isNonVintage": false,
       "grapes": [
-        "Blend"
+        "Macabeo",
+        "Parellada",
+        "Xarel-lo"
       ],
-      "alcohol": null,
+      "alcohol": 11.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
@@ -5619,9 +5883,14 @@
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2020 빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다. 주요 품종은 블렌드입니다.",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Aperitif",
+        "Fish",
+        "Seafood",
+        "Salads"
+      ],
+      "description": "스페인에서 생산한 2020 빈티지 스파클링 와인입니다. 주요 품종은 마카베오, 파렐랴다, 자렐로입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/171187357",
         "rating": 3.5,
@@ -5682,11 +5951,11 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
+      "productionMethod": "Stainless steel fermentation",
       "aging": null,
-      "servingTemperature": null,
+      "servingTemperature": "16-18°C",
       "foodPairing": [],
-      "description": "2021 빈티지 이 와인은 아르헨티나에서 생산한 레드 와인입니다. 주요 품종은 말벡입니다.",
+      "description": "아르헨티나에서 생산한 2021 빈티지 레드 와인입니다. 품종은 말벡입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1521765",
         "rating": 3.8,
@@ -5733,7 +6002,7 @@
       "winery": "Dos Copas",
       "type": "sparkling",
       "country": "Spain",
-      "region": "Vino de España",
+      "region": null,
       "appellation": null,
       "classification": null,
       "vintage": null,
@@ -5745,13 +6014,13 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
+      "productionMethod": "Frizzante",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 스페인에서 생산한 스파클링 와인입니다.",
+      "description": "스페인에서 생산한 논빈티지 스파클링 와인입니다.",
       "vivino": {
-        "url": "https://www.shinsegae-lnb.com/html/product/wineView.html?idx=2228&s_brand=&s_style=&s_food=&s_daily=&s_sort=N&s_type=0&s_nation=0&s_region=0&s_page=1&s_data=",
+        "url": null,
         "rating": null,
         "ratingCount": 0,
         "averagePrice": null
@@ -5796,7 +6065,7 @@
       "winery": "Gancia",
       "type": "sparkling",
       "country": "Italy",
-      "region": "Prosecco",
+      "region": "Veneto",
       "appellation": "Prosecco DOC",
       "classification": null,
       "vintage": null,
@@ -5812,9 +6081,13 @@
       "sweetness": "Dry",
       "productionMethod": "Charmat Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 이탈리아에서 생산한 스파클링 와인입니다. 주요 품종은 글레라입니다.",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Aperitif",
+        "Starters",
+        "First courses"
+      ],
+      "description": "이탈리아에서 생산한 논빈티지 스파클링 와인입니다. 품종은 글레라입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/135368169",
         "rating": 4,
@@ -5875,7 +6148,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2021 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "description": "뉴질랜드에서 생산한 2021 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/19420826",
         "rating": 4,
@@ -5919,7 +6192,7 @@
       "type": "white",
       "country": "Chile",
       "region": "Leyda Valley",
-      "appellation": null,
+      "appellation": "Leyda Valley",
       "classification": null,
       "vintage": 2020,
       "isNonVintage": false,
@@ -5936,7 +6209,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2020 빈티지 이 와인은 칠레에서 생산한 화이트 와인입니다. 주요 품종은 샤르도네입니다.",
+      "description": "칠레에서 생산한 2020 빈티지 화이트 와인입니다. 품종은 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/167254290",
         "rating": 3.6,
@@ -5980,7 +6253,7 @@
       "type": "red",
       "country": "Spain",
       "region": "Castilla y León",
-      "appellation": "Ribera del Duero DO",
+      "appellation": "Vino de la Tierra de Castilla y León",
       "classification": null,
       "vintage": 2018,
       "isNonVintage": false,
@@ -5993,11 +6266,11 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
-      "aging": null,
-      "servingTemperature": null,
+      "productionMethod": "Spontaneous fermentation in stainless steel",
+      "aging": "Aged in American oak barrels",
+      "servingTemperature": "12-14°C",
       "foodPairing": [],
-      "description": "2018 빈티지 이 와인은 스페인에서 생산한 레드 와인입니다. 주요 품종은 템프라니요입니다.",
+      "description": "스페인에서 생산한 2018 빈티지 레드 와인입니다. 품종은 템프라니요입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/164397025",
         "rating": 4,
@@ -6044,7 +6317,7 @@
       "winery": "Henkell",
       "type": "sparkling",
       "country": "Germany",
-      "region": "German Wine",
+      "region": null,
       "appellation": null,
       "classification": null,
       "vintage": null,
@@ -6055,12 +6328,12 @@
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": "Dry-Sec",
-      "productionMethod": null,
+      "sweetness": "Sec",
+      "productionMethod": "Charmat Method",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 독일에서 생산한 스파클링 와인입니다.",
+      "description": "독일에서 생산한 논빈티지 스파클링 와인입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/164942918",
         "rating": 3.5,
@@ -6110,7 +6383,7 @@
         "rose"
       ],
       "country": "Germany",
-      "region": "German Wine",
+      "region": null,
       "appellation": null,
       "classification": null,
       "vintage": null,
@@ -6121,12 +6394,15 @@
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": "Dry-Sec",
-      "productionMethod": null,
+      "sweetness": "Sec",
+      "productionMethod": "Charmat Method",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 독일에서 생산한 스파클링 와인입니다.",
+      "servingTemperature": "6-8°C",
+      "foodPairing": [
+        "Exotic fruits",
+        "Cocktails"
+      ],
+      "description": "독일에서 생산한 논빈티지 로제 스파클링 와인입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1470565",
         "rating": 3.4,
@@ -6187,7 +6463,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2017 빈티지 이 와인은 미국에서 생산한 레드 와인입니다. 주요 품종은 메를로입니다.",
+      "description": "미국에서 생산한 2017 빈티지 레드 와인입니다. 품종은 메를로입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/3192031",
         "rating": 3.5,
@@ -6251,8 +6527,12 @@
       "productionMethod": null,
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2018 빈티지 이 와인은 미국에서 생산한 레드 와인입니다. 주요 품종은 카베르네 소비뇽입니다.",
+      "foodPairing": [
+        "Steak",
+        "Roast lamb",
+        "Hard cheeses"
+      ],
+      "description": "미국에서 생산한 2018 빈티지 레드 와인입니다. 품종은 카베르네 소비뇽입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/1531110",
         "rating": 3.5,
@@ -6299,15 +6579,15 @@
       "winery": "Atilius",
       "type": "sparkling",
       "country": "Italy",
-      "region": "Vino d'Italia",
+      "region": null,
       "appellation": null,
       "classification": null,
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
-        "Moscato Bianco"
+        "Moscato"
       ],
-      "alcohol": null,
+      "alcohol": 6.5,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
@@ -6317,7 +6597,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 이탈리아에서 생산한 스파클링 와인입니다. 주요 품종은 모스카토 비앙코입니다.",
+      "description": "이탈리아에서 생산한 논빈티지 스파클링 와인입니다. 품종은 모스카토입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/166528881",
         "rating": 3.4,
@@ -6370,19 +6650,20 @@
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
-        "Blend"
+        "Chardonnay",
+        "Pinot Noir"
       ],
-      "alcohol": null,
+      "alcohol": 11,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
       "sweetness": null,
       "productionMethod": null,
-      "aging": null,
+      "aging": "Matured on lees",
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 호주에서 생산한 스파클링 와인입니다. 주요 품종은 블렌드입니다.",
+      "description": "호주에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 누아입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/2152359",
         "rating": 3.3,
@@ -6426,7 +6707,7 @@
       "type": "sparkling",
       "country": "France",
       "region": "Burgundy",
-      "appellation": null,
+      "appellation": "Vin Mousseux",
       "classification": null,
       "vintage": null,
       "isNonVintage": true,
@@ -6443,7 +6724,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 샤르도네입니다.",
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 품종은 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/156844456",
         "rating": null,
@@ -6529,10 +6810,13 @@
       },
       "sweetness": "Brut",
       "productionMethod": "Traditional Method",
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 프랑스에서 생산한 스파클링 와인입니다. 주요 품종은 피노 누아 · 피노 뫼니에 · 샤르도네입니다.",
+      "aging": "Minimum 24 months on lees",
+      "servingTemperature": "8-10°C",
+      "foodPairing": [
+        "Aperitif",
+        "Seafood"
+      ],
+      "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/164942645",
         "rating": 4.1,
@@ -6582,11 +6866,15 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
+      "productionMethod": "Stainless steel fermentation",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2022 빈티지 이 와인은 프랑스에서 생산한 레드 와인입니다. 주요 품종은 카베르네 소비뇽입니다.",
+      "servingTemperature": "16-18°C",
+      "foodPairing": [
+        "Red meat",
+        "Roast beef",
+        "Pasta"
+      ],
+      "description": "프랑스에서 생산한 2022 빈티지 레드 와인입니다. 주요 품종은 카베르네 소비뇽, 시라입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/30309066",
         "rating": 3.7,
@@ -6662,16 +6950,16 @@
       "winery": "Piccini",
       "type": "red",
       "country": "Italy",
-      "region": "Toscana",
+      "region": null,
       "appellation": null,
       "classification": null,
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
-        "Merlot",
         "Primitivo",
+        "Montepulciano",
         "Nero d'Avola",
-        "Montepulciano"
+        "Merlot"
       ],
       "alcohol": 14,
       "bottle": {
@@ -6680,10 +6968,14 @@
       },
       "sweetness": null,
       "productionMethod": null,
-      "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 이탈리아에서 생산한 레드 와인입니다. 주요 품종은 메를로 · 프리미티보 · 네로 다볼라 · 몬테풀치아노입니다.",
+      "aging": "Wood aging; Montepulciano about 12 months",
+      "servingTemperature": "18-20°C",
+      "foodPairing": [
+        "Red meat",
+        "Game",
+        "Medium-aged cheese"
+      ],
+      "description": "이탈리아에서 생산한 논빈티지 레드 와인입니다. 주요 품종은 프리미티보, 몬테풀치아노, 네로 다볼라, 메를로입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/164942584",
         "rating": 3.8,
@@ -6718,7 +7010,7 @@
       "winery": "Asconi",
       "type": "dessert",
       "country": "Moldova",
-      "region": "Moldova",
+      "region": "Codru",
       "appellation": null,
       "classification": null,
       "vintage": null,
@@ -6726,17 +7018,21 @@
       "grapes": [
         "Riesling"
       ],
-      "alcohol": null,
+      "alcohol": 9.5,
       "bottle": {
         "size": "other",
         "volumeMl": 500
       },
       "sweetness": "Sweet",
-      "productionMethod": null,
+      "productionMethod": "Stainless steel fermentation",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 몰도바에서 생산한 디저트 와인입니다. 주요 품종은 리슬링입니다.",
+      "servingTemperature": "4-6°C",
+      "foodPairing": [
+        "Fresh fruit",
+        "Pastries",
+        "White chocolate"
+      ],
+      "description": "몰도바에서 생산한 논빈티지 디저트 와인입니다. 품종은 리슬링입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/149885144",
         "rating": 3.9,
@@ -6779,17 +7075,17 @@
       "grapes": [
         "Sauvignon Blanc"
       ],
-      "alcohol": 13.5,
+      "alcohol": 13,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
+      "productionMethod": "Cool batch fermentation with a range of yeasts",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2023 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "description": "뉴질랜드에서 생산한 2023 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/4914950",
         "rating": 4.2,
@@ -6842,7 +7138,7 @@
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
-        "Blend"
+        "Tempranillo"
       ],
       "alcohol": 11,
       "bottle": {
@@ -6854,7 +7150,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 스페인에서 생산한 기타 와인입니다. 주요 품종은 블렌드입니다.",
+      "description": "스페인에서 생산한 논빈티지 상그리아입니다. 품종은 템프라니요입니다.",
       "vivino": {
         "url": "https://www.vivino.com/wines/161818437",
         "rating": 3.1,
@@ -6907,9 +7203,10 @@
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
-        "Blend"
+        "Grenache",
+        "Tempranillo"
       ],
-      "alcohol": 14.5,
+      "alcohol": 14,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
@@ -6919,7 +7216,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "논빈티지 이 와인은 스페인에서 생산한 레드 와인입니다. 주요 품종은 블렌드입니다.",
+      "description": "스페인에서 생산한 논빈티지 레드 와인입니다. 주요 품종은 그르나슈, 템프라니요입니다.",
       "vivino": {
         "url": "https://www.vivino.com/ES/en/es-paniza-high-mountains-red-blend/w/12825337",
         "rating": null,
@@ -6967,17 +7264,22 @@
         "size": "standard",
         "volumeMl": 750
       },
-      "sweetness": null,
+      "sweetness": "Sweet",
       "productionMethod": null,
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 미국에서 생산한 기타 와인입니다. 주요 품종은 체리입니다.",
+      "foodPairing": [
+        "Blue cheese",
+        "Cheddar",
+        "Salty appetizers",
+        "Desserts"
+      ],
+      "description": "미국에서 생산한 논빈티지 체리 와인입니다. 포도 대신 체리로 만들었습니다.",
       "vivino": {
-        "url": "https://www.chateauchantal.com/product/bubbly-cherry",
+        "url": null,
         "rating": null,
         "ratingCount": null,
-        "averagePrice": 26609
+        "averagePrice": null
       },
       "image": "/images/WINE_776dd8a9-0758-4f06-9917-4a8a1683be19.webp"
     },
@@ -7037,7 +7339,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2024 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "description": "뉴질랜드에서 생산한 2024 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US/en/allan-scott-special-edition-henri-matisse_blue-nude-sauvignon-blanc/w/12133850",
         "rating": 3.7,
@@ -7102,7 +7404,7 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
-      "description": "2020 빈티지 이 와인은 루마니아에서 생산한 오렌지 와인입니다. 주요 품종은 뮈스카 오토넬 · 리슬링 · 소비뇽 블랑 · 게뷔르츠트라미너 · 피노 그리입니다.",
+      "description": "루마니아에서 생산한 2020 빈티지 오렌지 와인입니다. 주요 품종은 뮈스카 오토넬, 리슬링, 소비뇽 블랑, 게뷔르츠트라미너, 피노 그리입니다.",
       "vivino": {
         "url": "https://www.vivino.com/SG/en/cramele-recas-orange-natural/w/7443820?ref=nav-search",
         "rating": 3.4,
@@ -7154,8 +7456,12 @@
       "productionMethod": null,
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2024 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "foodPairing": [
+        "Grilled seafood",
+        "Garlic prawns",
+        "Asparagus with hollandaise"
+      ],
+      "description": "뉴질랜드에서 생산한 2024 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/US-CA/en/wines/4914950",
         "rating": 4.2,
@@ -7198,17 +7504,22 @@
       "grapes": [
         "Sauvignon Blanc"
       ],
-      "alcohol": 13.5,
+      "alcohol": 13,
       "bottle": {
         "size": "standard",
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
+      "productionMethod": "Stainless steel fermentation",
       "aging": null,
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2025 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "foodPairing": [
+        "White meat",
+        "Seafood",
+        "Oysters",
+        "Summer salad"
+      ],
+      "description": "뉴질랜드에서 생산한 2025 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/en/rapaura-springs-reserve-marlborough-sauvignon-blanc/w/2469416?ref=nav-search",
         "rating": 4.2,
@@ -7285,12 +7596,14 @@
       "type": "rose",
       "country": "France",
       "region": "Languedoc",
-      "appellation": "Languedoc",
+      "appellation": "Languedoc AOC",
       "classification": null,
       "vintage": 2021,
       "isNonVintage": false,
       "grapes": [
-        "Blend"
+        "Grenache",
+        "Syrah",
+        "Cinsault"
       ],
       "alcohol": 13,
       "bottle": {
@@ -7298,11 +7611,15 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
+      "productionMethod": "Destemmed, chilled to 8°C and pressed for rosé juice",
       "aging": null,
-      "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2021 빈티지 이 와인은 프랑스에서 생산한 로제 와인입니다. 주요 품종은 블렌드입니다.",
+      "servingTemperature": "10°C",
+      "foodPairing": [
+        "Aperitif",
+        "Shellfish",
+        "Subtly spiced dishes"
+      ],
+      "description": "프랑스에서 생산한 2021 빈티지 로제 와인입니다. 주요 품종은 그르나슈, 시라, 생소입니다.",
       "vivino": {
         "url": "https://www.vivino.com/en/cote-des-roses-rose/w/3180824?ref=nav-search",
         "rating": 3.9,
@@ -7358,8 +7675,8 @@
       "vintage": null,
       "isNonVintage": true,
       "grapes": [
-        "Pinot Bianco",
-        "Pinot Nero",
+        "Pinot Blanc",
+        "Pinot Noir",
         "Chardonnay"
       ],
       "alcohol": 11,
@@ -7371,10 +7688,14 @@
       "productionMethod": "Frizzante",
       "aging": null,
       "servingTemperature": "6-8°C",
-      "foodPairing": [],
-      "description": "논빈티지 이 와인은 이탈리아 베네토에서 생산한 달콤한 로제 프리잔떼입니다. 주요 품종은 피노 비앙코 · 피노 네로 · 샤르도네입니다.",
+      "foodPairing": [
+        "Aperitif",
+        "Appetizers",
+        "Snacks"
+      ],
+      "description": "이탈리아 베네토에서 생산한 논빈티지 로제 프리잔떼입니다. 주요 품종은 피노 블랑, 피노 누아, 샤르도네입니다.",
       "vivino": {
-        "url": null,
+        "url": "https://www.vivino.com/en/pasqua-vigneti-e-cantine-sweet-rose-frizzante-dolce/w/7309445",
         "rating": 3.7,
         "ratingCount": 1042,
         "averagePrice": null
@@ -7436,11 +7757,16 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": null,
-      "aging": null,
+      "productionMethod": "Stainless steel fermentation, 15% wild yeast, 15% malolactic",
+      "aging": "Portion lees-stirred for at least 4 months",
       "servingTemperature": null,
-      "foodPairing": [],
-      "description": "2025 빈티지 이 와인은 뉴질랜드에서 생산한 화이트 와인입니다. 주요 품종은 소비뇽 블랑입니다.",
+      "foodPairing": [
+        "Veal",
+        "Seafood",
+        "Oysters",
+        "Mild chicken korma"
+      ],
+      "description": "뉴질랜드에서 생산한 2025 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
         "url": "https://www.vivino.com/en/babich-wines-limited-black-label-sauvignon-blanc/w/2002401?year=2025",
         "rating": 4.0,
