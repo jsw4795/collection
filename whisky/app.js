@@ -54,22 +54,6 @@ function formatMoney(amount, currency) {
   }
 }
 
-function priceMarkup(item) {
-  const price = item.purchase?.price ?? {};
-  const original = formatMoney(price.amount, price.currency);
-  const krw = krwValue(item);
-  if (price.currency && price.currency !== "KRW" && original !== "-" && krw !== null) {
-    return `${price.paidKrw == null ? "약 " : ""}${escapeHtml(formatKrw(krw))}<small class="price-original">${escapeHtml(original)}</small>`;
-  }
-  return escapeHtml(original !== "-" ? original : formatKrw(krw));
-}
-
-function stars(rating) {
-  if (rating === null || rating === undefined) return "-";
-  const rounded = Math.round(Number(rating));
-  return `<span class="stars" aria-hidden="true">${"★".repeat(rounded)}${"☆".repeat(Math.max(0, 5 - rounded))}</span> ${escapeHtml(rating)}`;
-}
-
 function imageMarkup(item, className = "") {
   const name = item.whisky?.nameKo || item.whisky?.name || "위스키";
   const url = assetUrl(item.whisky?.image);
@@ -111,7 +95,6 @@ function populateFilters() {
     country: (item) => item.whisky?.country,
     region: (item) => item.whisky?.region,
     category: (item) => item.whisky?.category,
-    status: (item) => item.bottle?.status,
     purchaseCountry: (item) => item.purchase?.place?.country,
   };
   Object.entries(configs).forEach(([key, getter]) => {
@@ -119,10 +102,21 @@ function populateFilters() {
     uniqueValues(getter).forEach((value) => {
       const option = document.createElement("option");
       option.value = value;
-      option.textContent = key === "status" ? (labels.status[value] ?? value) : value;
+      option.textContent = key === "country" || key === "purchaseCountry" ? flagged(value) : ko(value);
       select.append(option);
     });
   });
+}
+
+// Status chips with the number of bottles in each.
+function populateStatusChips() {
+  const count = (status) => state.whiskies.filter((item) => !status || item.bottle?.status === status).length;
+  $("#status-chips").innerHTML = ["", ...Object.keys(labels.status).filter(count)].map((status) => `<button type="button" data-status="${status}" aria-pressed="${status === ""}">${status ? `<i class="status-dot ${status}"></i>` : ""}${status ? labels.status[status] : "전체"} <small>${count(status)}</small></button>`).join("");
+}
+
+function setStatus(status) {
+  state.filters.status = status;
+  $$("#status-chips [data-status]").forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.status === status)));
 }
 
 function matches(item) {
@@ -163,47 +157,46 @@ function sortItems(items) {
   return [...items].sort(sorters[state.sort] ?? sorters.name);
 }
 
+// Which color dot a category gets.
+function whiskyKind(category) {
+  const kinds = [[/cognac/i, "cognac"], [/bourbon|tennessee|rye/i, "bourbon"], [/single malt/i, "malt"], [/blend/i, "blend"]];
+  return kinds.find(([pattern]) => pattern.test(category ?? ""))?.[1] ?? "other";
+}
+
+const originLine = (whisky) => `<span class="flag">${flag(whisky.country)}</span>${escapeHtml(ko(whisky.region ?? whisky.country))}`;
+const levelTrack = (item) => item.bottle?.status === "opened" && item.bottle.remainingPercent != null
+  ? `<span class="card-level" role="img" aria-label="남은 양 ${item.bottle.remainingPercent}%"><i style="width:${item.bottle.remainingPercent}%"></i></span>` : "";
+const priceTag = (item) => krwValue(item) == null ? "가격 모름" : formatKrw(krwValue(item));
+
 function cardMarkup(item) {
-  const whisky = item.whisky ?? {};
-  const location = [whisky.country, whisky.region].filter(Boolean).join(" · ");
-  const facts = [location, whisky.category, whisky.age != null ? `${whisky.age}년` : null, whisky.abv != null ? `${whisky.abv}%` : null, whisky.volumeMl != null ? `${whisky.volumeMl}ml` : null].filter(Boolean);
+  const whisky = item.whisky ?? {}, status = item.bottle?.status;
+  const badges = [whisky.age != null ? `${whisky.age}년` : null, whisky.abv != null ? `${whisky.abv}%` : null, whisky.volumeMl != null ? `${whisky.volumeMl}ml` : null].filter(Boolean);
   return `
-    <button class="whisky-card" type="button" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(whisky.nameKo || whisky.name)} 상세 보기">
+    <button class="whisky-card" type="button" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(whiskyName(item))} 상세 보기">
       <div class="card-image">
         ${imageMarkup(item)}
-        <span class="card-status"><i class="status-dot ${escapeHtml(item.bottle?.status)}"></i>${escapeHtml(labels.status[item.bottle?.status] ?? "상태 미상")}</span>
+        <span class="card-type">${kindDot(whiskyKind(whisky.category))}${escapeHtml(ko(whisky.category) ?? "위스키")}</span>
+        <span class="card-status${isOwned(item) ? "" : " empty"}"><i class="status-dot ${escapeHtml(status)}"></i>${escapeHtml(status === "opened" && item.bottle.remainingPercent != null ? `${item.bottle.remainingPercent}%` : labels.status[status] ?? "상태 모름")}</span>
+        ${levelTrack(item)}
       </div>
       <div class="card-body">
-        <p class="card-kicker">${escapeHtml(whisky.distillery)}</p>
-        <h3 class="product-name${whisky.nameKo ? "" : " english-only-name"}">${escapeHtml(whisky.nameKo || whisky.name)}</h3>
-        ${whisky.nameKo && whisky.name ? `<p class="english-name">${escapeHtml(whisky.name)}</p>` : ""}
-        <div class="card-facts">${facts.map((fact) => `<span>${escapeHtml(fact)}</span>`).join("") || "<span>-</span>"}</div>
-        <div class="card-footer">
-          <div class="card-price"><span>구매가격</span><strong>${priceMarkup(item)}</strong></div>
-          ${ratingValue(item) != null ? `<div class="card-rating"><span>내 평점</span><strong>${stars(ratingValue(item))}</strong></div>` : ""}
-        </div>
+        <p class="card-origin">${originLine(whisky)}</p>
+        <h3 class="product-name">${escapeHtml(whiskyName(item))}</h3>
+        <div class="wine-identifiers">${badges.map((badge) => `<span class="vintage-badge">${escapeHtml(badge)}</span>`).join("")}</div>
+        <div class="card-footer"><strong>${priceTag(item)}</strong>${scoreBadge(ratingValue(item))}</div>
       </div>
     </button>`;
 }
 
 function listMarkup(item) {
-  const whisky = item.whisky ?? {};
-  const name = whisky.nameKo || whisky.name;
+  const whisky = item.whisky ?? {}, status = item.bottle?.status;
   return `
-    <button class="whisky-list-item" type="button" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(name)} 상세 보기">
+    <button class="whisky-list-item" type="button" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(whiskyName(item))} 상세 보기">
       <div class="list-image">${listImageMarkup(item)}</div>
-      <div class="list-content">
-        <div class="list-primary">
-          <h3 class="product-name${whisky.nameKo ? "" : " english-only-name"}">${escapeHtml(name)}</h3>
-          ${whisky.nameKo && whisky.name ? `<p>${escapeHtml(whisky.name)}</p>` : ""}
-        </div>
-        <div class="list-facts">
-          <div class="list-fact"><span>국가</span><strong>${escapeHtml(text(whisky.country))}</strong></div>
-          <div class="list-fact"><span>도수</span><strong>${whisky.abv != null ? `${escapeHtml(whisky.abv)}%` : "-"}</strong></div>
-          <div class="list-fact list-price"><span>구매가격</span><strong>${priceMarkup(item)}</strong></div>
-          ${item.purchase?.date ? `<div class="list-fact"><span>구매일</span><strong>${escapeHtml(item.purchase.date)}</strong></div>` : ""}
-        </div>
-      </div>
+      <div class="list-main"><h3>${escapeHtml(whiskyName(item))}</h3><p>${originLine(whisky)} · ${escapeHtml([whisky.age != null ? `${whisky.age}년` : null, whisky.abv != null ? `${whisky.abv}%` : null, whisky.volumeMl != null ? `${whisky.volumeMl}ml` : null].filter(Boolean).join(" · "))}</p></div>
+      <div class="list-kind">${kindDot(whiskyKind(whisky.category))}${escapeHtml(ko(whisky.category) ?? "위스키")}</div>
+      <div class="list-stock"><i class="status-dot ${escapeHtml(status)}"></i>${escapeHtml(labels.status[status] ?? "상태 모름")}${levelTrack(item)}</div>
+      <div class="list-end"><strong>${priceTag(item)}</strong>${scoreBadge(ratingValue(item))}</div>
     </button>`;
 }
 
@@ -233,84 +226,18 @@ function render() {
   $$("#card-grid [data-id]").forEach((item) => item.addEventListener("click", () => openDetail(item.dataset.id)));
 }
 
-function detailRow(label, value, wide = false, raw = false) {
-  if (value === "-" || value === "") return "";
-  return `<div${wide ? ' class="wide"' : ""}><dt>${escapeHtml(label)}</dt><dd>${raw ? value : escapeHtml(value)}</dd></div>`;
-}
-
-function detailSpec(label, value, raw = false) {
-  if (value === "-" || value === "") return "";
-  return `<div><dt>${escapeHtml(label)}</dt><dd>${raw ? value : escapeHtml(value)}</dd></div>`;
-}
-
-function detailSection(title, rows) {
-  const content = rows.join("");
-  return content ? `<section class="detail-section"><h3>${escapeHtml(title)}</h3><dl class="detail-list">${content}</dl></section>` : "";
-}
-
-function tastingMarkup(tastings) {
-  if (!tastings.length) return `<p class="muted">기록 없음</p>`;
-  return `<div class="history">${[...tastings].sort((a, b) => compareNullable(a.date, b.date, -1)).map(({ date, place, note, review }) => `
-    <article><strong>${escapeHtml(text(date, "날짜 모름"))}</strong>${place || note ? `<span>${escapeHtml([place, note].filter(Boolean).join(" · "))}</span>` : ""}
-    ${review ? `<div class="review">${review.rating != null ? `<b>${stars(review.rating)}</b>` : ""}${review.title ? `<strong>${escapeHtml(review.title)}</strong>` : ""}${review.content ? `<p>${escapeHtml(review.content)}</p>` : ""}</div>` : ""}</article>`).join("")}</div>`;
-}
-
-function openDetail(id) {
-  const item = state.whiskies.find((entry) => entry.id === id);
-  if (!item) return;
-  const w = item.whisky ?? {};
-  const p = item.purchase ?? {};
-  const place = p.place ?? {};
-  const price = p.price ?? {};
-  const b = item.bottle ?? {};
-  const personal = item.personal ?? {};
-  const tastings = item.tastings ?? [];
-  const rating = ratingValue(item);
-  const peated = w.peated === true ? "예" : w.peated === false ? "아니오" : "-";
-  const tags = Array.isArray(personal.tags) && personal.tags.length ? personal.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("") : "-";
-  const kicker = [w.distillery, w.category].filter(Boolean).join(" / ");
-  const status = labels.status[b.status] ?? "-";
-  const statusMarkup = b.status
-    ? `<span class="status-dot ${escapeHtml(b.status)}"></span>${escapeHtml(status)}`
-    : escapeHtml(status);
-  $("#detail-content").innerHTML = `
-    <div class="detail-hero">
-      <div class="detail-image">${imageMarkup(item)}</div>
-      <div class="detail-summary">
-        <p class="card-kicker">${escapeHtml(kicker)}</p>
-        <h2 class="product-name${w.nameKo ? "" : " english-only-name"}" id="detail-title">${escapeHtml(w.nameKo || w.name)}</h2>
-        ${w.nameKo && w.name ? `<p class="english-name">${escapeHtml(w.name)}</p>` : ""}
-        ${rating != null ? `<p class="detail-rating">${stars(rating)}</p>` : ""}
-        ${tastings.length ? `<p class="detail-mine">${tastings.length}번 마심</p>` : ""}
-        <dl class="detail-specs">
-          ${detailSpec("종류", text(w.category))}${detailSpec("지역", text(w.region))}
-          ${detailSpec("숙성", w.age != null ? `${w.age}년` : "-")}${detailSpec("도수", w.abv != null ? `${w.abv}%` : "-")}
-          ${detailSpec("용량", w.volumeMl != null ? `${w.volumeMl} ml` : "-")}${detailSpec("상태", statusMarkup, true)}
-        </dl>
-      </div>
-    </div>
-    <div class="detail-sections">
-      <section class="detail-section wide-section"><h3>마신 기록</h3>${tastingMarkup(tastings)}</section>
-      ${detailSection("내 기록", [detailRow("태그", tags, false, true), detailRow("메모", text(personal.memo), true)])}
-      ${detailSection("병 상태", [detailRow("개봉일", text(b.openedDate)), detailRow("남은 양", b.remainingPercent != null ? `${b.remainingPercent}%` : "-")])}
-      ${detailSection("구매", [detailRow("구매일", text(p.date)), detailRow("구매 유형", labels.purchaseType[p.purchaseType] ?? "-"), detailRow("구매처", text(place.name)), detailRow("도시", text(place.city)), detailRow("구매 국가", text(place.country)), detailRow("현지 구매가격", formatMoney(price.amount, price.currency)), detailRow("원화 환산가격", formatKrw(price.convertedKrw)), detailRow("실제 원화 지출", formatKrw(price.paidKrw)), detailRow("적용 환율", price.exchangeRate != null ? `${price.exchangeRate} (${text(price.exchangeRateDate)})` : "-", true)])}
-      ${detailSection("위스키", [detailRow("이름", text(w.name)), detailRow("증류소", text(w.distillery)), detailRow("국가", text(w.country)), detailRow("캐스크", text(w.cask)), detailRow("피니시", text(w.finish)), detailRow("피트", peated)])}
-    </div>`;
-  $("#detail-dialog").showModal();
-  history.pushState({ detail: true }, "");
-}
-
 function resetControls() {
   state.search = "";
   state.filters = {};
   $("#search-input").value = "";
   $$('[data-filter]').forEach((select) => { select.value = ""; });
+  setStatus("");
   updateFilterCount();
   render();
 }
 
 function updateFilterCount() {
-  const count = Object.values(state.filters).filter(Boolean).length;
+  const count = Object.entries(state.filters).filter(([key, value]) => key !== "status" && value).length;
   $("#filter-count").textContent = count;
   $("#filter-count").hidden = count === 0;
 }
@@ -329,8 +256,14 @@ function bindEvents() {
     updateFilterCount();
     render();
   }));
+  $("#status-chips").addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-status]");
+    if (!chip) return;
+    setStatus(chip.dataset.status);
+    render();
+  });
   $("#reset-filters").addEventListener("click", () => {
-    state.filters = {};
+    state.filters = { status: state.filters.status };
     $$('[data-filter]').forEach((select) => { select.value = ""; });
     updateFilterCount();
     render();
@@ -367,6 +300,7 @@ async function loadCollection() {
     state.loaded = true;
     updateStats();
     populateFilters();
+    populateStatusChips();
     render();
     $("#as-of").textContent = `총 ${data.length.toLocaleString("ko-KR")}개의 기록`;
     document.dispatchEvent(new Event("collection:loaded"));
@@ -380,4 +314,5 @@ async function loadCollection() {
 
 restoreView();
 bindEvents();
-loadCollection();
+// The cards need the scripts that load after this one.
+document.addEventListener("DOMContentLoaded", loadCollection);

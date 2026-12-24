@@ -49,13 +49,14 @@ CSS, JavaScript, JSON, 이미지 경로는 GitHub Pages의 `/<repository>/` 하�
 index.html              두 컬렉션으로 이동하는 root entry point
 whisky/index.html       화면 구조
 whisky/styles.css       기본 스타일과 반응형 스타일
-whisky/app.js           데이터 로딩, 검색, 필터, 정렬, 통계, 상세 보기
+whisky/app.js           데이터 로딩, 검색, 필터, 정렬, 카드와 목록
+whisky/detail.js        상세 창
 whisky/insights.js      공용 탭에 넘길 위스키 기준
 whisky/data/whiskies.json 컬렉션 데이터의 단일 원본
 whisky/images/          위스키 병 이미지
 whisky/images/labels/   목록 보기용 라벨 이미지 (병 이미지와 같은 파일명)
 wine/                   Wine Collection 정적 화면과 JSON 데이터
-shared/                 두 컬렉션이 함께 쓰는 마신 기록·추천·취향·통계 탭
+shared/                 두 컬렉션이 함께 쓰는 화면 부품, 한국어 이름, 마신 기록·추천·취향·통계 탭
 tools/check_data.py     데이터 형식 정리와 검사 (사이트 동작과 무관)
 AGENTS.md               AI 작업 규칙
 ```

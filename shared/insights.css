@@ -17,22 +17,6 @@
 .toolbar-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .owned-toggle { min-width: 0; color: var(--text-2); }
 
-/* Drinking history in the detail view */
-.detail-mine { margin: 8px 0 0; color: var(--text-2); font-size: 15px; font-weight: 500; }
-.wide-section { grid-column: 1 / -1; }
-.history { margin-top: 18px; }
-.wide-section .history { margin-top: 0; }
-.wide-section .history article:first-child { padding-top: 0; border-top: 0; }
-.history article { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 3px; }
-.history article > strong { font-size: 15px; font-weight: 600; }
-.history article > span, .history small, .muted { color: var(--text-2); font-size: 14px; }
-.muted { margin: 0; }
-.review { margin-top: 8px; padding: 14px 16px; border-radius: 10px; background: var(--surface); }
-.review b, .review strong { display: block; }
-.review b { font-size: 14px; }
-.review strong { margin-top: 2px; font-size: 15px; }
-.review p { margin: 6px 0 0; color: var(--text-2); white-space: pre-wrap; font-size: 14.5px; line-height: 1.65; }
-
 /* Sections of 추천 and 취향 */
 .insight-section { margin-top: 48px; }
 #taste-panel > .insight-section:first-child { margin-top: 8px; }
@@ -59,7 +43,13 @@
 .bottle-text small { overflow: hidden; color: var(--text-3); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 .bottle-text span { color: var(--text-2); font-size: 13px; }
 .bottle-badge { padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--text-2); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
-.bottle-badge.late { background: var(--accent-soft); color: var(--accent); }
+.bottle-badge.late { background: var(--accent); color: #fff; }
+.bottle-badge.soon { background: var(--accent-soft); color: var(--accent); }
+.bottle-text .window-track { height: 6px; margin: 7px 0 3px; }
+.bottle-text .window-track :is(em, u) { display: none; }
+.bottle-text .window-track b { top: -3px; bottom: -3px; width: 3px; }
+.bottle-text .card-level { max-width: 200px; margin-top: 5px; }
+.bottle-text > .window-track, .bottle-text > .card-level { font-size: 0; }
 
 /* Picker */
 .picker { padding: 24px; border-radius: var(--radius); background: var(--surface); }
@@ -67,7 +57,10 @@
 .picker-result { min-height: 236px; margin-top: 20px; padding: 24px; border-radius: 12px; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; align-items: center; background: #fff; }
 .picker-image { position: relative; height: 188px; display: grid; place-items: center; }
 .picker-text h3 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.picker-text > p:not(.card-kicker) { margin: 8px 0 0; color: var(--text-2); font-size: 14.5px; }
+.picker-sub { margin: 0 0 4px; color: var(--text-3); font-size: 14px; font-weight: 500; }
+.picker-text .window-track { max-width: 360px; }
+.picker-text .card-level { max-width: 360px; margin-top: 12px; }
+.picker-text > p:not(.picker-sub) { margin: 8px 0 0; color: var(--text-2); font-size: 14.5px; }
 .picker-actions { display: flex; gap: 8px; margin-top: 20px; }
 .picker-actions button { margin: 0; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; }
 .picker-again { border: 1px solid var(--text); background: var(--text); color: #fff; }
@@ -193,10 +186,6 @@
   .toolbar-actions { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
   .toolbar-actions .select-wrap { min-width: 0; }
   .toolbar-actions .control-button { padding: 0 12px; }
-
-  /* The rating and history come up sooner when the bottle is smaller. */
-  .detail-hero { padding: 36px 24px 24px; gap: 14px; }
-  .detail-image { height: 220px; }
 
   .recap-cards { gap: 10px; }
   .recap-cards .stat-card { padding: 14px 16px; }

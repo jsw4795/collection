@@ -15,8 +15,8 @@ function recapCards(year) {
   const entries = of(year), previous = of(String(year - 1));
   const rated = entries.filter((entry) => journalRating(entry) != null);
   const best = [...rated].sort((a, b) => journalRating(b) - journalRating(a) || compareValues(a.date, b.date, -1))[0];
-  const type = tally(entries, (entry) => entry.types.map(insights.typeLabel))[0];
-  const places = entries.map((entry) => entry.place).filter(Boolean);
+  const type = tally(entries, (entry) => entry.types.map(insights.typeLabel), (entry) => entry.quantity)[0];
+  const placed = entries.filter((entry) => entry.place);
   const change = entryCount(entries) - entryCount(previous);
   const bought = insights.purchases().filter((p) => p.date?.startsWith(year));
   const unknown = sum(bought.filter((p) => p.price == null), (p) => p.quantity);
@@ -24,8 +24,8 @@ function recapCards(year) {
     { label: insights.amountLabel, value: entryCount(entries), unit: insights.unit, note: previous.length ? (change ? `전년보다 ${Math.abs(change)}${insights.unit} ${change > 0 ? "많음" : "적음"}` : "전년과 같음") : "" },
     { label: "평균 별점", value: rated.length ? average(rated.map(journalRating)).toFixed(2) : "-", note: `별점 ${rated.length}개 기준` },
     { label: "최고의 한 병", value: best?.name ?? "-", name: true, note: best ? `★ ${ratingText(journalRating(best))} · ${journalDate(best.date)}` : "" },
-    { label: `가장 많이 마신 ${insights.typeName}`, value: type?.label ?? "-", name: true, note: type ? `${type.value}번` : "" },
-    { label: "마신 장소", value: new Set(places).size, unit: "곳", note: places.length ? `집 ${places.filter((p) => p === "집").length}번 · 집 밖 ${places.filter((p) => p !== "집").length}번` : "" },
+    { label: `가장 많이 마신 ${insights.typeName}`, value: type?.label ?? "-", name: true, note: type ? `${type.value}${insights.unit}` : "" },
+    { label: "마신 장소", value: new Set(placed.map((entry) => entry.place)).size, unit: "곳", note: placed.length ? `집 ${outingCount(placed.filter((entry) => entry.place === "집"))}번 · 집 밖 ${outingCount(placed.filter((entry) => entry.place !== "집"))}번` : "" },
     ...(bought.length ? [{ label: "구매", value: insights.money(sum(bought, (p) => (p.price ?? 0) * p.quantity)), name: true, note: `${sum(bought, (p) => p.quantity)}병${unknown ? ` · 가격 모르는 ${unknown}병 제외` : ""}` }] : []),
   ];
 }
@@ -108,8 +108,8 @@ function seasonSection() {
   const seasons = [["봄", [3, 4, 5]], ["여름", [6, 7, 8]], ["가을", [9, 10, 11]], ["겨울", [12, 1, 2]]];
   return insightSection("계절마다 가장 많이 마신 것", "", `<div class="recap-cards four">${seasons.map(([label, months]) => {
     const mine = entries.filter((entry) => months.includes(Number(entry.date.slice(5, 7))));
-    const type = tally(mine, (entry) => entry.types.map(insights.typeLabel))[0], ratings = mine.map(journalRating).filter((rating) => rating != null);
-    return statCard({ label, value: type?.label ?? "-", name: true, note: [`전체 ${mine.length}번`, ratings.length ? `평균 ★ ${average(ratings).toFixed(2)}` : null].filter(Boolean).join(" · ") });
+    const type = tally(mine, (entry) => entry.types.map(insights.typeLabel), (entry) => entry.quantity)[0], ratings = mine.map(journalRating).filter((rating) => rating != null);
+    return statCard({ label, value: type?.label ?? "-", name: true, note: [`전체 ${entryCount(mine)}${insights.unit}`, ratings.length ? `평균 ★ ${average(ratings).toFixed(2)}` : null].filter(Boolean).join(" · ") });
   }).join("")}</div>`);
 }
 
@@ -163,18 +163,20 @@ function sharedTrivia() {
 function whenSections() {
   const entries = datedEntries();
   if (!entries.length) return "";
-  const byWeekday = weekdayOrder.map((day) => entries.filter((entry) => new Date(`${entry.date}T00:00`).getDay() === day).length);
+  const days = [...new Set(entries.map((entry) => entry.date))];
+  const byWeekday = weekdayOrder.map((day) => days.filter((date) => new Date(`${date}T00:00`).getDay() === day).length);
   const busiest = Math.max(...byWeekday);
-  const note = entries.length >= 10 ? `${journalWeekdays[weekdayOrder[byWeekday.indexOf(busiest)]]}요일이 ${Math.round(busiest / entries.length * 100)}%로 가장 많아요.` : "";
+  const note = days.length >= 10 ? `${journalWeekdays[weekdayOrder[byWeekday.indexOf(busiest)]]}요일이 ${Math.round(busiest / days.length * 100)}%로 가장 많아요. 하루에 여러 병을 마셔도 하루로 셌어요.` : "";
   return insightSection("언제 마셨나", "진할수록 많이 마신 달이에요. 날짜를 모르는 기록은 뺐어요.", heatTable(entries))
-    + insightSection("무슨 요일에 마셨나", note, columnChart({ title: "요일별 마신 횟수", unit: "번", labels: weekdayOrder.map((day) => journalWeekdays[day]), series: [{ name: "마신 횟수", values: byWeekday }] }));
+    + insightSection("무슨 요일에 마셨나", note, columnChart({ title: "요일별 마신 날", unit: "일", labels: weekdayOrder.map((day) => journalWeekdays[day]), series: [{ name: "마신 날", values: byWeekday }] }));
 }
 
 function whereSections() {
-  const places = tally(journal.entries, (entry) => [entry.place]);
+  const places = [...new Set(journal.entries.map((entry) => entry.place).filter(Boolean))]
+    .map((place) => ({ label: place, value: outingCount(journal.entries.filter((entry) => entry.place === place)) })).sort((a, b) => b.value - a.value);
   const stores = tally(insights.purchases(), (p) => [p.store], (p) => p.quantity);
   const list = (title, note, rows, unit) => sum(rows, (row) => row.value) >= 3 ? insightSection(title, note, rankedBars(rows, (n) => `${n}${unit}`)) : "";
-  const lists = `${list("마신 장소", `${places.length}곳에서 마셨어요.`, places, "번")}${list("구매처", `${stores.length}곳에서 샀어요.`, stores, "병")}`;
+  const lists = `${list("마신 장소", `${places.length}곳에서 마셨어요. 같은 날 여러 병을 마셔도 한 번으로 셌어요.`, places, "번")}${list("구매처", `${stores.length}곳에서 샀어요.`, stores, "병")}`;
   return lists && `<div class="insight-columns">${lists}</div>`;
 }
 
@@ -197,13 +199,13 @@ function compositionSection() {
 function sharedRecords() {
   const dates = [...new Set(datedEntries().map((entry) => entry.date))].sort();
   if (dates.length < 3) return [];
-  const often = tally(journal.entries, (entry) => [entry.name])[0];
+  const often = tally(journal.entries, (entry) => [entry.name], (entry) => entry.quantity)[0];
   const days = tally(datedEntries(), (entry) => [entry.date], (entry) => entry.quantity).sort((a, b) => b.value - a.value || b.label.localeCompare(a.label));
   const sameDays = days.filter((day) => day.value === days[0].value).length;
   const gap = dates.slice(1).map((date, i) => ({ from: dates[i], to: date, days: daysBetween(dates[i], date) })).sort((a, b) => b.days - a.days)[0];
   const worst = journal.entries.filter((entry) => journalRating(entry) != null).sort((a, b) => journalRating(a) - journalRating(b))[0];
   return [
-    { label: "가장 여러 번 마신 것", value: often.label, name: true, note: `${often.value}번` },
+    { label: "가장 많이 마신 것", value: often.label, name: true, note: `${often.value}${insights.unit}` },
     { label: "하루에 가장 많이", value: days[0].value, unit: insights.unit, note: `${dottedDate(days[0].label)}${sameDays > 1 ? ` 등 ${sameDays}일` : ""}` },
     { label: "가장 오래 쉰 기간", value: gap.days, unit: "일", note: `${dottedDate(gap.from)} – ${dottedDate(gap.to)}` },
     ...(worst ? [{ label: "가장 아쉬웠던 것", value: worst.name, name: true, note: `★ ${ratingText(journalRating(worst))}` }] : []),

@@ -21,16 +21,37 @@ body { min-height: 100vh; margin: 0; background: var(--bg); color: var(--text); 
 .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--text); color: #fff; font-size: 15px; font-weight: 700; }
 .home-brand strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
 .home-brand small { display: block; color: var(--text-3); font-size: 12px; }
-.eyebrow, .card-label { margin: 0; color: var(--text-3); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .collection-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 32px 0 96px; }
-.collection-card { position: relative; min-height: 240px; padding: 28px; border-radius: 16px; display: flex; flex-direction: column; background: var(--surface); color: inherit; text-decoration: none; transition: transform .2s ease, background .2s ease; }
-.collection-card:hover { transform: translateY(-2px); background: #eeeeeb; }
-.collection-card:focus-visible, .home-brand:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-.collection-card h2 { margin: auto 0 4px; font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
-.collection-card p { margin: 0; color: var(--text-2); font-size: 15px; }
-.collection-card .card-stat { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--text); font-weight: 600; }
-.card-stat strong { margin-right: 2px; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
-.card-arrow { position: absolute; right: 24px; top: 22px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 17px; transition: background .2s ease, color .2s ease; }
-.collection-card:hover .card-arrow { background: var(--text); color: #fff; }
-@media (max-width: 600px) { .home-shell { width: calc(100% - 28px); } .home-header { height: 64px; } .collection-cards { grid-template-columns: 1fr; padding: 20px 0 56px; } .collection-card { min-height: 168px; padding: 24px; } }
+.collection-card { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
+.collection-card:has(.card-main:hover) { border-color: var(--line-strong); box-shadow: 0 10px 28px rgba(0, 0, 0, .07); }
+.card-main { flex: 1; padding: 26px 28px 22px; display: grid; grid-template-columns: 1fr auto; align-content: start; color: inherit; text-decoration: none; }
+.card-main h2 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+.card-arrow { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); font-size: 17px; transition: background .2s ease, color .2s ease; }
+.card-main:hover .card-arrow { background: var(--text); color: #fff; }
+.card-main:focus-visible, .card-links a:focus-visible, .home-brand:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.card-body { grid-column: 1 / -1; min-height: 340px; }
+.card-body p { margin: 0; }
+.owned { color: var(--text-2); font-size: 16px; font-weight: 500; }
+.owned strong { margin-right: 3px; color: var(--text); font-size: 40px; font-weight: 700; letter-spacing: -.03em; }
+.bottles { height: 150px; margin: 12px 0 18px; display: flex; justify-content: center; gap: 14px; }
+.bottles img { min-width: 0; height: 100%; flex: 0 1 64px; object-fit: contain; }
+.parts { height: 12px; display: flex; gap: 2px; overflow: hidden; border-radius: 6px; }
+.parts i { min-width: 4px; flex-basis: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; color: var(--text-2); font-size: 14px; }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); }
+.card-body .last { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 14px; }
+.last b { margin-left: 4px; color: var(--text); font-weight: 600; }
+.last span { display: block; }
+.card-links { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.card-links a { padding: 14px 4px; color: var(--text-2); font-size: 14.5px; font-weight: 600; text-align: center; text-decoration: none; }
+.card-links a + a { border-left: 1px solid var(--line); }
+.card-links a:hover { background: var(--surface); color: var(--text); }
+@media (max-width: 600px) {
+  .home-shell { width: calc(100% - 28px); }
+  .home-header { height: 64px; }
+  .collection-cards { grid-template-columns: 1fr; gap: 12px; padding: 16px 0 48px; }
+  .card-main { padding: 20px 20px 18px; }
+  .card-body { min-height: 290px; }
+  .bottles { height: 110px; margin: 8px 0 14px; }
+}

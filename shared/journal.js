@@ -15,6 +15,9 @@ function compareValues(a, b, direction = 1) {
 const journalRating = (entry) => entry.review?.rating ?? null;
 const ratingText = (rating) => Number.isInteger(rating) ? rating.toFixed(1) : String(rating);
 const entryCount = (entries) => entries.reduce((n, entry) => n + entry.quantity, 0);
+// Outings: everything drunk on one day at one place counts once. A record
+// without a date cannot be matched to another, so it counts on its own.
+const outingCount = (entries) => new Set(entries.map((entry, i) => entry.date ? `${entry.date} ${entry.place ?? ""}` : i)).size;
 const average = (numbers) => numbers.reduce((n, value) => n + value, 0) / numbers.length;
 
 // Dates are "YYYY-MM-DD" strings everywhere.
@@ -64,9 +67,9 @@ function journalEntry(entry) {
   return `<article class="journal-entry" data-journal-id="${escapeHtml(entry.id)}">
     <div class="journal-thumb">${imageMarkup(entry.item)}</div>
     <div class="journal-body">
-      <div class="journal-meta"><time>${journalDate(entry.date)}</time>${entry.place ? `<span>${escapeHtml(entry.place)}</span>` : ""}${entry.quantity > 1 ? `<span>${entry.quantity}${insights.unit}</span>` : ""}${r?.rating != null ? `<strong class="journal-rating">★ ${ratingText(r.rating)}</strong>` : ""}</div>
+      <div class="journal-meta"><time>${journalDate(entry.date)}</time>${entry.place ? `<span>${escapeHtml(entry.place)}</span>` : ""}${entry.quantity > 1 ? `<span>${entry.quantity}${insights.unit}</span>` : ""}${scoreBadge(r?.rating)}</div>
       <h3><button class="journal-name" type="button">${escapeHtml(entry.name)}</button></h3>
-      ${entry.sub ? `<p class="journal-sub">${escapeHtml(entry.sub)}</p>` : ""}
+      ${entry.sub ? `<p class="journal-sub">${kindDot(entry.kinds)}${escapeHtml(entry.sub)}</p>` : ""}
       ${r?.title ? `<p class="journal-title">${escapeHtml(r.title)}</p>` : ""}
       ${r?.content ? `<p class="journal-content">${escapeHtml(r.content)}</p>` : ""}
       ${entry.note ? `<p class="journal-note"><span>메모</span>${escapeHtml(entry.note)}</p>` : ""}
@@ -106,7 +109,7 @@ function updateJournalStats() {
   const rated = all.filter((entry) => journalRating(entry) != null);
   const year = String(new Date().getFullYear());
   $("#jstat-bottles").textContent = entryCount(all);
-  $("#jstat-bottles-note").textContent = dated.length ? `${dated[0].slice(0, 7).replace("-", ".")}부터 ${all.length}번의 기록` : "";
+  $("#jstat-bottles-note").textContent = dated.length ? `${dated[0].slice(0, 7).replace("-", ".")}부터 ${outingCount(all)}번의 자리` : "";
   $("#jstat-average").textContent = rated.length ? average(rated.map(journalRating)).toFixed(2) : "-";
   $("#jstat-average-note").textContent = `별점 ${rated.length}개 기준`;
   $("#jstat-year-label").textContent = `${year}년에 마신`;

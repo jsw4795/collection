@@ -26,12 +26,12 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "Minimum 24 months on lees",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 최소 24개월",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Aperitif",
-        "Seafood"
+        "식전주",
+        "해산물"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
@@ -129,12 +129,12 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "Minimum 24 months on lees",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 최소 24개월",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Aperitif",
-        "Seafood"
+        "식전주",
+        "해산물"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
@@ -212,9 +212,9 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Aperitif",
-        "Salads",
-        "Fish"
+        "식전주",
+        "샐러드",
+        "생선"
       ],
       "description": "뉴질랜드에서 생산한 2021 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
@@ -301,14 +301,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Seafood",
-        "Maki",
-        "Tartare",
-        "Carpaccio"
+        "해산물",
+        "김초밥",
+        "타르타르",
+        "카르파초"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
@@ -364,14 +364,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Aperitif",
-        "King prawns",
-        "Gravlax",
-        "Beef tartare"
+        "식전주",
+        "왕새우",
+        "연어 절임",
+        "육회"
       ],
       "description": "프랑스에서 생산한 논빈티지 로제 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
@@ -436,14 +436,14 @@
         "volumeMl": 1500
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Rice dishes",
-        "Fish",
-        "Meat",
-        "Dessert"
+        "쌀 요리",
+        "생선",
+        "고기",
+        "디저트"
       ],
       "description": "스페인에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 자렐로, 마카베오, 파렐랴다입니다.",
       "vivino": {
@@ -507,13 +507,13 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Oysters with ginger and lemon",
-        "Grilled sole",
-        "Milk chocolate with mango and passion fruit"
+        "굴",
+        "가자미구이",
+        "밀크 초콜릿"
       ],
       "description": "프랑스에서 생산한 2008 빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 누아입니다.",
       "vivino": {
@@ -564,11 +564,11 @@
         "volumeMl": 1500
       },
       "sweetness": "Brut Nature",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Aperitif"
+        "식전주"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 품종은 피노 누아입니다.",
       "vivino": {
@@ -621,7 +621,7 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "8°C",
       "foodPairing": [],
@@ -777,13 +777,13 @@
       },
       "sweetness": "Dry",
       "productionMethod": null,
-      "aging": "18 months in barrel, 50% new",
+      "aging": "오크통 18개월 (새 오크 50%)",
       "servingTemperature": "16-18°C",
       "foodPairing": [
-        "Red meat",
-        "Aged cheese",
-        "Stews",
-        "Pasta"
+        "붉은 고기",
+        "숙성 치즈",
+        "스튜",
+        "파스타"
       ],
       "description": "칠레에서 생산한 2019 빈티지 레드 와인입니다. 주요 품종은 카베르네 소비뇽, 카베르네 프랑, 카르메네르입니다.",
       "vivino": {
@@ -850,10 +850,10 @@
       "aging": null,
       "servingTemperature": "16-18°C",
       "foodPairing": [
-        "Grilled lamb chops",
-        "Barbecue ribs",
-        "Aged cheddar",
-        "Mushroom risotto"
+        "양갈비구이",
+        "바비큐 립",
+        "숙성 체더 치즈",
+        "버섯 리소토"
       ],
       "description": "미국에서 생산한 2019 빈티지 레드 와인입니다. 품종은 시라입니다.",
       "vivino": {
@@ -914,13 +914,13 @@
         "volumeMl": 750
       },
       "sweetness": "Sweet",
-      "productionMethod": "Fortified",
+      "productionMethod": "주정강화",
       "aging": null,
       "servingTemperature": "12-13°C",
       "foodPairing": [
-        "Milk desserts",
-        "Caramel desserts",
-        "Vanilla desserts"
+        "우유 디저트",
+        "캐러멜 디저트",
+        "바닐라 디저트"
       ],
       "description": "포르투갈에서 생산한 논빈티지 주정강화 와인입니다.",
       "vivino": {
@@ -983,14 +983,14 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Stainless steel fermentation",
-      "aging": "Minimum 16 months; 3 months in large French oak casks, then stainless steel and bottle",
+      "productionMethod": "스테인리스 탱크 발효",
+      "aging": "최소 16개월 (큰 프렌치 오크통 3개월 후 스테인리스 탱크와 병)",
       "servingTemperature": "18°C",
       "foodPairing": [
-        "Pasta with tomato sauce",
-        "Pizza",
-        "Fish",
-        "White meat"
+        "토마토 파스타",
+        "피자",
+        "생선",
+        "닭·돼지고기"
       ],
       "description": "이탈리아에서 생산한 2020 빈티지 레드 와인입니다. 품종은 바르베라입니다.",
       "vivino": {
@@ -1055,12 +1055,12 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Hand-harvested, destemmed, 15-20 day maceration in stainless steel, part barrel-aged",
+      "productionMethod": "손 수확, 스테인리스 탱크에서 15-20일 침용, 일부 오크 숙성",
       "aging": null,
       "servingTemperature": "18°C",
       "foodPairing": [
-        "Grilled meats",
-        "Mediterranean dishes"
+        "고기구이",
+        "지중해 요리"
       ],
       "description": "프랑스에서 생산한 2016 빈티지 레드 와인입니다. 주요 품종은 그르나슈, 시라, 무르베드르입니다.",
       "vivino": {
@@ -1124,13 +1124,13 @@
       },
       "sweetness": null,
       "productionMethod": null,
-      "aging": "8-10 months in barrels or stainless steel vats",
+      "aging": "오크통이나 스테인리스 탱크에서 8-10개월",
       "servingTemperature": null,
       "foodPairing": [
-        "Red meats",
-        "Roasts",
-        "Pork tenderloin",
-        "Soft cheeses"
+        "붉은 고기",
+        "고기 로스트",
+        "돼지 안심",
+        "부드러운 치즈"
       ],
       "description": "프랑스에서 생산한 2020 빈티지 레드 와인입니다. 품종은 피노 누아입니다.",
       "vivino": {
@@ -1185,10 +1185,10 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Red meat",
-        "BBQ",
-        "Pasta",
-        "Hard cheese"
+        "붉은 고기",
+        "바비큐",
+        "파스타",
+        "단단한 치즈"
       ],
       "description": "미국에서 생산한 2020 빈티지 레드 와인입니다. 품종은 시라입니다.",
       "vivino": {
@@ -1239,13 +1239,13 @@
         "volumeMl": 750
       },
       "sweetness": "Off-Dry",
-      "productionMethod": "Tank fermentation, filtered before bottling",
+      "productionMethod": "탱크 발효 후 여과",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Shellfish",
-        "Fish",
-        "Cheese"
+        "조개류",
+        "생선",
+        "치즈"
       ],
       "description": "독일에서 생산한 화이트 와인입니다. 품종은 리슬링입니다.",
       "vivino": {
@@ -1397,14 +1397,14 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Stainless steel fermentation",
-      "aging": "2-3 months on lees; Chardonnay 3 months in French oak",
+      "productionMethod": "스테인리스 탱크 발효",
+      "aging": "효모와 2-3개월, 샤르도네는 프렌치 오크 3개월",
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Aperitif",
-        "Pasta",
-        "Paella",
-        "Grilled fish"
+        "식전주",
+        "파스타",
+        "파에야",
+        "생선구이"
       ],
       "description": "스페인에서 생산한 논빈티지 화이트 와인입니다. 주요 품종은 베르데호, 소비뇽 블랑, 샤르도네입니다.",
       "vivino": {
@@ -1467,7 +1467,7 @@
         "volumeMl": 750
       },
       "sweetness": "Dry",
-      "productionMethod": "Cool fermentation in stainless steel",
+      "productionMethod": "스테인리스 탱크 저온 발효",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
@@ -1619,12 +1619,12 @@
         "volumeMl": 750
       },
       "sweetness": "Dry",
-      "productionMethod": "Stainless steel fermentation, small portion wild-fermented in barrel",
+      "productionMethod": "스테인리스 탱크 발효, 일부는 오크통 자연 발효",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Barbecued seafood",
-        "Creamy pasta"
+        "해산물 구이",
+        "크림 파스타"
       ],
       "description": "뉴질랜드에서 생산한 2022 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
@@ -1843,8 +1843,8 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Roast chicken",
-        "Creamy seafood pasta"
+        "로스트 치킨",
+        "해산물 크림 파스타"
       ],
       "description": "미국에서 생산한 2020 빈티지 화이트 와인입니다. 품종은 샤르도네입니다.",
       "vivino": {
@@ -1908,8 +1908,8 @@
         "volumeMl": 750
       },
       "sweetness": "Sweet",
-      "productionMethod": "Botrytised grapes, fermented in oak barrels (90% new)",
-      "aging": "18-24 months in barrels",
+      "productionMethod": "귀부 포도를 오크통에서 발효 (새 오크 90%)",
+      "aging": "오크통 18-24개월",
       "servingTemperature": "9-10°C",
       "foodPairing": [],
       "description": "프랑스에서 생산한 2014 빈티지 디저트 와인입니다. 주요 품종은 세미용, 소비뇽 블랑입니다.",
@@ -1965,13 +1965,13 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Fish",
-        "Chicken",
-        "Salads"
+        "생선",
+        "닭고기",
+        "샐러드"
       ],
       "description": "스페인에서 생산한 2020 빈티지 로제 스파클링 와인입니다. 주요 품종은 피노 누아, 모나스트렐입니다.",
       "vivino": {
@@ -2054,14 +2054,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Appetizers",
-        "Rice dishes",
-        "Pasta",
-        "Game meat"
+        "전채 요리",
+        "쌀 요리",
+        "파스타",
+        "사냥 고기"
       ],
       "description": "스페인에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 마카베오, 자렐로, 파렐랴다입니다.",
       "vivino": {
@@ -2125,7 +2125,7 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Charmat Method",
+      "productionMethod": "샤르마 방식 (탱크에서 2차 발효)",
       "aging": null,
       "servingTemperature": "6-8°C",
       "foodPairing": [],
@@ -2190,7 +2190,7 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
@@ -2269,14 +2269,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Aperitif",
-        "Soft cheeses",
-        "Fresh fruit",
-        "White meats"
+        "식전주",
+        "부드러운 치즈",
+        "생과일",
+        "닭·돼지고기"
       ],
       "description": "스페인에서 생산한 2020 빈티지 스파클링 와인입니다. 주요 품종은 자렐로, 마카베오, 파렐랴다, 샤르도네입니다.",
       "vivino": {
@@ -2341,14 +2341,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Rice dishes",
-        "Fish",
-        "Meat",
-        "Dessert"
+        "쌀 요리",
+        "생선",
+        "고기",
+        "디저트"
       ],
       "description": "스페인에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 자렐로, 마카베오, 파렐랴다입니다.",
       "vivino": {
@@ -2446,11 +2446,11 @@
         "volumeMl": 750
       },
       "sweetness": "Demi-Sec",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Dessert"
+        "디저트"
       ],
       "description": "스페인에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 자렐로, 마카베오, 파렐랴다입니다.",
       "vivino": {
@@ -2516,8 +2516,8 @@
         "volumeMl": 750
       },
       "sweetness": "Extra Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "Minimum 30 months on lees",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 최소 30개월",
       "servingTemperature": "6-8°C",
       "foodPairing": [],
       "description": "스페인에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 자렐로, 마카베오, 파렐랴다, 샤르도네입니다.",
@@ -2608,10 +2608,10 @@
       "aging": null,
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Seafood",
-        "Fish",
-        "Chicken",
-        "Salad"
+        "해산물",
+        "생선",
+        "닭고기",
+        "샐러드"
       ],
       "description": "이탈리아에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 블랑, 샤르도네입니다.",
       "vivino": {
@@ -2674,12 +2674,12 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Carbonated",
+      "productionMethod": "탄산 주입",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Aperitif",
-        "Fresh shellfish"
+        "식전주",
+        "조개류"
       ],
       "description": "뉴질랜드에서 생산한 2021 빈티지 스파클링 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
@@ -2785,14 +2785,14 @@
         "volumeMl": 750
       },
       "sweetness": "Sweet",
-      "productionMethod": "Charmat Method",
+      "productionMethod": "샤르마 방식 (탱크에서 2차 발효)",
       "aging": null,
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Fresh strawberries",
-        "Fruit salad",
-        "Fruit pies",
-        "Small pastries"
+        "딸기",
+        "과일 샐러드",
+        "과일 파이",
+        "페이스트리"
       ],
       "description": "이탈리아에서 생산한 2020 빈티지 레드 스파클링 와인입니다. 품종은 브라케토입니다.",
       "vivino": {
@@ -2866,7 +2866,7 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
@@ -2920,14 +2920,14 @@
         "volumeMl": 750
       },
       "sweetness": "Extra Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Aperitif",
-        "Salty snacks",
-        "Vegetarian dishes",
-        "Fish or light meat"
+        "식전주",
+        "짭짤한 스낵",
+        "채식 요리",
+        "생선"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에입니다.",
       "vivino": {
@@ -3001,13 +3001,13 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "36 months on lees",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 36개월",
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Aperitif",
-        "Fish appetizers",
-        "Spaghetti with clams"
+        "식전주",
+        "생선 전채",
+        "봉골레 파스타"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 품종은 피노 누아입니다.",
       "vivino": {
@@ -3070,11 +3070,11 @@
         "volumeMl": 750
       },
       "sweetness": "Brut Nature",
-      "productionMethod": "Traditional Method",
-      "aging": "36 months on lees",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 36개월",
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Aperitif"
+        "식전주"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 품종은 피노 누아입니다.",
       "vivino": {
@@ -3125,7 +3125,7 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "6-8°C",
       "foodPairing": [],
@@ -3180,14 +3180,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "3-4 years in the cellar",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "셀러에서 3-4년",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Burrata and tomatoes",
-        "Artichokes and aubergines",
-        "Cantal and Mimolette cheese",
-        "Fresh figs"
+        "부라타 치즈와 토마토",
+        "아티초크와 가지",
+        "캉탈·미몰레트 치즈",
+        "무화과"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 누아, 피노 뫼니에입니다.",
       "vivino": {
@@ -3240,13 +3240,13 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "About 3 years in the cellar",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "셀러에서 약 3년",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Sea bream tartare with citrus",
-        "Tender poultry",
-        "Truffled Brie"
+        "도미 타르타르",
+        "닭·오리고기",
+        "트러플 브리 치즈"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
@@ -3322,8 +3322,8 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "About 2 years in bottle",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "병에서 약 2년",
       "servingTemperature": null,
       "foodPairing": [],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네, 피노 뫼니에입니다.",
@@ -3377,14 +3377,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "Minimum 36 months on lees",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 최소 36개월",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Aperitif",
-        "Fish",
-        "Sushi",
-        "Sashimi"
+        "식전주",
+        "생선",
+        "초밥",
+        "생선회"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 누아, 피노 뫼니에입니다.",
       "vivino": {
@@ -3436,14 +3436,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "Minimum 2 years on lees in French oak barrels",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "프렌치 오크통에서 효모와 최소 2년",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Foie gras",
-        "Caviar blinis",
-        "Oysters",
-        "Grilled sea fish"
+        "푸아그라",
+        "캐비아",
+        "굴",
+        "생선구이"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
@@ -3496,14 +3496,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Aperitif",
-        "Fish appetizers",
-        "Crustaceans",
-        "Shellfish"
+        "식전주",
+        "생선 전채",
+        "갑각류",
+        "조개류"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 누아, 피노 뫼니에입니다.",
       "vivino": {
@@ -3555,8 +3555,8 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "24-30 months on lees (varies by release)",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 24-30개월 (출시 시기마다 다름)",
       "servingTemperature": null,
       "foodPairing": [],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
@@ -3608,13 +3608,13 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Aperitif",
-        "Seared foie gras",
-        "Scallops with truffle"
+        "식전주",
+        "푸아그라",
+        "관자"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 품종은 피노 누아입니다.",
       "vivino": {
@@ -3666,14 +3666,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "Minimum 5 years on lees, at least 12 months after disgorgement",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 최소 5년, 데고르주망 후 최소 12개월",
       "servingTemperature": "10-12°C",
       "foodPairing": [
-        "White tarama with truffle",
-        "Eggs with chorizo emulsion",
-        "Chaource cheese",
-        "Mushroom and Parmesan risotto"
+        "트러플 타라마",
+        "초리소 달걀 요리",
+        "샤우르스 치즈",
+        "버섯 리소토"
       ],
       "description": "프랑스에서 생산한 2014 빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
@@ -3729,14 +3729,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "Minimum 6 years in the cellar",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "셀러에서 최소 6년",
       "servingTemperature": "12°C",
       "foodPairing": [
-        "Seared salmon",
-        "Seared tuna",
-        "Pigeon",
-        "Duck breast"
+        "연어구이",
+        "참치구이",
+        "비둘기 고기",
+        "오리 가슴살"
       ],
       "description": "프랑스에서 생산한 2013 빈티지 로제 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네, 피노 뫼니에입니다.",
       "vivino": {
@@ -3788,14 +3788,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "Minimum 5 years on lees",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 최소 5년",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Aperitif",
-        "Quail",
-        "Monkfish",
-        "Jerk chicken"
+        "식전주",
+        "메추라기",
+        "아귀",
+        "저크 치킨"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
@@ -3921,14 +3921,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "30 months on lees",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 30개월",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Aperitif",
-        "Oysters",
-        "King prawn croquettes",
-        "Razor clam"
+        "식전주",
+        "굴",
+        "새우 크로켓",
+        "맛조개"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
@@ -4069,13 +4069,13 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "18 months on lees",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 18개월",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Fresh seafood",
-        "Cheese board",
-        "Soft goat's cheese"
+        "해산물",
+        "치즈 플레이트",
+        "염소 치즈"
       ],
       "description": "호주에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 누아, 피노 뫼니에입니다.",
       "vivino": {
@@ -4139,12 +4139,12 @@
       },
       "sweetness": null,
       "productionMethod": null,
-      "aging": "Barrel aged",
+      "aging": "오크통 숙성",
       "servingTemperature": "18-20°C",
       "foodPairing": [
-        "Red meat",
-        "Well-seasoned dishes",
-        "Aged cheese"
+        "붉은 고기",
+        "양념이 진한 요리",
+        "숙성 치즈"
       ],
       "description": "칠레에서 생산한 2021 빈티지 레드 와인입니다. 품종은 카베르네 소비뇽입니다.",
       "vivino": {
@@ -4245,8 +4245,8 @@
       "aging": null,
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Aperitif",
-        "Summer salads"
+        "식전주",
+        "여름 샐러드"
       ],
       "description": "독일에서 생산한 논빈티지 로제 스파클링 와인입니다.",
       "vivino": {
@@ -4314,13 +4314,13 @@
         "volumeMl": 750
       },
       "sweetness": "Demi-Sec",
-      "productionMethod": "Traditional Method",
-      "aging": "Minimum 10 months",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "최소 10개월",
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Light salads",
-        "Acorn-fed ham",
-        "White pork sausage"
+        "가벼운 샐러드",
+        "이베리코 하몽",
+        "흰 소시지"
       ],
       "description": "스페인에서 생산한 논빈티지 로제 스파클링 와인입니다. 주요 품종은 피노 누아, 그르나슈, 샤르도네입니다.",
       "vivino": {
@@ -4383,13 +4383,13 @@
         "volumeMl": 750
       },
       "sweetness": "Dry",
-      "productionMethod": "Briefly dried grapes, 12 h skin contact, stainless steel fermentation",
-      "aging": "Partly aged in French oak barrels",
+      "productionMethod": "살짝 말린 포도를 12시간 침용 후 스테인리스 탱크 발효",
+      "aging": "일부 프렌치 오크 숙성",
       "servingTemperature": "10-12°C",
       "foodPairing": [
-        "Fish",
-        "Shellfish",
-        "Fresh cheese"
+        "생선",
+        "조개류",
+        "생치즈"
       ],
       "description": "이탈리아에서 생산한 논빈티지 화이트 와인입니다. 품종은 가르가네가입니다.",
       "vivino": {
@@ -4452,14 +4452,14 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Partial malolactic fermentation, French oak influence",
+      "productionMethod": "일부 젖산 발효, 프렌치 오크 사용",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Lamb chops",
-        "Casseroles",
-        "Chinese food",
-        "Cheese"
+        "양갈비",
+        "스튜",
+        "중식",
+        "치즈"
       ],
       "description": "뉴질랜드에서 생산한 2021 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
@@ -4522,14 +4522,14 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Some skin contact, malolactic fermentation, French oak influence",
+      "productionMethod": "짧은 침용, 젖산 발효, 프렌치 오크 사용",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Lamb chops",
-        "Casseroles",
-        "Chinese food",
-        "Cheese"
+        "양갈비",
+        "스튜",
+        "중식",
+        "치즈"
       ],
       "description": "뉴질랜드에서 생산한 2022 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
@@ -4592,7 +4592,7 @@
         "volumeMl": 750
       },
       "sweetness": "Off-Dry",
-      "productionMethod": "Cool fermentation",
+      "productionMethod": "저온 발효",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
@@ -4748,8 +4748,8 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Seafood",
-        "Tapas"
+        "해산물",
+        "타파스"
       ],
       "description": "스페인에서 생산한 2021 빈티지 화이트 와인입니다. 품종은 알바리뇨입니다.",
       "vivino": {
@@ -4816,8 +4816,8 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "Minimum 9 months on lees",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 최소 9개월",
       "servingTemperature": null,
       "foodPairing": [],
       "description": "스페인에서 생산한 논빈티지 로제 스파클링 와인입니다. 주요 품종은 트레파트, 피노 누아입니다.",
@@ -4881,13 +4881,13 @@
         "volumeMl": 750
       },
       "sweetness": "Dry",
-      "productionMethod": "Stainless steel fermentation, 5% in old French barrels",
-      "aging": "3 months on lees",
+      "productionMethod": "스테인리스 탱크 발효, 5%는 오래된 프렌치 오크",
+      "aging": "효모와 3개월",
       "servingTemperature": null,
       "foodPairing": [
-        "Roast meat",
-        "Grilled vegetables",
-        "Berry desserts"
+        "고기 로스트",
+        "구운 채소",
+        "베리 디저트"
       ],
       "description": "뉴질랜드에서 생산한 2023 빈티지 화이트 와인입니다. 품종은 피노 그리입니다.",
       "vivino": {
@@ -4938,14 +4938,14 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Cold skin contact; fermented in stainless steel, partly in French oak",
-      "aging": "Several months on lees",
+      "productionMethod": "저온 침용 후 스테인리스 탱크 발효, 일부는 프렌치 오크",
+      "aging": "효모와 몇 달",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Seafood",
-        "Poultry",
-        "Pasta with light sauces",
-        "Fresh salads"
+        "해산물",
+        "닭·오리고기",
+        "가벼운 파스타",
+        "샐러드"
       ],
       "description": "그리스에서 생산한 2023 빈티지 화이트 와인입니다. 품종은 말라구지아입니다.",
       "vivino": {
@@ -4997,13 +4997,13 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Stainless steel fermentation",
+      "productionMethod": "스테인리스 탱크 발효",
       "aging": null,
       "servingTemperature": "16-18°C",
       "foodPairing": [
-        "Red meat",
-        "Roast beef",
-        "Pasta"
+        "붉은 고기",
+        "로스트비프",
+        "파스타"
       ],
       "description": "프랑스에서 생산한 2021 빈티지 레드 와인입니다. 주요 품종은 카베르네 소비뇽, 시라입니다.",
       "vivino": {
@@ -5070,9 +5070,9 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Korean BBQ ribs",
-        "Curry",
-        "Garlic chilli prawns"
+        "갈비",
+        "커리",
+        "마늘 칠리 새우"
       ],
       "description": "미국에서 생산한 2021 빈티지 화이트 와인입니다. 품종은 리슬링입니다.",
       "vivino": {
@@ -5135,13 +5135,13 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Brief cold skin maceration, stainless steel fermentation",
-      "aging": "Stainless steel, no oak",
+      "productionMethod": "짧은 저온 침용 후 스테인리스 탱크 발효",
+      "aging": "스테인리스 탱크, 오크 없음",
       "servingTemperature": "10-12°C",
       "foodPairing": [
-        "Fish",
-        "Starters",
-        "Raw fish"
+        "생선",
+        "전채 요리",
+        "생선회"
       ],
       "description": "이탈리아에서 생산한 논빈티지 화이트 와인입니다. 품종은 베르멘티노입니다.",
       "vivino": {
@@ -5324,14 +5324,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Aperitif",
-        "Fish",
-        "Seafood",
-        "Salads"
+        "식전주",
+        "생선",
+        "해산물",
+        "샐러드"
       ],
       "description": "스페인에서 생산한 2021 빈티지 스파클링 와인입니다. 주요 품종은 자렐로, 마카베오, 파렐랴다입니다.",
       "vivino": {
@@ -5397,14 +5397,14 @@
         "volumeMl": 750
       },
       "sweetness": "Dry",
-      "productionMethod": "Stainless steel fermentation",
+      "productionMethod": "스테인리스 탱크 발효",
       "aging": null,
       "servingTemperature": "10-12°C",
       "foodPairing": [
-        "Fish appetizers",
-        "White meat",
-        "Fresh cheese",
-        "Fried fish"
+        "생선 전채",
+        "닭·돼지고기",
+        "생치즈",
+        "생선튀김"
       ],
       "description": "이탈리아에서 생산한 논빈티지 화이트 와인입니다. 주요 품종은 비오니에, 샤르도네, 베르멘티노, 페코리노입니다.",
       "vivino": {
@@ -5544,13 +5544,13 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Aperitif",
-        "Shellfish",
-        "Vegetables"
+        "식전주",
+        "조개류",
+        "채소"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 세미용, 메를로입니다.",
       "vivino": {
@@ -5644,14 +5644,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "Minimum 3 years on lees",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 최소 3년",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Aperitif",
-        "Fish",
-        "Shellfish",
-        "Poultry"
+        "식전주",
+        "생선",
+        "조개류",
+        "닭·오리고기"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네, 피노 뫼니에입니다.",
       "vivino": {
@@ -5703,14 +5703,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "6-7 years on lees on average, 6-12 months after disgorgement",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 평균 6-7년, 데고르주망 후 6-12개월",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Caviar blinis",
-        "Shellfish",
-        "Lobster",
-        "Salt-crusted sea bass"
+        "캐비아",
+        "조개류",
+        "랍스터",
+        "농어 소금구이"
       ],
       "description": "프랑스에서 생산한 2015 빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
@@ -5762,14 +5762,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "At least 8 years in the cellar",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "셀러에서 최소 8년",
       "servingTemperature": "10-12°C",
       "foodPairing": [
-        "Aperitif",
-        "Shrimp carpaccio",
-        "Grilled langoustines",
-        "Turbot"
+        "식전주",
+        "새우 카르파초",
+        "랑구스틴 구이",
+        "넙치"
       ],
       "description": "프랑스에서 생산한 2013 빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
@@ -5821,14 +5821,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "6 years in the house cellars",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "셀러에서 6년",
       "servingTemperature": "10-12°C",
       "foodPairing": [
-        "Pea gnocchi with green apple",
-        "Bottarga",
-        "Smoked eel",
-        "Smoked ham"
+        "완두콩 뇨키",
+        "어란",
+        "훈제 장어",
+        "훈제 햄"
       ],
       "description": "프랑스에서 생산한 2015 빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 샤르도네입니다.",
       "vivino": {
@@ -5881,14 +5881,14 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
       "aging": null,
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Aperitif",
-        "Fish",
-        "Seafood",
-        "Salads"
+        "식전주",
+        "생선",
+        "해산물",
+        "샐러드"
       ],
       "description": "스페인에서 생산한 2020 빈티지 스파클링 와인입니다. 주요 품종은 마카베오, 파렐랴다, 자렐로입니다.",
       "vivino": {
@@ -5951,7 +5951,7 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Stainless steel fermentation",
+      "productionMethod": "스테인리스 탱크 발효",
       "aging": null,
       "servingTemperature": "16-18°C",
       "foodPairing": [],
@@ -6014,7 +6014,7 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Frizzante",
+      "productionMethod": "프리잔테 (약한 탄산)",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
@@ -6079,13 +6079,13 @@
         "volumeMl": 750
       },
       "sweetness": "Dry",
-      "productionMethod": "Charmat Method",
+      "productionMethod": "샤르마 방식 (탱크에서 2차 발효)",
       "aging": null,
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Aperitif",
-        "Starters",
-        "First courses"
+        "식전주",
+        "전채 요리",
+        "첫 코스 요리"
       ],
       "description": "이탈리아에서 생산한 논빈티지 스파클링 와인입니다. 품종은 글레라입니다.",
       "vivino": {
@@ -6266,8 +6266,8 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Spontaneous fermentation in stainless steel",
-      "aging": "Aged in American oak barrels",
+      "productionMethod": "스테인리스 탱크 자연 발효",
+      "aging": "아메리칸 오크 숙성",
       "servingTemperature": "12-14°C",
       "foodPairing": [],
       "description": "스페인에서 생산한 2018 빈티지 레드 와인입니다. 품종은 템프라니요입니다.",
@@ -6329,7 +6329,7 @@
         "volumeMl": 750
       },
       "sweetness": "Sec",
-      "productionMethod": "Charmat Method",
+      "productionMethod": "샤르마 방식 (탱크에서 2차 발효)",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
@@ -6395,12 +6395,12 @@
         "volumeMl": 750
       },
       "sweetness": "Sec",
-      "productionMethod": "Charmat Method",
+      "productionMethod": "샤르마 방식 (탱크에서 2차 발효)",
       "aging": null,
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Exotic fruits",
-        "Cocktails"
+        "열대과일",
+        "칵테일"
       ],
       "description": "독일에서 생산한 논빈티지 로제 스파클링 와인입니다.",
       "vivino": {
@@ -6528,9 +6528,9 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Steak",
-        "Roast lamb",
-        "Hard cheeses"
+        "스테이크",
+        "양고기 로스트",
+        "단단한 치즈"
       ],
       "description": "미국에서 생산한 2018 빈티지 레드 와인입니다. 품종은 카베르네 소비뇽입니다.",
       "vivino": {
@@ -6660,7 +6660,7 @@
       },
       "sweetness": null,
       "productionMethod": null,
-      "aging": "Matured on lees",
+      "aging": "효모와 함께 숙성",
       "servingTemperature": null,
       "foodPairing": [],
       "description": "호주에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 샤르도네, 피노 누아입니다.",
@@ -6809,12 +6809,12 @@
         "volumeMl": 750
       },
       "sweetness": "Brut",
-      "productionMethod": "Traditional Method",
-      "aging": "Minimum 24 months on lees",
+      "productionMethod": "전통 방식 (병에서 2차 발효)",
+      "aging": "효모와 최소 24개월",
       "servingTemperature": "8-10°C",
       "foodPairing": [
-        "Aperitif",
-        "Seafood"
+        "식전주",
+        "해산물"
       ],
       "description": "프랑스에서 생산한 논빈티지 스파클링 와인입니다. 주요 품종은 피노 누아, 피노 뫼니에, 샤르도네입니다.",
       "vivino": {
@@ -6866,13 +6866,13 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Stainless steel fermentation",
+      "productionMethod": "스테인리스 탱크 발효",
       "aging": null,
       "servingTemperature": "16-18°C",
       "foodPairing": [
-        "Red meat",
-        "Roast beef",
-        "Pasta"
+        "붉은 고기",
+        "로스트비프",
+        "파스타"
       ],
       "description": "프랑스에서 생산한 2022 빈티지 레드 와인입니다. 주요 품종은 카베르네 소비뇽, 시라입니다.",
       "vivino": {
@@ -6968,12 +6968,12 @@
       },
       "sweetness": null,
       "productionMethod": null,
-      "aging": "Wood aging; Montepulciano about 12 months",
+      "aging": "오크 숙성, 몬테풀치아노는 약 12개월",
       "servingTemperature": "18-20°C",
       "foodPairing": [
-        "Red meat",
-        "Game",
-        "Medium-aged cheese"
+        "붉은 고기",
+        "사냥 고기",
+        "반숙성 치즈"
       ],
       "description": "이탈리아에서 생산한 논빈티지 레드 와인입니다. 주요 품종은 프리미티보, 몬테풀치아노, 네로 다볼라, 메를로입니다.",
       "vivino": {
@@ -7024,13 +7024,13 @@
         "volumeMl": 500
       },
       "sweetness": "Sweet",
-      "productionMethod": "Stainless steel fermentation",
+      "productionMethod": "스테인리스 탱크 발효",
       "aging": null,
       "servingTemperature": "4-6°C",
       "foodPairing": [
-        "Fresh fruit",
-        "Pastries",
-        "White chocolate"
+        "생과일",
+        "페이스트리",
+        "화이트 초콜릿"
       ],
       "description": "몰도바에서 생산한 논빈티지 디저트 와인입니다. 품종은 리슬링입니다.",
       "vivino": {
@@ -7081,7 +7081,7 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Cool batch fermentation with a range of yeasts",
+      "productionMethod": "여러 효모로 나눠 저온 발효",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
@@ -7269,10 +7269,10 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Blue cheese",
-        "Cheddar",
-        "Salty appetizers",
-        "Desserts"
+        "블루 치즈",
+        "체더 치즈",
+        "짭짤한 전채",
+        "디저트"
       ],
       "description": "미국에서 생산한 논빈티지 체리 와인입니다. 포도 대신 체리로 만들었습니다.",
       "vivino": {
@@ -7400,7 +7400,7 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Skin Contact",
+      "productionMethod": "껍질과 함께 발효",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [],
@@ -7457,9 +7457,9 @@
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "Grilled seafood",
-        "Garlic prawns",
-        "Asparagus with hollandaise"
+        "해산물 구이",
+        "마늘 새우",
+        "아스파라거스"
       ],
       "description": "뉴질랜드에서 생산한 2024 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
@@ -7510,14 +7510,14 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Stainless steel fermentation",
+      "productionMethod": "스테인리스 탱크 발효",
       "aging": null,
       "servingTemperature": null,
       "foodPairing": [
-        "White meat",
-        "Seafood",
-        "Oysters",
-        "Summer salad"
+        "닭·돼지고기",
+        "해산물",
+        "굴",
+        "여름 샐러드"
       ],
       "description": "뉴질랜드에서 생산한 2025 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {
@@ -7611,13 +7611,13 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Destemmed, chilled to 8°C and pressed for rosé juice",
+      "productionMethod": "8°C로 식혀 압착",
       "aging": null,
       "servingTemperature": "10°C",
       "foodPairing": [
-        "Aperitif",
-        "Shellfish",
-        "Subtly spiced dishes"
+        "식전주",
+        "조개류",
+        "은은하게 매콤한 요리"
       ],
       "description": "프랑스에서 생산한 2021 빈티지 로제 와인입니다. 주요 품종은 그르나슈, 시라, 생소입니다.",
       "vivino": {
@@ -7685,13 +7685,13 @@
         "volumeMl": 750
       },
       "sweetness": "Sweet",
-      "productionMethod": "Frizzante",
+      "productionMethod": "프리잔테 (약한 탄산)",
       "aging": null,
       "servingTemperature": "6-8°C",
       "foodPairing": [
-        "Aperitif",
-        "Appetizers",
-        "Snacks"
+        "식전주",
+        "전채 요리",
+        "스낵"
       ],
       "description": "이탈리아 베네토에서 생산한 논빈티지 로제 프리잔떼입니다. 주요 품종은 피노 블랑, 피노 누아, 샤르도네입니다.",
       "vivino": {
@@ -7757,14 +7757,14 @@
         "volumeMl": 750
       },
       "sweetness": null,
-      "productionMethod": "Stainless steel fermentation, 15% wild yeast, 15% malolactic",
-      "aging": "Portion lees-stirred for at least 4 months",
+      "productionMethod": "스테인리스 탱크 발효 (야생 효모 15%, 젖산 발효 15%)",
+      "aging": "일부를 효모와 최소 4개월",
       "servingTemperature": null,
       "foodPairing": [
-        "Veal",
-        "Seafood",
-        "Oysters",
-        "Mild chicken korma"
+        "송아지 고기",
+        "해산물",
+        "굴",
+        "순한 치킨 커리"
       ],
       "description": "뉴질랜드에서 생산한 2025 빈티지 화이트 와인입니다. 품종은 소비뇽 블랑입니다.",
       "vivino": {

@@ -8,13 +8,13 @@ This repository contains a personal, read-only website for a whisky collection a
 |---|---|---|
 | Data | `whisky/data/whiskies.json` | `wine/data/wines.json` |
 | Images | `whisky/images/`, label crops in `whisky/images/labels/` | `wine/images/` |
-| Page | `whisky/index.html`, `app.js`, `styles.css`, `insights.js` | `wine/index.html`, `app.js`, `styles.css`, `fixes.js`, `fixes.css`, `insights.js` |
+| Page | `whisky/index.html`, `app.js`, `detail.js`, `styles.css`, `insights.js` | `wine/index.html`, `app.js`, `detail.js`, `styles.css`, `fixes.js`, `insights.js` |
 | One record is | one purchased bottle | one wine, with its purchase and consumption history |
 | Stock comes from | `bottle.status` | purchased quantity minus consumed quantity |
 
-`shared/` holds the 마신 기록, 추천, 취향, and 통계 tabs of both pages: `journal.js` and `journal.css` (마신 기록), `charts.js` (chart markup), `insights.js` (추천, 취향, tab switching), `stats.js` (통계), and `insights.css`. Each page's own `insights.js` tells them what to list, recommend, compare, and count.
+`shared/` holds what both pages have in common. `labels.js` has the Korean names, flags, and icons shown for the English keys in the data. `ui.js` and `ui.css` draw the cards, list, and detail view. The rest is the 마신 기록, 추천, 취향, and 통계 tabs: `journal.js` and `journal.css` (마신 기록), `charts.js` (chart markup), `insights.js` (추천, 취향, tab switching), `stats.js` (통계), and `insights.css`. Each page's own `insights.js` tells them what to list, recommend, compare, and count.
 
-The root `index.html` links to both collections, and `home.js` shows how many bottles each one holds. `temp/` is git-ignored scratch space and is not a data source.
+The root `index.html` links to both collections and their tabs, and `home.js` shows how many bottles each one holds, their mix, and the latest drink. `temp/` is git-ignored scratch space and is not a data source.
 
 ## Work Scope
 
@@ -63,7 +63,7 @@ Each object in `whisky/data/whiskies.json` represents one purchased bottle. Buyi
     "age": 16,
     "abv": 43.0,
     "volumeMl": 700,
-    "cask": null,
+    "cask": "셰리 오크",
     "finish": null,
     "peated": true,
     "image": "/images/lagavulin-16.webp"
@@ -99,6 +99,7 @@ Each object in `whisky/data/whiskies.json` represents one purchased bottle. Buyi
 - `purchase.purchaseType` is only `normal`, `tax_free`, `duty_free`, or `null`. Do not create separate tax-free booleans.
 - `bottle.status` is only `sealed`, `opened`, `finished`, `sold`, or `gifted`.
 - `bottle.remainingPercent` ranges from 0 to 100: 100 when sealed, 0 when finished.
+- `cask` and `finish` are short Korean text, because the page shows them as they are.
 - Drinking from a bottle appends to `tastings`, in date order. Its fields follow the rules of wine `consumptions`: `null` for an unknown `date` or `place`, `"review": null` without a rating or review, and the user's own wording. Change `bottle.status`, `openedDate`, or `remainingPercent` only when the user says so.
 - The page shows the rating of the latest rated tasting, then `personal.rating`. Keep `personal.memo` for notes about the bottle that belong to no single tasting.
 - IDs end with a three-digit suffix. For another bottle of the same whisky, increment it (`-002`).
@@ -131,10 +132,10 @@ Each object in `wine/data/wines.json` represents one wine: the same product, vin
     "alcohol": 11.5,
     "bottle": { "size": "standard", "volumeMl": 750 },
     "sweetness": "Brut",
-    "productionMethod": "Traditional Method",
+    "productionMethod": "전통 방식 (병에서 2차 발효)",
     "aging": null,
     "servingTemperature": "6-8°C",
-    "foodPairing": [],
+    "foodPairing": ["식전주", "해산물"],
     "description": "스페인에서 생산한 논빈티지 로제 스파클링 와인입니다. 품종은 그르나슈입니다.",
     "vivino": { "url": null, "rating": null, "ratingCount": null, "averagePrice": null },
     "image": "/images/example-cava-brut-rose.webp"
@@ -170,7 +171,8 @@ Each object in `wine/data/wines.json` represents one wine: the same product, vin
 - `type` is one of `red`, `white`, `sparkling`, `rose`, `dessert`, `fortified`, `orange`, or `other`, or an array of these when several apply.
 - `bottle.size` is `half` (375 ml), `standard` (750 ml), `magnum` (1500 ml), `double-magnum` (3000 ml), or `other`.
 - Non-vintage wines use `"vintage": null, "isNonVintage": true`. If the vintage is merely unknown, use `null` and `false`.
-- Names of countries, regions, and grapes are in English. Reuse existing spellings, because the filters list each spelling separately. `description` is in Korean and must agree with the country, type, vintage, and grapes.
+- Names of countries, regions, and grapes are in English. Reuse existing spellings, because the filters list each spelling separately. The page translates them with `shared/labels.js`; add a Korean name there for a new one, or the English is shown.
+- `productionMethod`, `aging`, and `foodPairing` are short Korean text, because the page shows them as they are. `sweetness` stays in English (`Brut`, `Off-Dry`), because the page turns it into a five-step scale. `description` is in Korean and must agree with the country, type, vintage, and grapes.
 - `region` is a real wine region, or `null` when the wine has none below the country. `appellation` is the official name, with its suffix in Europe (`Champagne AOC`, `Cava DO`, `Vin Mousseux`). A village or cru such as Bouzy or Grand Cru is not an appellation; a cru goes in `classification`.
 - Use one name per grape: `Syrah`, `Grenache`, `Pinot Noir`, `Pinot Blanc`, `Moscato`. Use `Blend` only when the label says so and the varieties are unknown.
 - `alcohol`, grapes, and aging can differ by vintage. Take them from the producer or importer for the record's own vintage, and keep `null` when no source states them.
@@ -185,9 +187,11 @@ For both collections, maintain the read-only cards, list view, and detail view, 
 
 - Both pages behave the same in use. Apply a change in interaction to both.
 - Every page keeps `<meta name="robots" content="noindex, nofollow">`.
-- The detail view shows the user's own rating and drinking history first, then the purchase, then product facts.
+- Keep the pages readable at a glance: a color dot for the type, a flag for the country, bars for the drinking window and what is left in a bottle, and Korean everywhere. Prefer a mark or a number to a sentence.
+- The detail view shows my rating, stock or tastings, price, and the drinking window or level first, then product facts as tiles, then drinking history and purchases. Everything else folds into 자세한 정보. `description` is kept in the data but not shown.
+- "번" counts outings: one day at one place is one, however many bottles were opened, and a record without a date counts on its own. Use "병" (wine) or "건" (whisky) for amounts, and count days for weekdays.
 - Statistics include the value of the bottles still owned next to the total purchase value.
-- Cards are two per row on phones.
+- Cards are four per row on wide screens and two per row on phones.
 - Tabs open directly with `#journal`, `#picks`, `#taste`, and `#stats`:
   - 마신 기록: one entry per wine consumption or whisky tasting with its place, review, and note, grouped by month, with undated entries in a final group; search over name, producer, place, review, and note; filters for year, type, and reviewed entries; sorting by date and rating; its own statistics. Clicking an entry opens the detail view.
   - 추천: a random pick, filtered by occasion and type, then groups of bottles to drink first. Wine uses the general drinking windows in `drinkRules` (`wine/insights.js`), counted from the vintage, or from the purchase date for wines without one. Whisky lists opened bottles at 50% or less first, then other opened bottles, miniatures (100 ml or less), and sealed bottles.
@@ -200,18 +204,17 @@ For both collections, maintain the read-only cards, list view, and detail view, 
 
 - Current inventory counts only `sealed` and `opened` bottles.
 - Search Korean name, English name, and distillery without case sensitivity.
-- Keep filters for whisky country, region, category, bottle status, peated state, purchase country, and purchase type.
+- Keep quick filters for bottle status with the number of bottles in each, and filters for whisky country, region, category, peated state, purchase country, and purchase type.
 - Keep sorting by name; purchase date ascending/descending; KRW price ascending/descending; ABV ascending/descending; and rating descending.
 - Price sorting and totals use `paidKrw`, then `convertedKrw`, with unknown prices placed last for sorting.
 - Statistics show current inventory, sealed bottles, opened bottles, total known purchase value, and the value of current inventory.
-- Cards show image, Korean and English names, distillery, origin, category, age, ABV, volume, status, purchase price, and personal rating when available.
-- Details remain grouped into Tastings, Personal, Bottle, Purchase, and Whisky sections.
+- Cards show image, name, origin, category, age, ABV, volume, status, what is left of an opened bottle, purchase price, and personal rating when available. The English name and distillery are in the detail view.
 
 ### Wine
 
 - Search Korean name, English name, and winery.
-- Keep quick filters for type and owned wines, with owned wines shown by default, and filters for country, region, winery, and grape.
-- Keep sorting by name, latest purchase date, latest purchase price ascending/descending, latest personal rating, bottles owned descending, alcohol descending, vintage ascending, and longest held (date of the oldest bottle still owned, assuming the oldest purchase is drunk first). Unknown values sort last.
+- Keep quick filters for type, with the number of wines in each, and owned wines, with owned wines shown by default, and filters for country, region, winery, and grape.
+- Keep sorting by name, latest purchase date, latest purchase price ascending/descending, latest personal rating, bottles owned descending, alcohol descending, vintage ascending, longest held (date of the oldest bottle still owned, assuming the oldest purchase is drunk first), and end of the drinking window. Unknown values sort last.
 - Statistics show bottles owned, distinct wines owned, bottles consumed, total purchase value, and the value of bottles still owned, assuming the oldest purchase is drunk first.
 
 ## Validation

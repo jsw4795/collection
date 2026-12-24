@@ -7,10 +7,10 @@ const picker = { mood: "", type: "", lastId: null };
 const RATED_ENOUGH = 3;
 
 /* One bottle in a list: 추천 groups and the 취향 lists. */
-function bottleRow({ id, item, name, sub, reason, badge, tone = "" }) {
+function bottleRow({ id, item, name, sub, reason, badge, tone = "", kinds = [], visual = "" }) {
   return `<button class="bottle-row" type="button" data-open="${escapeHtml(id)}">
     <span class="bottle-thumb">${imageMarkup(item)}</span>
-    <span class="bottle-text"><strong>${escapeHtml(name)}</strong>${sub ? `<small>${escapeHtml(sub)}</small>` : ""}${reason ? `<span>${escapeHtml(reason)}</span>` : ""}</span>
+    <span class="bottle-text"><strong>${escapeHtml(name)}</strong>${sub ? `<small>${kindDot(kinds)}${escapeHtml(sub)}</small>` : ""}${reason ? `<span>${escapeHtml(reason)}</span>` : ""}${visual}</span>
     ${badge ? `<span class="bottle-badge ${escapeHtml(tone)}">${escapeHtml(badge)}</span>` : ""}
   </button>`;
 }
@@ -33,7 +33,7 @@ function drawBottle() {
   picker.lastId = choice?.id ?? null;
   $("#picker-result").innerHTML = choice
     ? `<div class="picker-image">${imageMarkup(choice.item)}</div>
-       <div class="picker-text"><p class="card-kicker">${escapeHtml(choice.sub)}</p><h3>${escapeHtml(choice.name)}</h3><p>${escapeHtml(choice.reason)}</p>
+       <div class="picker-text"><p class="picker-sub">${kindDot(choice.kinds)}${escapeHtml(choice.sub)}</p><h3>${escapeHtml(choice.name)}</h3><p>${escapeHtml(choice.reason)}${choice.badge ? ` · <b>${escapeHtml(choice.badge)}</b>` : ""}</p>${choice.visual ?? ""}
        <div class="picker-actions"><button class="picker-again" id="picker-again" type="button"${all.length < 2 ? " disabled" : ""}>다시 뽑기</button><button class="reset-button" type="button" data-open="${escapeHtml(choice.id)}">상세 보기</button></div></div>`
     : `<p class="picker-none">조건에 맞는 병이 없어요.</p>`;
 }
@@ -108,7 +108,7 @@ function ratingChart(dimension) {
   if (!rows.length) return `<p class="insight-empty">별점이 ${RATED_ENOUGH}개 이상 쌓인 항목이 아직 없어요.</p>`;
   return `<div class="strip-axis" aria-hidden="true"><span></span><span class="strip-scale">${[1, 2, 3, 4, 5].map((n) => `<i style="left:${ratingPosition(n)}%">${n}</i>`).join("")}</span><span>평균</span></div>
     ${rows.map(({ label, entries, mean }) => `<details class="strip"><summary>
-      <span class="strip-name">${escapeHtml(label)} <small>${entries.length}번</small></span>
+      <span class="strip-name">${escapeHtml(label)} <small>${entries.length}개</small></span>
       <span class="strip-track" aria-hidden="true">${ratingDots(entries)}<b style="left:${ratingPosition(mean)}%"></b></span>
       <strong class="strip-mean">${mean.toFixed(2)}</strong></summary>
       <ul>${[...entries].sort((a, b) => journalRating(b) - journalRating(a)).map((entry) => `<li><button type="button" data-open="${escapeHtml(entry.id)}">${escapeHtml(entry.name)}</button><span>${escapeHtml(entry.date?.replaceAll("-", ".") ?? "날짜 모름")}</span><strong>★ ${ratingText(journalRating(entry))}</strong></li>`).join("")}</ul></details>`).join("")}`;
@@ -146,7 +146,7 @@ function productLists() {
 function tasteStats() {
   const favorites = insights.dimensions.slice(0, 3).map((dimension) => {
     const best = ratedGroups(dimension)[0];
-    return { label: `좋아하는 ${dimension.label}`, value: best?.label ?? "-", name: true, note: best ? `평균 ${best.mean.toFixed(2)} · ${best.entries.length}번` : `별점 ${RATED_ENOUGH}개부터 보여요` };
+    return { label: `좋아하는 ${dimension.label}`, value: best?.label ?? "-", name: true, note: best ? `평균 ${best.mean.toFixed(2)} · 별점 ${best.entries.length}개` : `별점 ${RATED_ENOUGH}개부터 보여요` };
   });
   const rated = ratedEntries();
   return [...favorites, { label: "평균 별점", value: rated.length ? average(rated.map(journalRating)).toFixed(2) : "-", unit: rated.length ? "/ 5" : "", note: `별점 ${rated.length}개 기준` }];
@@ -174,7 +174,7 @@ function renderTaste() {
   taste.dimension ||= insights.dimensions[0].key;
   $("#taste-stats").innerHTML = tasteStats().map(statCard).join("");
   $("#taste-panel").innerHTML = journal.entries.length === 0 ? `<div class="empty-state compact"><h3>아직 마신 기록이 없어요.</h3><p>기록이 쌓이면 취향을 정리해 보여드려요.</p></div>` : `
-    <section class="insight-section"><header><h3>무엇을 좋아하나</h3><p>점은 별점 하나, 막대는 평균입니다. ${RATED_ENOUGH}번 이상 평가한 것만 보이고, 누르면 기록이 펼쳐집니다.</p></header><div class="type-quick-filters" role="group" aria-label="비교 기준">${insights.dimensions.map((d) => chip("data-dimension", d.key, d.label, false)).join("")}</div><div class="strip-chart" id="rating-chart"></div></section>
+    <section class="insight-section"><header><h3>무엇을 좋아하나</h3><p>점은 별점 하나, 막대는 평균이에요. 누르면 기록이 펼쳐져요.</p></header><div class="type-quick-filters" role="group" aria-label="비교 기준">${insights.dimensions.map((d) => chip("data-dimension", d.key, d.label, false)).join("")}</div><div class="strip-chart" id="rating-chart"></div></section>
     ${priceSection()}
     ${ratingSpread()}
     <div class="insight-columns">${productLists()}</div>`;

@@ -6,7 +6,7 @@
 const MINIATURE_ML = 100;
 
 const whiskyName = (item) => item.whisky.nameKo || item.whisky.name;
-const whiskySub = (item) => [item.whisky.distillery, item.whisky.age != null ? `${item.whisky.age}년` : null, item.whisky.category].filter(Boolean).join(" · ");
+const whiskySub = (item) => [item.whisky.distillery ? ko(item.whisky.distillery) : null, item.whisky.age != null ? `${item.whisky.age}년` : null, item.whisky.category ? ko(item.whisky.category) : null].filter(Boolean).join(" · ");
 const isOwned = (item) => ["sealed", "opened"].includes(item.bottle.status);
 const isMiniature = (item) => item.whisky.volumeMl != null && item.whisky.volumeMl <= MINIATURE_ML;
 const per100ml = (item) => krwValue(item) != null && item.whisky.volumeMl ? krwValue(item) / item.whisky.volumeMl * 100 : null;
@@ -14,24 +14,24 @@ const ageBand = (age) => age == null ? "연수 표기 없음" : age <= 12 ? "12�
 const tastingRatings = (item) => item.tastings.map((t) => t.review?.rating).filter((rating) => rating != null);
 
 const insights = {
-  unit: "번",
-  amountLabel: "마신 횟수",
+  unit: "건",
+  amountLabel: "마신 기록",
   noun: "위스키",
   typeName: "종류",
-  typeLabel: (type) => type,
-  sortTypes: (types) => types.sort((a, b) => a.localeCompare(b, "ko")),
+  typeLabel: ko,
+  sortTypes: (types) => types.sort((a, b) => ko(a).localeCompare(ko(b), "ko")),
   money: formatKrw,
 
   entries: () => state.whiskies.flatMap((item) => item.tastings.map((t) => ({
-    id: item.id, item, name: whiskyName(item), sub: whiskySub(item), types: [item.whisky.category].filter(Boolean),
+    id: item.id, item, name: whiskyName(item), sub: whiskySub(item), types: [item.whisky.category].filter(Boolean), kinds: [whiskyKind(item.whisky.category)],
     date: t.date, place: t.place, note: t.note, quantity: 1, review: t.review,
     searchable: [item.whisky.nameKo, item.whisky.name, item.whisky.distillery],
   }))),
 
   dimensions: [
-    { key: "category", label: "종류", of: (entry) => entry.types },
-    { key: "distillery", label: "증류소", of: (entry) => [entry.item.whisky.distillery] },
-    { key: "region", label: "지역", of: (entry) => [entry.item.whisky.region] },
+    { key: "category", label: "종류", of: (entry) => entry.types.map(ko) },
+    { key: "distillery", label: "증류소", of: (entry) => [entry.item.whisky.distillery].filter(Boolean).map(ko) },
+    { key: "region", label: "지역", of: (entry) => [entry.item.whisky.region].filter(Boolean).map(ko) },
     { key: "peated", label: "피트", order: ["피트", "논피트"], of: (entry) => entry.item.whisky.peated == null ? [] : [entry.item.whisky.peated ? "피트" : "논피트"] },
     { key: "place", label: "장소", of: (entry) => [entry.place] },
     { key: "year", label: "연도", byLabel: true, of: (entry) => [entry.date?.slice(0, 4)] },
@@ -39,7 +39,7 @@ const insights = {
 
   valueLimit: 100000,
   products: () => state.whiskies.map((item) => ({
-    id: item.id, item, name: whiskyName(item), sub: whiskySub(item), price: krwValue(item),
+    id: item.id, item, name: whiskyName(item), sub: whiskySub(item), price: krwValue(item), kinds: [whiskyKind(item.whisky.category)],
     stock: state.whiskies.filter((other) => other.whisky.name === item.whisky.name && isOwned(other)).length,
     ratings: tastingRatings(item), outsideRating: null,
   })),
@@ -54,11 +54,11 @@ const insights = {
     { key: "bought", label: "산 병", bottles: () => state.whiskies.map((item) => ({ item, quantity: 1, value: krwValue(item) ?? 0 })) },
   ],
   bottleDimensions: [
-    { key: "category", label: "종류", of: (item) => [item.whisky.category] },
-    { key: "distillery", label: "증류소", of: (item) => [item.whisky.distillery] },
-    { key: "country", label: "국가", of: (item) => [item.whisky.country] },
+    { key: "category", label: "종류", of: (item) => [item.whisky.category].filter(Boolean).map(ko) },
+    { key: "distillery", label: "증류소", of: (item) => [item.whisky.distillery].filter(Boolean).map(ko) },
+    { key: "country", label: "국가", of: (item) => [flagged(item.whisky.country)] },
     { key: "age", label: "숙성", order: ["12년 이하", "13–17년", "18–20년", "21년 이상", "연수 표기 없음"], of: (item) => [ageBand(item.whisky.age)] },
-    { key: "bought", label: "구매 국가", of: (item) => [item.purchase.place?.country] },
+    { key: "bought", label: "구매 국가", of: (item) => [item.purchase.place?.country].filter(Boolean).map(flagged) },
     { key: "purchaseType", label: "구매 유형", of: (item) => [labels.purchaseType[item.purchase.purchaseType]] },
   ],
 
@@ -107,7 +107,7 @@ const insights = {
       { label: "남은 위스키를 소주로 치면", value: Math.round(sum(owned, (item) => leftMl(item) * (item.whisky.abv ?? 0) / 100) / SOJU_ALCOHOL_ML), unit: "병", note: "알코올 양 기준" },
       { label: "숙성 연수를 다 더하면", value: sum(state.whiskies, (item) => item.whisky.age ?? 0), unit: "살", note: "연수를 표기한 병만" },
       ...(dearest ? [{ label: "가장 비싼 한 잔", value: formatKrw(Math.round(per100ml(dearest) * DRAM_ML / 100)), name: true, note: whiskyName(dearest) }] : []),
-      ...(favorite ? [{ label: "편애하는 증류소", value: Math.round(favorite.value / state.whiskies.length * 100), unit: "%", note: `${favorite.label} ${favorite.value}병` }] : []),
+      ...(favorite ? [{ label: "편애하는 증류소", value: Math.round(favorite.value / state.whiskies.length * 100), unit: "%", note: `${ko(favorite.label)} ${favorite.value}병` }] : []),
       { label: "비행기 타고 온 병", value: abroad.length, unit: "병", note: `산 병의 ${Math.round(abroad.length / state.whiskies.length * 100)}% · ${new Set(abroad.map((item) => item.purchase.place.country)).size}개국` },
       { label: "산 병을 쌓으면", value: (sum(state.whiskies, (item) => isMiniature(item) ? 0.1 : BOTTLE_M)).toFixed(1), unit: "m", note: "미니어처는 10cm로" },
       ...(miniatures.length ? [{ label: "미니어처를 다 모으면", value: sum(miniatures, volume), unit: "ml", note: `700ml 병의 ${Math.round(sum(miniatures, volume) / 7)}%` }] : []),
@@ -137,9 +137,9 @@ const insights = {
   ],
 
   pickGroups() {
-    const pick = (item, reason, badge, tone = "fine") => ({
+    const pick = (item, reason, badge, tone = "fine", visual = "") => ({
       id: item.id, item, name: whiskyName(item), sub: whiskySub(item), types: [item.whisky.category].filter(Boolean),
-      reason, badge, tone,
+      kinds: [whiskyKind(item.whisky.category)], reason, badge, tone, visual,
     });
     const history = (item) => {
       const rating = ratingValue(item);
@@ -151,7 +151,7 @@ const insights = {
     const isLow = (item) => left(item) != null && left(item) <= 50;
     // A sealed full-size bottle of the same whisky makes its miniature a preview.
     const fullSize = (item) => sealed.find((other) => !isMiniature(other) && other.whisky.distillery === item.whisky.distillery && other.whisky.age != null && other.whisky.age === item.whisky.age);
-    const openedPick = (item, tone) => pick(item, history(item), left(item) != null ? `${left(item)}% 남음` : "개봉", tone);
+    const openedPick = (item, tone) => pick(item, history(item), left(item) != null ? `${left(item)}% 남음` : "개봉", tone, levelTrack(item));
     return [
       { title: "먼저 비울 병", note: "절반 이하로 남으면 공기와 많이 닿아 맛이 빨리 변해요.", weight: 4, items: opened.filter(isLow).map((item) => openedPick(item, "late")) },
       { title: "열려 있는 병", note: "마실 때 한 줄씩 남기면 취향 탭이 채워져요.", weight: 2, items: opened.filter((item) => !isLow(item)).map((item) => openedPick(item)) },

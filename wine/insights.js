@@ -26,9 +26,17 @@ const drinkRules = [
 function drinkWindow(w) {
   const x = w.wine, bought = heldSince(w);
   const rule = drinkRules.find((r) => r.fits(x, (type) => wineTypes(x).includes(type)));
-  if (x.vintage != null) return { rule, start: `${x.vintage + rule.vintage[0]}-01-01`, end: `${x.vintage + rule.vintage[1]}-12-31`, text: `권장 ${x.vintage + rule.vintage[0]}–${x.vintage + rule.vintage[1]}년` };
+  if (x.vintage != null) return { rule, start: `${x.vintage + rule.vintage[0]}-01-01`, end: `${x.vintage + rule.vintage[1]}-12-31` };
   const end = addYears(bought, rule.purchase[1]);
-  return { rule, start: bought, end, text: `권장 ${end.slice(0, 7).replace("-", ".")}까지` };
+  return { rule, start: bought, end };
+}
+
+// Where a bottle stands in its drinking window today.
+function drinkStatus(w) {
+  const now = today(), drink = drinkWindow(w), left = monthsBetween(now, drink.end);
+  const status = drink.end < now ? "late" : drink.end <= addYears(now, 1) ? "soon" : "fine", early = drink.start > now;
+  const badge = status === "late" ? `${duration(monthsBetween(drink.end, now))} 지남` : early ? `${drink.start.slice(0, 4)}년부터` : left >= 24 ? `${Math.floor(left / 12)}년 남음` : `${duration(left)} 남음`;
+  return { ...drink, status, early, badge };
 }
 
 const wineName = (w) => w.wine.name.ko || w.wine.name.en;
@@ -71,15 +79,15 @@ const insights = {
   money,
 
   entries: () => state.wines.flatMap((w) => w.consumptions.map((c) => ({
-    id: w.id, item: w, name: wineName(w), sub: wineSub(w), types: wineTypes(w.wine),
+    id: w.id, item: w, name: wineName(w), sub: wineSub(w), types: wineTypes(w.wine), kinds: wineTypes(w.wine),
     date: c.date, place: c.place, note: c.note, quantity: c.quantity, review: c.review,
     searchable: [w.wine.name.ko, w.wine.name.en, w.wine.winery],
   }))),
 
   dimensions: [
     { key: "type", label: "타입", of: (entry) => entry.types.map((type) => typeLabels[type] ?? type) },
-    { key: "region", label: "지역", of: (entry) => [entry.item.wine.region] },
-    { key: "grape", label: "품종", of: (entry) => entry.item.wine.grapes.filter((grape) => grape !== "Blend") },
+    { key: "region", label: "지역", of: (entry) => [entry.item.wine.region].filter(Boolean).map(ko) },
+    { key: "grape", label: "품종", of: (entry) => entry.item.wine.grapes.filter((grape) => grape !== "Blend").map(ko) },
     { key: "price", label: "가격대", order: priceBands.map(([, label]) => label), of: (entry) => { const price = averagePrice(entry.item); return price ? [priceBand(price)] : []; } },
     { key: "place", label: "장소", of: (entry) => [entry.place] },
     { key: "year", label: "연도", byLabel: true, of: (entry) => [entry.date?.slice(0, 4)] },
@@ -87,7 +95,7 @@ const insights = {
 
   valueLimit: 20000,
   products: () => state.wines.map((w) => ({
-    id: w.id, item: w, name: wineName(w), sub: wineSub(w), price: averagePrice(w),
+    id: w.id, item: w, name: wineName(w), sub: wineSub(w), price: averagePrice(w), kinds: wineTypes(w.wine),
     stock: inventory(w), ratings: wineRatings(w), outsideRating: w.wine.vivino?.rating ?? null,
   })),
 
@@ -103,9 +111,9 @@ const insights = {
   ],
   bottleDimensions: [
     { key: "type", label: "타입", note: "로제 스파클링처럼 타입이 둘이면 양쪽에 셌어요.", of: (w) => wineTypes(w.wine).map((type) => typeLabels[type] ?? type) },
-    { key: "region", label: "지역", of: (w) => [w.wine.region] },
-    { key: "country", label: "국가", of: (w) => [w.wine.country] },
-    { key: "grape", label: "품종", note: "여러 품종을 섞은 와인은 품종마다 셌어요.", of: (w) => w.wine.grapes.filter((grape) => grape !== "Blend") },
+    { key: "region", label: "지역", of: (w) => [w.wine.region].filter(Boolean).map(ko) },
+    { key: "country", label: "국가", of: (w) => [flagged(w.wine.country)] },
+    { key: "grape", label: "품종", note: "여러 품종을 섞은 와인은 품종마다 셌어요.", of: (w) => w.wine.grapes.filter((grape) => grape !== "Blend").map(ko) },
     { key: "winery", label: "와이너리", of: (w) => [w.wine.winery] },
     { key: "price", label: "가격대", order: priceBands.map(([, label]) => label), of: (w) => { const price = averagePrice(w); return price ? [priceBand(price)] : []; } },
   ],
@@ -165,7 +173,7 @@ const insights = {
       { label: "빈 병을 쌓으면", value: Math.round(bottles * BOTTLE_M), unit: "m", note: `아파트 ${Math.round(bottles * BOTTLE_M / FLOOR_M)}층 높이` },
       { label: "들어간 포도", value: Math.round(bottles * 1.2), unit: "kg", note: "한 병에 약 1.2kg" },
       { label: "펑 소리", value: pops, unit: "번", note: "스파클링을 딴 횟수" },
-      { label: "입으로 한 세계 여행", value: countries.size, unit: "개국", note: [...countries].slice(0, 3).join(", ") + (countries.size > 3 ? " …" : "") },
+      { label: "입으로 한 세계 여행", value: countries.size, unit: "개국", note: [...countries].map((country) => flag(country)).join(" ") },
       ...(ages.length ? [{ label: "마신 와인의 평균 나이", value: average(ages).toFixed(1), unit: "살", note: `최고령은 ${Math.max(...ages)}살` }] : []),
       { label: "또 산 와인", value: Math.round(again / state.wines.length * 100), unit: "%", note: `${state.wines.length}종 중 ${again}종` },
       ...(pace && bottles < 1000 ? [{ label: "1,000병째 마시는 해", value: new Date().getFullYear() + Math.ceil((1000 - bottles) / pace), unit: "년쯤", note: "최근 1년 속도라면" }] : []),
@@ -207,15 +215,12 @@ const insights = {
   ],
 
   pickGroups() {
-    const now = today(), nextYear = addYears(now, 1);
     const picks = state.wines.filter((w) => inventory(w) > 0).map((w) => {
-      const drink = drinkWindow(w), rating = latestRating(w), left = monthsBetween(now, drink.end);
-      const status = drink.end < now ? "late" : drink.end <= nextYear ? "soon" : "fine";
+      const drink = drinkStatus(w), rating = latestRating(w);
       return {
-        id: w.id, item: w, name: wineName(w), sub: wineSub(w), types: wineTypes(w.wine),
-        price: averagePrice(w), end: drink.end, status, tone: status,
-        reason: [drink.text, `${duration(monthsBetween(heldSince(w), now))} 보관`, inventory(w) > 1 ? `${inventory(w)}병` : null, rating != null ? `전에 ★ ${rating}` : null].filter(Boolean).join(" · "),
-        badge: status === "late" ? `${duration(monthsBetween(drink.end, now))} 지남` : drink.start > now ? `${drink.start.slice(0, 4)}년부터` : left >= 24 ? `${Math.floor(left / 12)}년 남음` : `${duration(left)} 남음`,
+        id: w.id, item: w, name: wineName(w), sub: wineSub(w), types: wineTypes(w.wine), kinds: wineTypes(w.wine),
+        price: averagePrice(w), end: drink.end, status: drink.status, tone: drink.status, badge: drink.badge, visual: windowTrack(drink),
+        reason: [`${duration(monthsBetween(heldSince(w), today()))} 보관`, inventory(w) > 1 ? `${inventory(w)}병` : null, rating != null ? `전에 ★ ${scoreText(rating)}` : null].filter(Boolean).join(" · "),
       };
     }).sort((a, b) => a.end.localeCompare(b.end));
     const only = (status) => picks.filter((pick) => pick.status === status);
