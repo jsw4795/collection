@@ -7324,7 +7324,19 @@
         "note": "지역화폐 써서 10프로 까임"
       }
     ],
-    "consumptions": []
+    "consumptions": [
+      {
+        "date": "2026-12-24",
+        "place": "집",
+        "quantity": 1,
+        "note": "가족들이랑 크리스마스 케이크 하면서 마심.",
+        "review": {
+          "rating": 3.9,
+          "title": null,
+          "content": "기대 하나도 안하고 그냥 마셨는데 향이 샴페인이랑 비슷해서 맛있게 먹음.\n뭔가 거슬리는 맛이 별로 없는 깔끔한 느낌.\n향이랑 색만 보면 김빠진 로제 샴페인이라고 해도 믿을듯"
+        }
+      }
+    ]
   },
   {
     "id": "pasqua-sweet-rose-frizzante",
