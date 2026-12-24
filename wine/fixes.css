@@ -8,6 +8,10 @@
 .wine-card .wine-name { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
 .wine-card h3.wine-name { min-height: 2.6em; }
 .wine-card .english-name.wine-name { min-height: 2.7em; }
+@media (max-width: 560px) {
+  .wine-card .english-name.wine-name { display: none; }
+  .wine-card .wine-identifiers { margin-top: 6px; }
+}
 
 /* Detail description */
 .detail-description { padding: 0 56px 36px; }

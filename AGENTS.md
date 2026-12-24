@@ -8,9 +8,11 @@ This repository contains a personal, read-only website for a whisky collection a
 |---|---|---|
 | Data | `whisky/data/whiskies.json` | `wine/data/wines.json` |
 | Images | `whisky/images/`, label crops in `whisky/images/labels/` | `wine/images/` |
-| Page | `whisky/index.html`, `app.js`, `styles.css` | `wine/index.html`, `app.js`, `styles.css`, `fixes.js`, `fixes.css`, `journal.js`, `journal.css` |
+| Page | `whisky/index.html`, `app.js`, `styles.css`, `insights.js` | `wine/index.html`, `app.js`, `styles.css`, `fixes.js`, `fixes.css`, `insights.js` |
 | One record is | one purchased bottle | one wine, with its purchase and consumption history |
 | Stock comes from | `bottle.status` | purchased quantity minus consumed quantity |
+
+`shared/` holds the 마신 기록, 추천, 취향, and 통계 tabs of both pages: `journal.js` and `journal.css` (마신 기록), `charts.js` (chart markup), `insights.js` (추천, 취향, tab switching), `stats.js` (통계), and `insights.css`. Each page's own `insights.js` tells them what to list, recommend, compare, and count.
 
 The root `index.html` links to both collections, and `home.js` shows how many bottles each one holds. `temp/` is git-ignored scratch space and is not a data source.
 
@@ -37,7 +39,8 @@ The root `index.html` links to both collections, and `home.js` shows how many bo
 - Never guess personal facts: purchase date, place, price, actual KRW payment, purchase type, quantity, opened date, remaining amount, consumption date, rating, review, memo, or tags.
 - Dates use `YYYY-MM-DD`. Resolve relative dates such as "어제" to the actual date.
 - IDs are unique lowercase kebab-case. Do not change existing IDs unless explicitly requested.
-- Image paths in JSON start with `/images/` and resolve inside that collection's folder: `/images/x.png` in the wine data is `wine/images/x.png`. Use `null` when there is no image.
+- Image paths in JSON start with `/images/` and resolve inside that collection's folder: `/images/x.webp` in the wine data is `wine/images/x.webp`. Use `null` when there is no image.
+- Save images as WebP: bottles at most 1000 px tall, whisky labels at most 400 px wide, for example `cwebp -q 86 -alpha_q 95 -resize 0 1000 in.png -o out.webp`. Leave out `-resize` when the image is already smaller.
 - Application changes must not be required when records are added or updated. Preserve both schemas unless the user explicitly requests a schema change. After a schema change, update this file and `tools/check_data.py` too.
 - Do not delete records unless explicitly requested. Bottles that are gone remain as history.
 - Identify the correct record, change only requested or logically required fields, and preserve unrelated data. If a request could match several records, ask.
@@ -80,6 +83,14 @@ Each object in `whisky/data/whiskies.json` represents one purchased bottle. Buyi
   },
   "bottle": { "status": "opened", "openedDate": "2026-08-01", "remainingPercent": 75 },
   "personal": { "rating": 4.5, "memo": "", "tags": [] },
+  "tastings": [
+    {
+      "date": "2026-08-01",
+      "place": "집",
+      "note": null,
+      "review": { "rating": 4.5, "title": "한 줄 평", "content": null }
+    }
+  ],
   "createdAt": "2026-07-18",
   "updatedAt": "2026-08-13"
 }
@@ -88,13 +99,15 @@ Each object in `whisky/data/whiskies.json` represents one purchased bottle. Buyi
 - `purchase.purchaseType` is only `normal`, `tax_free`, `duty_free`, or `null`. Do not create separate tax-free booleans.
 - `bottle.status` is only `sealed`, `opened`, `finished`, `sold`, or `gifted`.
 - `bottle.remainingPercent` ranges from 0 to 100: 100 when sealed, 0 when finished.
+- Drinking from a bottle appends to `tastings`, in date order. Its fields follow the rules of wine `consumptions`: `null` for an unknown `date` or `place`, `"review": null` without a rating or review, and the user's own wording. Change `bottle.status`, `openedDate`, or `remainingPercent` only when the user says so.
+- The page shows the rating of the latest rated tasting, then `personal.rating`. Keep `personal.memo` for notes about the bottle that belong to no single tasting.
 - IDs end with a three-digit suffix. For another bottle of the same whisky, increment it (`-002`).
 - For KRW calculations, use `paidKrw`, then `convertedKrw`; exclude records with neither.
 - Preserve foreign-currency `amount` and `currency` even when KRW values are available.
 - When an overseas purchase is provided only in its local currency, obtain the exchange rate on the record's creation date, set `convertedKrw` to the nearest won, and record the rate and date in `exchangeRate` and `exchangeRateDate`. Leave `paidKrw` as `null` unless the actual KRW amount paid is known.
 - Set `createdAt` and `updatedAt` on a new record, and `updatedAt` on every change.
 - For a new bottle, search for a background-free product image from a reliable source, add it under `whisky/images/`, and set `whisky.image`. Use `null` only when no suitable image is available.
-- The list view loads a crop of the label from `whisky/images/labels/` using the same filename as the bottle image. Add one at the bottle image's full width, cropped to the label's height. Without it, the list falls back to the bottle image.
+- The list view loads a crop of the label from `whisky/images/labels/` using the same filename as the bottle image. Add one cropped from the bottle image to the label's height, keeping the bottle's full width before scaling it down. Without it, the list falls back to the bottle image.
 
 ## Wine data
 
@@ -124,7 +137,7 @@ Each object in `wine/data/wines.json` represents one wine: the same product, vin
     "foodPairing": [],
     "description": "논빈티지 이 와인은 스페인에서 생산한 로제 스파클링 와인입니다. 주요 품종은 가르나차입니다.",
     "vivino": { "url": null, "rating": null, "ratingCount": null, "averagePrice": null },
-    "image": "/images/example-cava-brut-rose.png"
+    "image": "/images/example-cava-brut-rose.webp"
   },
   "purchases": [
     {
@@ -166,6 +179,19 @@ Each object in `wine/data/wines.json` represents one wine: the same product, vin
 
 For both collections, maintain the read-only cards, list view, and detail view, case-insensitive search, filters, sorting, statistics, missing-image placeholder, responsive layout, and repository-subpath compatibility. Never render the literal string `null`; hide unavailable optional details or show `-`.
 
+- Both pages behave the same in use. Apply a change in interaction to both.
+- Every page keeps `<meta name="robots" content="noindex, nofollow">`.
+- The detail view shows the user's own rating and drinking history first, then the purchase, then product facts.
+- Statistics include the value of the bottles still owned next to the total purchase value.
+- Cards are two per row on phones.
+- Tabs open directly with `#journal`, `#picks`, `#taste`, and `#stats`:
+  - 마신 기록: one entry per wine consumption or whisky tasting with its place, review, and note, grouped by month, with undated entries in a final group; search over name, producer, place, review, and note; filters for year, type, and reviewed entries; sorting by date and rating; its own statistics. Clicking an entry opens the detail view.
+  - 추천: a random pick, filtered by occasion and type, then groups of bottles to drink first. Wine uses the general drinking windows in `drinkRules` (`wine/insights.js`), counted from the vintage, or from the purchase date for wines without one. Whisky lists opened bottles at 50% or less first, then other opened bottles, miniatures (100 ml or less), and sealed bottles.
+  - 취향: ratings compared by type, region, grape, price, place, or year (at least three ratings each), rating against price, the spread of ratings, and lists of wines or whiskies worth buying again, good for their price, and rated differently from Vivino.
+  - 통계: a yearly recap, the same week in earlier years, bottles bought and drunk, stock and spending over time, when and where, a breakdown of owned, drunk, or bought bottles, rating comparisons, words used in reviews, records, and playful conversions.
+- Every statistic is computed from the JSON when the page loads. A section without enough data hides itself, so new records never need an application change.
+- Statistics leave out unknown dates and prices, and say so on the page. State the assumption next to any number that is not in the data, such as the size of a glass.
+
 ### Whisky
 
 - Current inventory counts only `sealed` and `opened` bottles.
@@ -173,17 +199,16 @@ For both collections, maintain the read-only cards, list view, and detail view, 
 - Keep filters for whisky country, region, category, bottle status, peated state, purchase country, and purchase type.
 - Keep sorting by name; purchase date ascending/descending; KRW price ascending/descending; ABV ascending/descending; and rating descending.
 - Price sorting and totals use `paidKrw`, then `convertedKrw`, with unknown prices placed last for sorting.
-- Statistics show current inventory, sealed bottles, opened bottles, and total known purchase value.
+- Statistics show current inventory, sealed bottles, opened bottles, total known purchase value, and the value of current inventory.
 - Cards show image, Korean and English names, distillery, origin, category, age, ABV, volume, status, purchase price, and personal rating when available.
-- Details remain grouped into Whisky, Purchase, Bottle, and Personal sections.
+- Details remain grouped into Tastings, Personal, Bottle, Purchase, and Whisky sections.
 
 ### Wine
 
 - Search Korean name, English name, and winery.
 - Keep quick filters for type and owned wines, with owned wines shown by default, and filters for country, region, winery, and grape.
 - Keep sorting by name, latest purchase date, latest purchase price ascending/descending, latest personal rating, bottles owned descending, alcohol descending, vintage ascending, and longest held (date of the oldest bottle still owned, assuming the oldest purchase is drunk first). Unknown values sort last.
-- Statistics show bottles owned, distinct wines owned, bottles consumed, and total purchase value.
-- Keep the 마신 기록 tab (`journal.js`, `journal.css`, opened directly with `#journal`): one entry per consumption with its place, review, and note, grouped by month, with undated entries in a final group; search over wine name, winery, place, review, and note; filters for year, type, and reviewed entries; sorting by date and rating; its own statistics. Clicking an entry opens the wine detail view.
+- Statistics show bottles owned, distinct wines owned, bottles consumed, total purchase value, and the value of bottles still owned, assuming the oldest purchase is drunk first.
 
 ## Validation
 
@@ -191,7 +216,7 @@ For both collections, maintain the read-only cards, list view, and detail view, 
 - Then read `git diff` and confirm that only the intended records changed.
 - For application changes, serve the repository with any simple static HTTP server and check the browser console, empty data, populated data, responsive layout, and repository-subpath asset behavior.
 - Do not introduce a build command as part of validation.
-- Each page loads its own CSS and JavaScript with a version suffix, such as `app.js?v=1`, because GitHub Pages lets browsers cache those files for ten minutes. When you change a CSS or JavaScript file, raise the number on every local CSS and JavaScript reference in the `index.html` that loads it, so all references in one page share one number.
+- Each page loads its own CSS and JavaScript with a version suffix, such as `app.js?v=1`, because GitHub Pages lets browsers cache those files for ten minutes. When you change a CSS or JavaScript file, raise the number on every local CSS and JavaScript reference in the `index.html` that loads it, so all references in one page share one number. A change in `shared/` raises the number in both pages.
 
 ## Git Workflow
 

@@ -39,6 +39,7 @@ WHISKY = {
     },
     "bottle": {"status": STR, "openedDate": STR + NULL, "remainingPercent": NUM + NULL},
     "personal": {"rating": NUM + NULL, "memo": STR, "tags": LIST},
+    "tastings": LIST,
     "createdAt": STR,
     "updatedAt": STR,
 }
@@ -68,6 +69,7 @@ PURCHASE = {
     "quantity": INT, "note": STR + NULL,
 }
 CONSUMPTION = {"date": STR + NULL, "place": STR + NULL, "quantity": INT, "note": STR + NULL, "review": (dict,) + NULL}
+TASTING = {"date": STR + NULL, "place": STR + NULL, "note": STR + NULL, "review": (dict,) + NULL}
 REVIEW = {"rating": NUM + NULL, "title": STR + NULL, "content": STR + NULL}
 
 PURCHASE_TYPES = {"normal", "tax_free", "duty_free", None}
@@ -166,6 +168,17 @@ def check_whisky(item):
         (item["updatedAt"], "updatedAt"),
     ):
         check_date(value, f"{name}.{key}")
+    for index, entry in enumerate(item["tastings"]):
+        where = f"{name}.tastings[{index}]"
+        if not check_shape(entry, TASTING, where):
+            continue
+        check_date(entry["date"], f"{where}.date")
+        if entry["review"] is not None and check_shape(entry["review"], REVIEW, f"{where}.review"):
+            check_range(entry["review"]["rating"], 0, 5, f"{where}.review.rating")
+        if entry["date"] and purchase["date"] and entry["date"] < purchase["date"]:
+            warnings.append(f"{name}: tasted {entry['date']}, before the purchase {purchase['date']}")
+    if item["tastings"] and bottle["status"] == "sealed":
+        warnings.append(f"{name}: has tastings but the bottle is sealed")
     if item["updatedAt"] < item["createdAt"]:
         errors.append(f"{name}: updatedAt is before createdAt")
     if bottle["status"] == "sealed" and bottle["remainingPercent"] not in (100, None):

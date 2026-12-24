@@ -6,6 +6,7 @@ const state = {
   sort: "name",
   filters: {},
   view: "grid",
+  loaded: false,
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -32,6 +33,12 @@ function assetUrl(path) {
 
 function krwValue(item) {
   return item.purchase?.price?.paidKrw ?? item.purchase?.price?.convertedKrw ?? null;
+}
+
+// The latest rated tasting, or the rating given to the bottle as a whole.
+function ratingValue(item) {
+  const rated = (item.tastings ?? []).filter((t) => t.review?.rating != null).sort((a, b) => compareNullable(a.date, b.date, -1));
+  return rated[0]?.review.rating ?? item.personal?.rating ?? null;
 }
 
 function formatKrw(value) {
@@ -92,6 +99,7 @@ function updateStats() {
   $("#stat-sealed").textContent = state.whiskies.filter((item) => item.bottle?.status === "sealed").length.toLocaleString("ko-KR");
   $("#stat-opened").textContent = state.whiskies.filter((item) => item.bottle?.status === "opened").length.toLocaleString("ko-KR");
   $("#stat-total").textContent = formatKrw(total);
+  $("#stat-owned-value").textContent = `보유 중인 병 ${formatKrw(current.reduce((sum, item) => sum + (krwValue(item) ?? 0), 0))}`;
 }
 
 function uniqueValues(path) {
@@ -150,7 +158,7 @@ function sortItems(items) {
     "price-asc": (a, b) => compareNullable(krwValue(a), krwValue(b), 1),
     "abv-desc": (a, b) => compareNullable(a.whisky?.abv, b.whisky?.abv, -1),
     "abv-asc": (a, b) => compareNullable(a.whisky?.abv, b.whisky?.abv, 1),
-    "rating-desc": (a, b) => compareNullable(a.personal?.rating, b.personal?.rating, -1),
+    "rating-desc": (a, b) => compareNullable(ratingValue(a), ratingValue(b), -1),
   };
   return [...items].sort(sorters[state.sort] ?? sorters.name);
 }
@@ -172,7 +180,7 @@ function cardMarkup(item) {
         <div class="card-facts">${facts.map((fact) => `<span>${escapeHtml(fact)}</span>`).join("") || "<span>-</span>"}</div>
         <div class="card-footer">
           <div class="card-price"><span>구매가격</span><strong>${priceMarkup(item)}</strong></div>
-          ${item.personal?.rating != null ? `<div class="card-rating"><span>내 평점</span><strong>${stars(item.personal.rating)}</strong></div>` : ""}
+          ${ratingValue(item) != null ? `<div class="card-rating"><span>내 평점</span><strong>${stars(ratingValue(item))}</strong></div>` : ""}
         </div>
       </div>
     </button>`;
@@ -240,6 +248,13 @@ function detailSection(title, rows) {
   return content ? `<section class="detail-section"><h3>${escapeHtml(title)}</h3><dl class="detail-list">${content}</dl></section>` : "";
 }
 
+function tastingMarkup(tastings) {
+  if (!tastings.length) return `<p class="muted">기록 없음</p>`;
+  return `<div class="history">${[...tastings].sort((a, b) => compareNullable(a.date, b.date, -1)).map(({ date, place, note, review }) => `
+    <article><strong>${escapeHtml(text(date, "날짜 모름"))}</strong>${place || note ? `<span>${escapeHtml([place, note].filter(Boolean).join(" · "))}</span>` : ""}
+    ${review ? `<div class="review">${review.rating != null ? `<b>${stars(review.rating)}</b>` : ""}${review.title ? `<strong>${escapeHtml(review.title)}</strong>` : ""}${review.content ? `<p>${escapeHtml(review.content)}</p>` : ""}</div>` : ""}</article>`).join("")}</div>`;
+}
+
 function openDetail(id) {
   const item = state.whiskies.find((entry) => entry.id === id);
   if (!item) return;
@@ -249,6 +264,8 @@ function openDetail(id) {
   const price = p.price ?? {};
   const b = item.bottle ?? {};
   const personal = item.personal ?? {};
+  const tastings = item.tastings ?? [];
+  const rating = ratingValue(item);
   const peated = w.peated === true ? "예" : w.peated === false ? "아니오" : "-";
   const tags = Array.isArray(personal.tags) && personal.tags.length ? personal.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("") : "-";
   const kicker = [w.distillery, w.category].filter(Boolean).join(" / ");
@@ -263,7 +280,8 @@ function openDetail(id) {
         <p class="card-kicker">${escapeHtml(kicker)}</p>
         <h2 class="product-name${w.nameKo ? "" : " english-only-name"}" id="detail-title">${escapeHtml(w.nameKo || w.name)}</h2>
         ${w.nameKo && w.name ? `<p class="english-name">${escapeHtml(w.name)}</p>` : ""}
-        ${personal.rating != null ? `<p class="detail-rating">${stars(personal.rating)}</p>` : ""}
+        ${rating != null ? `<p class="detail-rating">${stars(rating)}</p>` : ""}
+        ${tastings.length ? `<p class="detail-mine">${tastings.length}번 마심</p>` : ""}
         <dl class="detail-specs">
           ${detailSpec("종류", text(w.category))}${detailSpec("지역", text(w.region))}
           ${detailSpec("숙성", w.age != null ? `${w.age}년` : "-")}${detailSpec("도수", w.abv != null ? `${w.abv}%` : "-")}
@@ -272,10 +290,11 @@ function openDetail(id) {
       </div>
     </div>
     <div class="detail-sections">
-      ${detailSection("위스키", [detailRow("이름", text(w.name)), detailRow("증류소", text(w.distillery)), detailRow("국가", text(w.country)), detailRow("캐스크", text(w.cask)), detailRow("피니시", text(w.finish)), detailRow("피트", peated)])}
-      ${detailSection("구매", [detailRow("구매일", text(p.date)), detailRow("구매 유형", labels.purchaseType[p.purchaseType] ?? "-"), detailRow("구매처", text(place.name)), detailRow("도시", text(place.city)), detailRow("구매 국가", text(place.country)), detailRow("현지 구매가격", formatMoney(price.amount, price.currency)), detailRow("원화 환산가격", formatKrw(price.convertedKrw)), detailRow("실제 원화 지출", formatKrw(price.paidKrw)), detailRow("적용 환율", price.exchangeRate != null ? `${price.exchangeRate} (${text(price.exchangeRateDate)})` : "-", true)])}
-      ${detailSection("병 상태", [detailRow("개봉일", text(b.openedDate)), detailRow("남은 양", b.remainingPercent != null ? `${b.remainingPercent}%` : "-")])}
+      <section class="detail-section wide-section"><h3>마신 기록</h3>${tastingMarkup(tastings)}</section>
       ${detailSection("내 기록", [detailRow("태그", tags, false, true), detailRow("메모", text(personal.memo), true)])}
+      ${detailSection("병 상태", [detailRow("개봉일", text(b.openedDate)), detailRow("남은 양", b.remainingPercent != null ? `${b.remainingPercent}%` : "-")])}
+      ${detailSection("구매", [detailRow("구매일", text(p.date)), detailRow("구매 유형", labels.purchaseType[p.purchaseType] ?? "-"), detailRow("구매처", text(place.name)), detailRow("도시", text(place.city)), detailRow("구매 국가", text(place.country)), detailRow("현지 구매가격", formatMoney(price.amount, price.currency)), detailRow("원화 환산가격", formatKrw(price.convertedKrw)), detailRow("실제 원화 지출", formatKrw(price.paidKrw)), detailRow("적용 환율", price.exchangeRate != null ? `${price.exchangeRate} (${text(price.exchangeRateDate)})` : "-", true)])}
+      ${detailSection("위스키", [detailRow("이름", text(w.name)), detailRow("증류소", text(w.distillery)), detailRow("국가", text(w.country)), detailRow("캐스크", text(w.cask)), detailRow("피니시", text(w.finish)), detailRow("피트", peated)])}
     </div>`;
   $("#detail-dialog").showModal();
   history.pushState({ detail: true }, "");
@@ -345,10 +364,12 @@ async function loadCollection() {
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("The whisky data must be an array.");
     state.whiskies = data;
+    state.loaded = true;
     updateStats();
     populateFilters();
     render();
     $("#as-of").textContent = `총 ${data.length.toLocaleString("ko-KR")}개의 기록`;
+    document.dispatchEvent(new Event("collection:loaded"));
   } catch (error) {
     console.error("Failed to load whisky collection:", error);
     $("#error-state").hidden = false;

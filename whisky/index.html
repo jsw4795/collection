@@ -3,13 +3,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#ffffff">
     <meta name="description" content="보유 위스키와 구매 기록을 한눈에 살펴보는 개인 컬렉션">
     <title>Whisky Collection</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2396560f'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='18' font-weight='700' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <script src="app.js?v=2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="../shared/insights.css?v=4">
+    <link rel="stylesheet" href="../shared/journal.css?v=4">
+    <script src="app.js?v=4" defer></script>
+    <script src="insights.js?v=4" defer></script>
+    <script src="../shared/journal.js?v=4" defer></script>
+    <script src="../shared/charts.js?v=4" defer></script>
+    <script src="../shared/insights.js?v=4" defer></script>
+    <script src="../shared/stats.js?v=4" defer></script>
   </head>
   <body>
     <div class="page-shell">
@@ -31,7 +39,7 @@
       <main>
         <h1 class="sr-only">Whisky Collection</h1>
 
-        <section class="stats" aria-label="컬렉션 통계">
+        <section class="stats" id="collection-stats" aria-label="컬렉션 통계">
           <article class="stat-card stat-primary">
             <span class="stat-label">현재 보유</span>
             <div><strong id="stat-owned">0</strong><small>병</small></div>
@@ -48,16 +56,19 @@
           <article class="stat-card stat-price">
             <span class="stat-label">총 구매금액</span>
             <div><strong id="stat-total">₩0</strong></div>
-            <p>확인 가능한 원화 금액 기준</p>
+            <p class="stat-keep" id="stat-owned-value"></p>
           </article>
         </section>
+        <section class="stats" id="journal-stats" aria-label="마신 기록 통계" hidden><article class="stat-card stat-primary"><span class="stat-label">마신 횟수</span><div><strong id="jstat-bottles">0</strong><small>번</small></div><p id="jstat-bottles-note"></p></article><article class="stat-card"><span class="stat-label">평균 별점</span><div><strong id="jstat-average">-</strong><small>/ 5</small></div><p id="jstat-average-note"></p></article><article class="stat-card"><span class="stat-label" id="jstat-year-label">올해 마신</span><div><strong id="jstat-year">0</strong><small>번</small></div></article><article class="stat-card"><span class="stat-label">최고 평점</span><div><strong class="stat-name" id="jstat-best">-</strong></div><p id="jstat-best-note"></p></article></section>
+        <section class="stats" id="picks-stats" aria-label="추천 요약" hidden></section>
+        <section class="stats" id="taste-stats" aria-label="취향 요약" hidden></section>
+        <section class="stats" id="stats-stats" aria-label="통계 요약" hidden></section>
 
-        <section class="collection" aria-labelledby="collection-title">
+        <section class="collection">
           <div class="section-heading">
-            <div>
-              <h2 id="collection-title">컬렉션</h2>
-            </div>
-            <div class="collection-heading-meta">
+            <div class="section-tabs" role="tablist" aria-label="보기 전환"><button class="section-tab" type="button" role="tab" data-tab="collection" aria-selected="true" aria-controls="collection-panel">컬렉션</button><button class="section-tab" type="button" role="tab" data-tab="journal" aria-selected="false" aria-controls="journal-panel">마신 기록</button><button class="section-tab" type="button" role="tab" data-tab="picks" aria-selected="false" aria-controls="picks-panel">추천</button><button class="section-tab" type="button" role="tab" data-tab="taste" aria-selected="false" aria-controls="taste-panel">취향</button><button class="section-tab" type="button" role="tab" data-tab="stats" aria-selected="false" aria-controls="stats-panel">통계</button></div>
+            <span class="result-count" id="journal-count" hidden>0건</span>
+            <div class="collection-heading-meta" id="collection-meta">
               <span class="result-count" id="result-count">0병</span>
               <div class="view-toggle" role="group" aria-label="컬렉션 보기 방식">
                 <button type="button" data-view="grid" aria-pressed="true">카드</button>
@@ -67,6 +78,7 @@
             </div>
           </div>
 
+          <div id="collection-panel" role="tabpanel">
           <div class="toolbar">
             <label class="search-box">
               <span class="search-icon" aria-hidden="true"></span>
@@ -123,6 +135,14 @@
           </div>
 
           <div class="card-grid" id="card-grid"></div>
+          </div>
+          <div id="journal-panel" role="tabpanel" hidden>
+          <div class="toolbar journal-toolbar"><label class="search-box"><span class="search-icon"></span><span class="sr-only">마신 기록 검색</span><input id="journal-search" type="search" placeholder="위스키, 장소, 한 줄 평 검색" autocomplete="off"><kbd>⌘ K</kbd></label><div class="type-quick-filters" id="journal-years" role="group" aria-label="연도 필터"></div><div class="toolbar-actions"><button class="control-button owned-toggle" id="journal-reviewed" type="button" aria-pressed="false">리뷰만</button><label class="select-wrap"><span class="sr-only">위스키 종류</span><select id="journal-type"><option value="">모든 종류</option></select></label><label class="select-wrap"><span class="sr-only">정렬</span><select id="journal-sort"><option value="date-desc">최신순</option><option value="date-asc">오래된 순</option><option value="rating-desc">별점 높은 순</option><option value="rating-asc">별점 낮은 순</option></select></label></div></div>
+          <div class="empty-state compact" id="journal-empty" hidden><h3>조건에 맞는 기록이 없습니다.</h3><button class="reset-button" id="journal-reset" type="button">검색과 필터 지우기</button></div><div class="journal" id="journal-list"></div>
+          </div>
+          <div id="picks-panel" role="tabpanel" hidden></div>
+          <div id="taste-panel" role="tabpanel" hidden></div>
+          <div id="stats-panel" role="tabpanel" hidden></div>
           <div class="error-state" id="error-state" hidden role="alert">
             <h3>컬렉션을 불러오지 못했습니다.</h3>
             <p>로컬 서버에서 열었는지와 <code>data/whiskies.json</code> 형식을 확인해주세요.</p>

@@ -14,7 +14,7 @@
       "cask": "American oak and ex-sherry oak casks",
       "finish": null,
       "peated": false,
-      "image": "/images/glenlivet-18-year-old.png"
+      "image": "/images/glenlivet-18-year-old.webp"
     },
     "purchase": {
       "date": null,
@@ -43,6 +43,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -61,7 +62,7 @@
       "cask": "Vinho barrique",
       "finish": null,
       "peated": false,
-      "image": "/images/kavalan-solist-vinho-barrique.png"
+      "image": "/images/kavalan-solist-vinho-barrique.webp"
     },
     "purchase": {
       "date": null,
@@ -90,6 +91,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -108,7 +110,7 @@
       "cask": "Port cask",
       "finish": null,
       "peated": false,
-      "image": "/images/kavalan-solist-port-cask.png"
+      "image": "/images/kavalan-solist-port-cask.webp"
     },
     "purchase": {
       "date": null,
@@ -137,6 +139,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -155,7 +158,7 @@
       "cask": "First-fill bourbon barrels and re-charred ex-bourbon casks",
       "finish": null,
       "peated": true,
-      "image": "/images/octomore-15-1.png"
+      "image": "/images/octomore-15-1.webp"
     },
     "purchase": {
       "date": null,
@@ -184,6 +187,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -202,7 +206,7 @@
       "cask": "New American oak",
       "finish": null,
       "peated": false,
-      "image": "/images/bookers-2024-01e.png"
+      "image": "/images/bookers-2024-01e.webp"
     },
     "purchase": {
       "date": null,
@@ -231,6 +235,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -249,7 +254,7 @@
       "cask": "Sherry-seasoned American and European oak casks",
       "finish": null,
       "peated": false,
-      "image": "/images/macallan-double-cask-15.png"
+      "image": "/images/macallan-double-cask-15.webp"
     },
     "purchase": {
       "date": null,
@@ -278,6 +283,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -296,7 +302,7 @@
       "cask": "Spanish oak casks",
       "finish": null,
       "peated": null,
-      "image": "/images/hakushu-japanese-forest-bittersweet.png"
+      "image": "/images/hakushu-japanese-forest-bittersweet.webp"
     },
     "purchase": {
       "date": null,
@@ -325,6 +331,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -343,7 +350,7 @@
       "cask": "Oloroso and Pedro Ximénez sherry casks",
       "finish": null,
       "peated": false,
-      "image": "/images/glendronach-21.png"
+      "image": "/images/glendronach-21.webp"
     },
     "purchase": {
       "date": null,
@@ -372,6 +379,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -390,7 +398,7 @@
       "cask": "Traditional oak casks",
       "finish": "Port casks",
       "peated": false,
-      "image": "/images/balvenie-portwood-21.png"
+      "image": "/images/balvenie-portwood-21.webp"
     },
     "purchase": {
       "date": null,
@@ -419,6 +427,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -437,7 +446,7 @@
       "cask": null,
       "finish": null,
       "peated": null,
-      "image": "/images/johnnie-walker-blue-label.png"
+      "image": "/images/johnnie-walker-blue-label.webp"
     },
     "purchase": {
       "date": null,
@@ -463,11 +472,25 @@
     },
     "personal": {
       "rating": null,
-      "memo": "2026-05-03 지윤이랑 강릉 가서 마심.\n2026-05-04 남은 거 조금 마셔서 완병.\n\n예전에 열어두고 시간이 좀 지났던건데 처음에 마실때 보다 피트가 확 죽고 화사한 향이 살아났다.\n아무런 거리낌없이 술이 쭉쭉 들어갔다.\n왜 좋아하는지 알겠군",
+      "memo": "예전에 열어두고 시간이 좀 지났던건데 처음에 마실때 보다 피트가 확 죽고 화사한 향이 살아났다.\n아무런 거리낌없이 술이 쭉쭉 들어갔다.\n왜 좋아하는지 알겠군",
       "tags": []
     },
+    "tastings": [
+      {
+        "date": "2026-05-03",
+        "place": "강릉",
+        "note": "지윤이랑 강릉 가서 마심.",
+        "review": null
+      },
+      {
+        "date": "2026-05-04",
+        "place": null,
+        "note": "남은 거 조금 마셔서 완병.",
+        "review": null
+      }
+    ],
     "createdAt": "2026-08-13",
-    "updatedAt": "2026-12-17"
+    "updatedAt": "2026-12-25"
   },
   {
     "id": "johnnie-walker-blue-label-200ml-001",
@@ -484,7 +507,7 @@
       "cask": null,
       "finish": null,
       "peated": null,
-      "image": "/images/johnnie-walker-blue-label-200ml.png"
+      "image": "/images/johnnie-walker-blue-label-200ml.webp"
     },
     "purchase": {
       "date": null,
@@ -513,6 +536,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -531,7 +555,7 @@
       "cask": "Oloroso and Pedro Ximénez sherry casks",
       "finish": null,
       "peated": false,
-      "image": "/images/glendronach-21-50ml.png"
+      "image": "/images/glendronach-21-50ml.webp"
     },
     "purchase": {
       "date": null,
@@ -560,6 +584,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -578,7 +603,7 @@
       "cask": "Oloroso sherry casks",
       "finish": null,
       "peated": false,
-      "image": "/images/glendronach-18-50ml.png"
+      "image": "/images/glendronach-18-50ml.webp"
     },
     "purchase": {
       "date": null,
@@ -607,6 +632,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -625,7 +651,7 @@
       "cask": "Oloroso sherry casks",
       "finish": null,
       "peated": false,
-      "image": "/images/glendronach-18.png"
+      "image": "/images/glendronach-18.webp"
     },
     "purchase": {
       "date": null,
@@ -654,6 +680,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -672,7 +699,7 @@
       "cask": "Pedro Ximénez and Oloroso sherry casks",
       "finish": null,
       "peated": false,
-      "image": "/images/glendronach-15.png"
+      "image": "/images/glendronach-15.webp"
     },
     "purchase": {
       "date": null,
@@ -701,6 +728,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -719,7 +747,7 @@
       "cask": "Pedro Ximénez and Oloroso sherry casks",
       "finish": null,
       "peated": false,
-      "image": "/images/glendronach-15.png"
+      "image": "/images/glendronach-15.webp"
     },
     "purchase": {
       "date": null,
@@ -748,6 +776,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -766,7 +795,7 @@
       "cask": null,
       "finish": null,
       "peated": false,
-      "image": "/images/glenfiddich-15-50ml.png"
+      "image": "/images/glenfiddich-15-50ml.webp"
     },
     "purchase": {
       "date": null,
@@ -795,6 +824,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -813,7 +843,7 @@
       "cask": "American oak casks",
       "finish": "European oak sherry casks",
       "peated": false,
-      "image": "/images/balvenie-doublewood-12-50ml.png"
+      "image": "/images/balvenie-doublewood-12-50ml.webp"
     },
     "purchase": {
       "date": null,
@@ -842,6 +872,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -860,7 +891,7 @@
       "cask": null,
       "finish": "Palo Cortado sherry casks",
       "peated": false,
-      "image": "/images/glenfiddich-22-gran-cortes.png"
+      "image": "/images/glenfiddich-22-gran-cortes.webp"
     },
     "purchase": {
       "date": null,
@@ -889,6 +920,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -907,7 +939,7 @@
       "cask": null,
       "finish": "Includes wine-cask-finished whiskies",
       "peated": false,
-      "image": "/images/hibiki-blenders-choice.png"
+      "image": "/images/hibiki-blenders-choice.webp"
     },
     "purchase": {
       "date": null,
@@ -936,6 +968,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -954,7 +987,7 @@
       "cask": "New American oak",
       "finish": null,
       "peated": false,
-      "image": "/images/makers-mark-50ml.png"
+      "image": "/images/makers-mark-50ml.webp"
     },
     "purchase": {
       "date": null,
@@ -983,6 +1016,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -1001,7 +1035,7 @@
       "cask": "Pedro Ximénez and Oloroso sherry casks",
       "finish": null,
       "peated": false,
-      "image": "/images/glenallachie-15-50ml.png"
+      "image": "/images/glenallachie-15-50ml.webp"
     },
     "purchase": {
       "date": null,
@@ -1030,6 +1064,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -1048,7 +1083,7 @@
       "cask": "Pedro Ximénez, Oloroso sherry and Port casks",
       "finish": null,
       "peated": false,
-      "image": "/images/glendronach-16-boynsmill.png"
+      "image": "/images/glendronach-16-boynsmill.webp"
     },
     "purchase": {
       "date": null,
@@ -1077,6 +1112,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -1095,7 +1131,7 @@
       "cask": null,
       "finish": null,
       "peated": null,
-      "image": "/images/royal-salute-21.png"
+      "image": "/images/royal-salute-21.webp"
     },
     "purchase": {
       "date": null,
@@ -1124,6 +1160,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -1142,7 +1179,7 @@
       "cask": "French oak casks",
       "finish": null,
       "peated": false,
-      "image": "/images/hennessy-xo.png"
+      "image": "/images/hennessy-xo.webp"
     },
     "purchase": {
       "date": null,
@@ -1171,6 +1208,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -1189,7 +1227,7 @@
       "cask": "New American oak",
       "finish": null,
       "peated": false,
-      "image": "/images/jack-daniels-old-no-7-50ml.png"
+      "image": "/images/jack-daniels-old-no-7-50ml.webp"
     },
     "purchase": {
       "date": null,
@@ -1218,6 +1256,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -1236,7 +1275,7 @@
       "cask": "Traditional oak casks",
       "finish": "European oak sherry casks",
       "peated": false,
-      "image": "/images/balvenie-doublewood-12.png"
+      "image": "/images/balvenie-doublewood-12.webp"
     },
     "purchase": {
       "date": null,
@@ -1265,6 +1304,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -1283,7 +1323,7 @@
       "cask": "New American oak",
       "finish": null,
       "peated": false,
-      "image": "/images/wild-turkey-rare-breed.png"
+      "image": "/images/wild-turkey-rare-breed.webp"
     },
     "purchase": {
       "date": null,
@@ -1312,6 +1352,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -1330,7 +1371,7 @@
       "cask": "French oak casks",
       "finish": null,
       "peated": false,
-      "image": "/images/henri-mounier-vsop.png"
+      "image": "/images/henri-mounier-vsop.webp"
     },
     "purchase": {
       "date": null,
@@ -1359,6 +1400,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   },
@@ -1377,7 +1419,7 @@
       "cask": "Pedro Ximénez and Oloroso sherry casks",
       "finish": null,
       "peated": false,
-      "image": "/images/glendronach-12-new.png"
+      "image": "/images/glendronach-12-new.webp"
     },
     "purchase": {
       "date": null,
@@ -1406,6 +1448,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-14",
     "updatedAt": "2026-08-14"
   },
@@ -1424,7 +1467,7 @@
       "cask": "New charred American oak",
       "finish": null,
       "peated": false,
-      "image": "/images/buffalo-trace.png"
+      "image": "/images/buffalo-trace.webp"
     },
     "purchase": {
       "date": null,
@@ -1453,6 +1496,7 @@
       "memo": "",
       "tags": []
     },
+    "tastings": [],
     "createdAt": "2026-08-13",
     "updatedAt": "2026-08-13"
   }
